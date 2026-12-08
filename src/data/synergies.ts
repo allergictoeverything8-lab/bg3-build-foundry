@@ -15,15 +15,6 @@ export const SYNERGY_RULES: SynergyRule[] = [
     strength: 3,
   },
   {
-    id: 'flourish-throw',
-    a: 'ranged-flourish',
-    b: 'throw',
-    title: 'Flourish the pike',
-    description:
-      'Thrown weapons count as ranged weapon attacks, so a Swords Bard’s Ranged Slashing Flourish applies to the thrower’s Returning Pike. Two targets, one bonus action, no ammunition management.',
-    strength: 3,
-  },
-  {
     id: 'haste-extra-attack',
     a: 'haste',
     b: 'extra-attack',

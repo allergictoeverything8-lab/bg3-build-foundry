@@ -220,7 +220,7 @@ export const EXTRA_BUILDS: Build[] = [
     },
     provides: ['Aura of Protection', 'Bardic Inspiration', 'Healing', 'Ranged Slashing Flourish'],
     wants: ['Hold Person', 'Haste', 'Bless'],
-    synergyTags: ['smite', 'martial', 'charisma', 'extra-attack', 'aura-of-protection', 'frontline', 'bard', 'face', 'ranged-flourish'],
+    synergyTags: ['smite', 'martial', 'charisma', 'extra-attack', 'aura-of-protection', 'frontline', 'bard', 'face'],
     resourceFit: {
       hair: { value: 4, ability: 'STR', why: '17 → 18 STR for attacks; CHA is the alternative for a face-first party.' },
       vigour: { value: 3, ability: 'STR', why: 'Good on a two-handed smiter, but the dedicated thrower usually gets more.' },
