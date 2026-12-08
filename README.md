@@ -1,0 +1,75 @@
+# Build Foundry — BG3 Min/Max Planner
+
+A fan-made, client-only Baldur’s Gate 3 party planner focused on the things most build sites
+leave out: **team composition**, **finite party-wide resources**, **early-game plans before
+level 5**, and **independent letter grades**.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the local Vite URL. `npm run build` produces a static `dist/` bundle; `npm run lint`
+runs oxlint.
+
+## What is in the app
+
+- **Build Library** — 13 builds, including 11 established archetypes and 2 original
+  experimental builds (The Rakish Duelist and The Twin Reaper). Each has:
+  - exact 1–12 class order and feat plan
+  - early-game plan for levels 1–4 and explicit power spikes
+  - gear grouped by Act 1/2/3 with acquisition notes
+  - key combos, party fit, and how much it wants each finite stat resource
+- **Party Forge** — four-slot party builder with role coverage, pairwise synergy detection,
+  buff-overlap warnings, best-addition suggestions, and resource assignment.
+- **Finite resource allocator** — Hag’s Hair (+1, Act 1), Potion of Everlasting Vigour (+2 STR,
+  Act 2), and Mirror of Loss (+2, Act 3). Recommendations are explainable and can be manually
+  overridden. Projected stat breakpoints update with the assignment.
+- **Power Rankings** — S/A/B/C grades with a published rubric and explicit divergences from
+  popular consensus.
+- **Act & Resource Guide** — early-game survival rules, act-by-act unlocks, a table of when
+  every build comes online, and common allocation mistakes.
+- **Methodology** — grading weights, sources used, where our grades disagree with common tier
+  lists, and limitations.
+
+Party selection and manual resource assignments persist in `localStorage`.
+
+## Project layout
+
+```
+src/
+  data/
+    builds.ts        # all builds, levels, gear, resource fit, pros/cons
+    resources.ts     # finite resources, act timeline, early-game guide
+    synergies.ts     # pairwise team-synergy rules and non-stacking buffs
+    methodology.ts   # grading rubric, verdicts, sources, divergences
+  lib/
+    party.ts         # role coverage, synergy detection, resource recommendation
+    stats.ts         # ability modifiers, projected stat breakpoints
+  store/
+    PartyContext.tsx # party + assignments with localStorage persistence
+  pages/             # dashboard, library, build detail, party, tiers, guide, methodology
+  components/        # layout, cards, tier badges, rating bars
+```
+
+## Adding or changing a build
+
+Add an object to `BUILDS` in `src/data/builds.ts`. The type in `src/types.ts` is the contract:
+class splits must total 12, `leveling` must contain levels 1–12, and every build needs a
+`resourceFit` entry for `hair`, `vigour`, and `mirror`. Add an optional `verdict` in
+`src/data/methodology.ts`, and set `experimental: true` for unproven theorycraft.
+
+The party engine automatically picks up new builds, roles, tags, and resource fits.
+
+## Research and grading honesty
+
+Grades are a synthesis of public build guides, Honour Mode party reports, Steam community
+testing, wiki mechanics, and community discussion — not copied from any single tier list.
+Direct Reddit crawling was blocked in the authoring environment, so r/BG3Builds consensus is
+represented through indexed discussion snippets and cross-posted community guides; the app
+states this explicitly on the Methodology page.
+
+Power scores are an editorial heuristic, not a DPR simulation. Patch 8 mechanics are assumed.
+Experimental builds are hypotheses and should be tested before a no-reload run.
