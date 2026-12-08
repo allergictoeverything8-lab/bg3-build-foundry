@@ -183,3 +183,31 @@ export interface ResourceRecommendation {
   score: number
   reason: string
 }
+export type GimmickKind = 'Elixir' | 'Potion' | 'Arrow' | 'Scroll' | 'Bomb' | 'Item'
+
+export interface Gimmick {
+  id: string
+  name: string
+  kind: GimmickKind
+  act: Act
+  /** Short effect summary. */
+  effect: string
+  /** How long it lasts / when it resets. */
+  duration: string
+  /** Where to get it. */
+  source: string
+  /** What it does and why it matters. */
+  description: string
+  /** The min/max trick. */
+  minMax: string
+  /** Build ids or role names it is best on. */
+  bestFor: string[]
+  /** Rules that keep the gimmick from being a trap. */
+  caveats: string[]
+  tags: string[]
+}
+
+export interface BuildGimmick {
+  gimmickId: string
+  note: string
+}

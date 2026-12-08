@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Users, Sparkles, ShieldAlert, Trophy, ScrollText } from 'lucide-react'
+import { ArrowRight, Users, Sparkles, ShieldAlert, Trophy, ScrollText, FlaskConical } from 'lucide-react'
 import { BUILDS } from '../data/builds'
 import { useParty } from '../store/PartyContext'
 import { analyzeParty } from '../lib/party'
@@ -31,6 +31,9 @@ export default function DashboardPage() {
             </Link>
             <Link to="/builds" className="btn">
               <Sparkles size={16} /> Browse {BUILDS.length} builds
+            </Link>
+            <Link to="/gimmicks" className="btn">
+              <FlaskConical size={16} /> Gimmick Lab
             </Link>
           </div>
         </div>

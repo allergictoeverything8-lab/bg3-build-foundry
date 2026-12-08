@@ -16,7 +16,7 @@ runs oxlint.
 
 ## What is in the app
 
-- **Build Library** — 13 builds, including 11 established archetypes and 2 original
+- **Build Library** — 36 builds, including 34 established archetypes and 2 original
   experimental builds (The Rakish Duelist and The Twin Reaper). Each has:
   - exact 1–12 class order and feat plan
   - early-game plan for levels 1–4 and explicit power spikes
@@ -29,6 +29,9 @@ runs oxlint.
   overridden. Projected stat breakpoints update with the assignment.
 - **Power Rankings** — S/A/B/C grades with a published rubric and explicit divergences from
   popular consensus.
+- **Gimmick Lab** — elixirs, potions, arrows, scrolls and throwables, with per-build loadouts
+  and a party-wide consumable planner. Covers the STR-dump Titanstring trick, Potion of
+  Speed turns, one-elixir-per-character rules, and more.
 - **Act & Resource Guide** — early-game survival rules, act-by-act unlocks, a table of when
   every build comes online, and common allocation mistakes.
 - **Methodology** — grading weights, sources used, where our grades disagree with common tier
@@ -41,7 +44,9 @@ Party selection and manual resource assignments persist in `localStorage`.
 ```
 src/
   data/
-    builds.ts        # all builds, levels, gear, resource fit, pros/cons
+    builds.ts        # core builds + merged library export
+    builds-extra.ts  # expanded 23-build roster
+    gimmicks.ts      # consumables, rules and per-build loadouts
     resources.ts     # finite resources, act timeline, early-game guide
     synergies.ts     # pairwise team-synergy rules and non-stacking buffs
     methodology.ts   # grading rubric, verdicts, sources, divergences

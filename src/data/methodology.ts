@@ -189,6 +189,52 @@ export const BUILD_VERDICTS: Record<string, string> = {
     'Original theorycraft, not a netdeck. Hexblade supplies CHA weapon attacks and Extra Attack; Swashbuckler supplies an isolated Sneak Attack that does not require advantage. It needs table testing before I would call it proven.',
   'twin-reaper':
     'Original theorycraft built around Death Domain’s Reaper and an INT-based wizard chassis. The level 1 is excellent; the question is whether two-target cantrips remain useful after the party’s real engines come online.',
+  lockadin:
+    'S because short-rest smite slots and two auras are a complete package. It is not dependent on the old extra-attack interaction; treat it as a durable smite engine that happens to have a Warlock battery.',
+  bardadin:
+    'A, not S: it is an excellent face/frontline hybrid, but its best turns are slower to come online than a pure Sorcadin and it has the same two-stat problem.',
+  'giant-barbarian':
+    'A. The throwing plan is S-tier, but this shell has fewer bonus-action attacks than the Rogue/Fighter Throwzerker and is more dependent on the STR elixir for its ceiling.',
+  'tempest-storm-sorcerer':
+    'A. Wet + maximized lightning is one of the best burst combos in the game, but it needs a party member to supply the water and a turn to set up.',
+  bladesinger:
+    'A. It is one of the best Patch 8 additions because INT covers attacks, AC and spells. The early game keeps it from S.',
+  'stars-druid':
+    'A. Starry Form is flexible enough to cover damage, healing and concentration, and the Cleric dip makes the early game safe. It is a support-grade A, not a raw-damage one.',
+  'light-cleric':
+    'A. Warding Flare and Radiance of Dawn give a cleric real control and AoE while preserving the class’s support floor. It is the pick when the party already has enough healing.',
+  'divination-wizard':
+    'A. Portent is the best dice manipulation in the game and can force a boss failure or an ally crit. The Sorc dip adds action economy but delays the top wizard spells.',
+  'ancients-paladin':
+    'A for power and S for first-clear safety. The auras are extraordinary, but the personal damage ceiling is below the top paladin multiclasses.',
+  'wild-magic-barbarian':
+    'B. The barbarian chassis is strong enough that the chaos table is a bonus rather than a liability. It is still less efficient than a focused Fighter or Rogue multiclass.',
+  'lore-bard':
+    'B. Early Magical Secrets and Cutting Words are excellent, but the build is a force multiplier rather than a personal-power pick. Its party score will usually be higher than its tier.',
+  'shadow-monk':
+    'B. Shadow Step and Darkness create real playmaking, but it is less consistent than Open Hand and needs careful positioning to avoid hurting allies.',
+  'glamour-bard':
+    'B. Temporary HP and bonus-action Command are useful, but the build has very little personal damage and needs the party to supply the kills.',
+  'hunter-ranger':
+    'B. It is reliable, simple and strong with consumables, but it lacks the surprise-round ceiling of the Gloomstalker Assassin.',
+  'arcane-archer':
+    'B. Strong level 3 arrows and Fighter feats make it useful early, but Eldritch Knight offers more defense and utility over a full run.',
+  'draconic-sorcerer':
+    'B. A good, durable pure Sorcerer, but the Sorlock’s short-rest battery is more efficient for a dedicated min/max run.',
+  'tank-rogue':
+    'B. It is a clever defensive Rogue that can hold a flank and disarm traps, but its damage is too low to compete with the main martials.',
+  'drunken-master':
+    'B. The hit-and-run plan is real and the Thief dip is efficient, but Open Hand offers more control and the Shadow Monk offers more playmaking.',
+  'beast-master-ranger':
+    'B. The companion is valuable action economy and the build is forgiving, but companion AI and lower personal burst keep it out of A.',
+  swashbuckler:
+    'B. A good pure-Rogue package with easy Sneak Attack and free disengages, but it lacks the burst of the multiclass Rogue builds.',
+  'trickery-cleric':
+    'C for optimisation. It is a fine roleplay and Shadowheart pick, but Life and Light Cleric are stronger in every min/max party.',
+  'champion-fighter':
+    'C. It works, but the subclass adds very little. Battle Master and Eldritch Knight are the Fighter choices when power matters.',
+  'four-elements-monk':
+    'C. The elemental flavour is fun, but Ki is too valuable to spend on effects that Open Hand does better or more cheaply.',
 }
 
 export const METHODOLOGY_LIMITATIONS = [
