@@ -57,14 +57,14 @@ export const BASE_BUILDS: Build[] = [
           'The Returning Pike comes back after every throw, so you never need ammunition or a second weapon. Use Frenzied Throw and the Thief bonus action to throw it repeatedly.',
       },
       {
-        name: 'Disarm and return',
+        name: 'Returning Pike basics',
         description:
-          'A cleric’s Command: Drop leaves a weapon at the enemy’s feet. Pick it up and throw it back — the enemy is disarmed and takes the damage.',
+          'The Returning Pike has Homing Weapon, so it returns to your hand after every throw. You never spend an action picking it up or re-equipping it. A normal dropped or thrown weapon does not get this benefit.',
       },
       {
         name: 'Hasted artillery',
         description:
-          'A party Haste turns the thrower’s extra action into another full throwing sequence. This is the single biggest team damage multiplier for the build.',
+          'Haste gives one extra action per turn. Outside Honour Mode it can be a full throwing sequence; in Honour Mode it is one extra attack. Action Surge, by contrast, keeps Extra Attack in Honour Mode.',
       },
     ],
     leveling: [
@@ -105,8 +105,8 @@ export const BASE_BUILDS: Build[] = [
       ],
     },
     provides: [],
-    wants: ['Command: Drop', 'Haste', 'Wet', 'Bless', 'Aura of Protection'],
-    synergyTags: ['throw', 'tb', 'martial', 'str', 'extra-attack', 'frontline'],
+    wants: ['Haste', 'Wet', 'Bless', 'Aura of Protection'],
+    synergyTags: ['throw', 'tb', 'martial', 'str', 'extra-attack', 'frontline', 'action-surge'],
     resourceFit: {
       hair: { value: 5, ability: 'STR', why: '17 → 18 STR at level 4: a full modifier breakpoint for the build that carries Act 1.' },
       vigour: { value: 5, ability: 'STR', why: '+2 STR is at its best on a Tavern Brawler thrower: more attack, more damage, more carry weight.' },
@@ -161,7 +161,7 @@ export const BASE_BUILDS: Build[] = [
       {
         name: 'Quickened control',
         description:
-          'Cast Hold Person or Hypnotic Pattern as a bonus action via Quickened Spell, then fire Eldritch Blast at the priority target. The party gets a free round while you keep dealing damage.',
+          'Cast Hold Person or Hypnotic Pattern as a bonus action via Quickened Spell, then fire Eldritch Blast at the priority target. The party can focus the controlled target while it is disabled.',
       },
       {
         name: 'Twin Haste',
@@ -193,7 +193,7 @@ export const BASE_BUILDS: Build[] = [
       g('Cloak', 'Cloak of Protection', 2, 'Quartermaster Tulli, Last Light Inn', 'AC and saves on a character who should not be hit.', undefined, true),
       g('Weapon', 'Markoheshkir', 3, 'Ramazith’s Tower', 'Arcane Battery refunds a spell slot; pick the element your party is built around.', ['Staff of Spellpower']),
       g('Helmet', 'Birthright', 3, 'Sorcerous Sundries', '+2 Charisma: more attack, damage and DC.', undefined, true),
-      g('Consumable', 'Elixir of Battlemage’s Power', 2, 'Alchemists in Acts 2–3', 'Arcane Acuity turns Eldritch Blast into a save-DC monster.', ['Elixir of Peerless Focus']),
+      g('Consumable', 'Elixir of Battlemage’s Power', 2, 'Alchemists in Acts 2–3', 'Arcane Acuity boosts Eldritch Blast’s spell attack rolls.', ['Elixir of Peerless Focus']),
     ],
     earlyGame: {
       summary:
@@ -258,7 +258,7 @@ export const BASE_BUILDS: Build[] = [
     overview:
       'The best blend of burst and party utility. Six Paladin levels give Extra Attack, Divine Smite and Aura of Protection; six Sorcerer levels give metamagic and a large pool of slots to burn on smites. When a boss is paralysed or simply cannot be allowed to live, nothing in the game matches a crit smite turn.',
     mechanics: [
-      'Divine Smite uses spell slots, and Paladin/Sorcerer multiclassing combines slots at a favourable rate.',
+      'Divine Smite uses a spell slot as a reaction on a melee weapon hit. You have one reaction per turn, so Extra Attack gives more chances to land it — not multiple smites per turn.',
       'Aura of Protection adds your CHA modifier to every nearby ally’s saves — excellent for concentration and boss control.',
       'Quickened Spell lets you cast a control spell or Haste as a bonus action, then still make two weapon attacks.',
       'Vow of Enmity gives advantage against one priority target, making Great Weapon Master and smite turns reliable.',
@@ -267,7 +267,7 @@ export const BASE_BUILDS: Build[] = [
       {
         name: 'Paralysis smite',
         description:
-          'Hold Person from any party member makes the target paralysed. Every melee hit is a critical hit — unload your highest-level smite slots.',
+          'Hold Person from any party member makes the target paralysed. Attacks within 3 m crit automatically; spend your one reaction on the biggest Divine Smite you can afford.',
       },
       {
         name: 'Vow + GWM',
@@ -312,13 +312,13 @@ export const BASE_BUILDS: Build[] = [
       ],
       powerSpikes: [
         { level: 2, note: 'Divine Smite: burst damage on demand from level 2.' },
-        { level: 5, note: 'Extra Attack doubles the number of smite opportunities.' },
+        { level: 5, note: 'Extra Attack: two chances to land a hit, but only one reaction smite per turn.' },
         { level: 6, note: 'Aura of Protection: the party’s saves improve dramatically.' },
-        { level: 9, note: 'Quickened Spell + Extra Attack: control and two smites in one turn.' },
+        { level: 9, note: 'Quickened Spell + Extra Attack: control and two attacks, with one reaction smite.' },
       ],
     },
     provides: ['Aura of Protection'],
-    wants: ['Hold Person', 'Haste', 'Bless', 'Command: Drop'],
+    wants: ['Hold Person', 'Haste', 'Bless'],
     synergyTags: ['smite', 'martial', 'charisma', 'extra-attack', 'aura-of-protection', 'frontline'],
     resourceFit: {
       hair: { value: 4, ability: 'STR', why: '17 → 18 STR improves every attack; Aura of Protection scales with CHA, so it is a real alternative.' },
@@ -420,13 +420,13 @@ export const BASE_BUILDS: Build[] = [
       powerSpikes: [
         { level: 5, note: 'Extra Attack: the archer becomes a real damage dealer.' },
         { level: 8, note: 'Assassinate: surprised enemies take automatic crits.' },
-        { level: 9, note: '20 DEX (with ASI) and the full attack bonus online.' },
+        { level: 9, note: '18 DEX with the ASI and the full attack bonus online.' },
         { level: 11, note: 'Action Surge gives a second full attack sequence in the opening turn.' },
       ],
     },
     provides: [],
     wants: ['Hold Person', 'Haste', 'Wet', 'Radiating Orbs', 'Bless'],
-    synergyTags: ['archer', 'ranged', 'dex', 'surprise', 'extra-attack', 'martial', 'scout'],
+    synergyTags: ['archer', 'ranged', 'dex', 'surprise', 'extra-attack', 'martial', 'scout', 'action-surge'],
     resourceFit: {
       hair: { value: 4, ability: 'DEX', why: '17 → 18 DEX raises AC, attack and damage, and helps the initiative that the whole build depends on.' },
       vigour: { value: 0, ability: 'STR', why: 'DEX-based; Titanstring gives a small consolation but not enough to justify the Potion.' },
@@ -839,7 +839,7 @@ export const BASE_BUILDS: Build[] = [
     },
     provides: ['Bless', 'Healing', 'Spirit Guardians'],
     wants: ['Radiating Orbs', 'Reverberation', 'Frontline', 'Face'],
-    synergyTags: ['spellcaster', 'wis', 'cleric', 'healer', 'support', 'bless', 'spirit-guardians', 'hold-person', 'command-drop', 'frontline'],
+    synergyTags: ['spellcaster', 'wis', 'cleric', 'healer', 'support', 'bless', 'spirit-guardians', 'hold-person', 'frontline'],
     resourceFit: {
       hair: { value: 3, ability: 'WIS', why: '17 → 18 WIS improves spell DC and prepared spell count, but the cleric is not the main damage dealer.' },
       vigour: { value: 0, ability: 'STR', why: 'The build does not scale with Strength.' },
@@ -1000,7 +1000,7 @@ export const BASE_BUILDS: Build[] = [
       {
         name: 'Control then burst',
         description:
-          'Hypnotic Pattern or Sleet Storm removes enemy turns. The party’s martials use the free round to focus the most dangerous target.',
+          'Hypnotic Pattern or Sleet Storm disables enemies. The party’s martials use the window to focus the most dangerous target.',
       },
     ],
     leveling: [
@@ -1083,7 +1083,7 @@ export const BASE_BUILDS: Build[] = [
       'A deliberately unranked-for-reliability pick. Wild Magic can produce brilliant turns and fight-ending disasters, which is exactly what a min/max spreadsheet is designed to avoid. It is included because the app should be honest: it is fun, but it is not the optimal Sorcerer.',
     mechanics: [
       'Wild Magic Surges trigger randomly when you cast levelled spells, creating effects you cannot plan around.',
-      'Tides of Chaos gives advantage on a roll, but the DM can trigger a surge to take it back.',
+      'Tides of Chaos gives advantage on your next attack roll, ability check or saving throw. After use, your next levelled spell has a 50% chance to trigger a Wild Magic Surge instead of the normal 5%; the charge recharges on a short or long rest.',
       'The underlying Sorcerer chassis is still good: metamagic, CHA-based casting and strong spells.',
       'Controlled Surge-style play is a roleplay choice, not a power-gaming one.',
     ],
@@ -1177,19 +1177,19 @@ export const BASE_BUILDS: Build[] = [
     feats: ['4: +1 CHA / +1 CON (18 CHA)', '9: +2 CHA (20)', '12: — (Rogue 7)'],
     damageType: 'Slashing / psychic (Sneak Attack) / necrotic (Hexblade)',
     overview:
-      'An original Patch 8 experiment rather than a copy of a published guide. Hexblade lets you attack with Charisma and gives medium armour plus a shield; Swashbuckler then adds a Sneak Attack that works when the target has no nearby ally, and Fancy Footwork lets you leave melee without eating an opportunity attack. The result is a mobile duelist who never needs Strength or Dexterity to hit.',
+      'An original Patch 8 experiment rather than a copy of a published guide. Hexblade lets you attack with Charisma and gives medium armour plus a shield; Swashbuckler then adds a Sneak Attack that works without advantage when the target has no other combatant within 2 m, and Fancy Footwork lets you leave that target without an opportunity attack for the rest of the turn. The result is a mobile duelist who never needs Strength or Dexterity to hit.',
     mechanics: [
       'Hex Warrior uses CHA for weapon attacks, so one stat drives attack rolls, spell DC, dialogue and some subclass features.',
       'Pact of the Blade’s level 5 extra attack keeps the martial half from falling behind the Rogue half.',
-      'Rakish Sneak Attack does not require advantage when the enemy is isolated, which is much easier to arrange than the normal Rogue condition.',
-      'Fancy Footwork means attacking an enemy prevents it from making opportunity attacks against you, so you can poke and reposition without Cunning Action.',
+      'Rakish Sneak Attack works without advantage if no other combatant is within 2 m of the target, or if all other combatants are more than 5 m away and you have an ally within 5 m.',
+      'Fancy Footwork prevents opportunity attacks from the target you melee attacked for the rest of your turn, so you can poke and reposition without Cunning Action.',
       'This is unproven: the build is a hypothesis about how the two Patch 8 subclasses combine, not a consensus ranking.',
     ],
     combos: [
       {
         name: 'Isolate and vanish',
         description:
-          'Attack an isolated target to trigger Rakish Sneak Attack, then walk away. Fancy Footwork prevents the opportunity attack.',
+          'Attack an enemy with no other combatant within 2 m to trigger Rakish Sneak Attack, then walk away. Fancy Footwork prevents that target’s opportunity attack for the rest of the turn.',
       },
       {
         name: 'Hold Person → crit duel',
