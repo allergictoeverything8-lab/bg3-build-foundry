@@ -416,6 +416,9 @@ export default function BuildDetailPage() {
                       <li key={`${synergy.rule.id}-${partnerId}`} className="text-sm text-parchment-300">
                         <span className="font-semibold text-gold-300">{synergy.rule.title}</span>
                         {partner && <span className="text-parchment-400"> · with {partner.name}</span>}
+                        <p className="mt-1 text-xs leading-relaxed text-parchment-400">
+                          {synergy.rule.mechanics}
+                        </p>
                       </li>
                     )
                   })}
@@ -524,6 +527,14 @@ export default function BuildDetailPage() {
                 </h3>
                 <p className="mt-1 text-xs font-medium text-gold-400">{entry.gimmick.effect}</p>
                 <p className="mt-2 text-sm leading-relaxed text-parchment-300">{entry.note}</p>
+                <p className="mt-2 text-xs leading-relaxed text-parchment-400">
+                  <span className="label">Cost: </span>
+                  {entry.gimmick.actionCost}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-parchment-400">
+                  <span className="label">Rules: </span>
+                  {entry.gimmick.mechanics}
+                </p>
                 <p className="mt-2 text-xs leading-relaxed text-parchment-400">
                   {entry.gimmick.minMax}
                 </p>

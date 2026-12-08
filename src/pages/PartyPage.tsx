@@ -260,7 +260,7 @@ export default function PartyPage() {
             {analysis.synergies.length === 0 ? (
               <div className="card p-6 text-sm text-parchment-400">
                 No cross-build combos detected yet. Try pairing a controller with a smite/archer,
-                a druid’s Create Water with lightning/cold, or a thrower with Command: Drop.
+                a druid’s Create Water with lightning/cold, or a thrower with Haste.
               </div>
             ) : (
               <div className="grid gap-4 md:grid-cols-2">
@@ -292,6 +292,44 @@ export default function PartyPage() {
                     <p className="mt-3 text-sm leading-relaxed text-parchment-400">
                       {synergy.rule.description}
                     </p>
+                    <div className="mt-4 space-y-3 rounded-lg border border-gold-700/20 bg-ink-900 p-4">
+                      <div>
+                        <p className="label mb-1">Exact mechanics</p>
+                        <p className="text-xs leading-relaxed text-parchment-300">
+                          {synergy.rule.mechanics}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="label mb-1">Action / resource cost</p>
+                        <p className="text-xs leading-relaxed text-parchment-300">
+                          {synergy.rule.actionCost}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="label mb-1">Prerequisites & limits</p>
+                        <ul className="space-y-1">
+                          {synergy.rule.requirements.map((requirement) => (
+                            <li
+                              key={requirement}
+                              className="flex gap-2 text-xs leading-relaxed text-parchment-400"
+                            >
+                              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold-600" />
+                              {requirement}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      {synergy.rule.sourceUrl && (
+                        <a
+                          href={synergy.rule.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-block text-xs font-medium text-gold-500 hover:text-gold-300"
+                        >
+                          Rules reference ↗
+                        </a>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>

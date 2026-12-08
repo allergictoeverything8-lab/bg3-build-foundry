@@ -172,10 +172,19 @@ export default function GimmicksPage() {
                 <p className="text-sm leading-relaxed text-parchment-200">{gimmick.minMax}</p>
               </div>
 
-              <div className="mt-4 grid gap-3 text-xs text-parchment-400 sm:grid-cols-2">
+              <div className="mt-4 rounded-lg border border-gold-700/20 bg-ink-900 p-4">
+                <p className="label mb-1">Exact mechanics</p>
+                <p className="text-sm leading-relaxed text-parchment-300">{gimmick.mechanics}</p>
+              </div>
+
+              <div className="mt-4 grid gap-3 text-xs text-parchment-400 sm:grid-cols-3">
                 <div>
                   <p className="label mb-1">Duration</p>
                   <p>{gimmick.duration}</p>
+                </div>
+                <div>
+                  <p className="label mb-1">Action / cost</p>
+                  <p>{gimmick.actionCost}</p>
                 </div>
                 <div>
                   <p className="label mb-1">Source</p>

@@ -158,6 +158,14 @@ export interface SynergyRule {
   title: string
   description: string
   strength: 1 | 2 | 3
+  /** Exact in-game interaction, including mode-specific rules. */
+  mechanics: string
+  /** Action/resource cost to execute the combo. */
+  actionCost: string
+  /** Conditions that must be true for the combo to work. */
+  requirements: string[]
+  /** Reference for the underlying rule. */
+  sourceUrl?: string
 }
 
 export interface EarlyGameTip {
@@ -196,6 +204,10 @@ export interface Gimmick {
   duration: string
   /** Where to get it. */
   source: string
+  /** Action/resource cost to use it. */
+  actionCost: string
+  /** Exact mechanical details and mode-specific limits. */
+  mechanics: string
   /** What it does and why it matters. */
   description: string
   /** The min/max trick. */

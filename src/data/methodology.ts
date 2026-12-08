@@ -243,3 +243,50 @@ export const METHODOLOGY_LIMITATIONS = [
   'Reddit blocked direct crawling during research. I used indexed community discussion, cross-posted Steam guides, the wiki and other build sites, and I flag where my conclusion differs from them.',
   'Experimental builds are explicitly unproven. Treat their grades as hypotheses and test them before committing a no-reload run.',
 ]
+export interface MechanicsAuditNote {
+  title: string
+  rule: string
+  sourceUrl: string
+}
+
+/**
+ * Rules corrections made after checking the actual game mechanics. These are
+ * here so future edits do not reintroduce plausible-sounding but wrong combos.
+ */
+export const MECHANICS_AUDIT: MechanicsAuditNote[] = [
+  {
+    title: 'Haste and Extra Attack',
+    rule: 'In Honour Mode, additional actions other than Action Surge do not benefit from Extra Attack. Haste grants one extra attack, not a full attack sequence. Outside Honour Mode it is a full extra Attack action.',
+    sourceUrl: 'https://bg3.wiki/wiki/List_of_sources_of_additional_resources',
+  },
+  {
+    title: 'Action Surge is the exception',
+    rule: 'Action Surge still benefits from Extra Attack in Honour Mode. A Fighter 11 with Haste and Action Surge gets 3 + 3 + 1 attacks in Honour Mode, not 3 + 3 + 3.',
+    sourceUrl: 'https://bg3.wiki/wiki/List_of_sources_of_additional_resources',
+  },
+  {
+    title: 'Divine Smite is a reaction',
+    rule: 'Divine Smite triggers on a melee weapon hit and consumes a spell slot. There is one reaction per turn, so Extra Attack creates more chances to land it, not multiple smites per turn.',
+    sourceUrl: 'https://bg3.wiki/wiki/Divine_Smite_(reaction)',
+  },
+  {
+    title: 'Ranged Flourish does not use thrown melee weapons',
+    rule: 'Slashing Flourish (Ranged) requires a ranged weapon. Returning Pike is a melee weapon with the Thrown property, so the old “Flourish the pike” synergy was removed. The flourish also only affects the bard’s own attacks.',
+    sourceUrl: 'https://bg3.wiki/wiki/Slashing_Flourish_(Ranged)',
+  },
+  {
+    title: 'Dropping a weapon is not a free throw',
+    rule: 'Command: Drop does not give the thrower a free attack. Picking up and re-equipping a dropped weapon costs an action, so the old “return to sender” combo was removed.',
+    sourceUrl: 'https://bg3.wiki/wiki/Command:_Drop',
+  },
+  {
+    title: 'Arcane Acuity is duration, not damage-built stacks',
+    rule: 'Each turn of Arcane Acuity grants +1 to spell attack and save DC, up to 7. Taking damage removes 2 turns. The Elixir of Battlemage’s Power grants 3 turns; it does not build Acuity through spell damage.',
+    sourceUrl: 'https://bg3.wiki/wiki/Arcane_Acuity_(Condition)',
+  },
+  {
+    title: 'Tides of Chaos has a defined surge risk',
+    rule: 'After use, the next levelled spell has a 50% chance to trigger a Wild Magic Surge instead of the normal 5%. The charge recharges on a short or long rest. There is no DM fiat involved.',
+    sourceUrl: 'https://bg3.wiki/wiki/Tides_of_Chaos',
+  },
+]

@@ -78,3 +78,17 @@ states this explicitly on the Methodology page.
 
 Power scores are an editorial heuristic, not a DPR simulation. Patch 8 mechanics are assumed.
 Experimental builds are hypotheses and should be tested before a no-reload run.
+
+## Mechanics accuracy
+
+Every synergy rule now records its exact action cost, prerequisites, limits, and a rules
+reference. The Methodology page includes a mechanics audit covering the cases most often
+misstated by theorycraft:
+
+- Honour Mode Haste grants one extra attack; Action Surge is the exception and keeps
+  Extra Attack.
+- Divine Smite is a reaction, so it is once per turn even with Extra Attack.
+- Ranged Slashing Flourish requires a ranged weapon; thrown melee weapons do not qualify.
+- Command: Drop does not create a free throw; re-equipping a dropped weapon costs an action.
+- Arcane Acuity is duration-based, not built by dealing spell damage.
+- Tides of Chaos has a defined 50% surge risk after use, not DM fiat.

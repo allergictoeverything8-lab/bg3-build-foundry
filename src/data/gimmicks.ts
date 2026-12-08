@@ -9,6 +9,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Sets Strength to 21 until your next long rest.',
     duration: 'Until long rest',
     source: 'Alchemists, traders and crafting recipes in Act 1 onward.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Sets STR to 21 (not +21). Lasts until long rest and is replaced by any other elixir. Attack/damage rolls use the new modifier; Titanstring damage uses it even though attack rolls use DEX.',
     description:
       'The classic min/max elixir. A character can dump Strength to 8 and still attack with 21 Strength every day. It is especially powerful with weapons that add Strength to damage.',
     minMax:
@@ -29,6 +32,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Sets Strength to 27 until your next long rest.',
     duration: 'Until long rest',
     source: 'Act 3 alchemists and high-tier traders.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Sets STR to 27 (not +27). Lasts until long rest and is replaced by any other elixir. The +8 modifier is applied to attack/damage rolls that use Strength, including Tavern Brawler throws and Titanstring damage.',
     description:
       'The late-game upgrade to Hill Giant Strength. The +8 modifier is the largest Strength breakpoint in normal play and turns any STR-scaling build into a different damage class.',
     minMax:
@@ -49,6 +55,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'On reducing an enemy to 0 HP, gain temporary HP and an extra action.',
     duration: 'Until long rest',
     source: 'Alchemists and crafting recipes in Act 1 onward.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Once per turn when you kill a hostile creature: gain 5 temporary HP and an extra action. Non-lethal KOs do not trigger it. In Honour Mode the extra action does not benefit from Extra Attack; it does not grant an extra bonus action either.',
     description:
       'An action-economy elixir. The first kill each turn can snowball into another kill, which is why it is strongest on characters with many attacks.',
     minMax:
@@ -69,6 +78,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Advantage on Concentration saves and against being Charmed; magic cannot put you to sleep.',
     duration: 'Until long rest',
     source: 'Alchemists, traders and crafting recipes.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Advantage on Concentration saves and saves against being Charmed; magic cannot put you to sleep. Lasts until long rest and is replaced by any other elixir.',
     description:
       'The concentration caster’s elixir. It does not add damage directly, but it keeps Haste, Hypnotic Pattern, Spirit Guardians and other fight-winning spells active through chip damage.',
     minMax:
@@ -86,18 +98,21 @@ export const GIMMICKS: Gimmick[] = [
     name: 'Elixir of Battlemage’s Power',
     kind: 'Elixir',
     act: 2,
-    effect: 'Gain Arcane Acuity for several turns, improving spell attack and save DC as you damage enemies.',
-    duration: 'Short combat duration; refreshes on long rest',
+    effect: 'Gain 3 turns of Arcane Acuity (+1 spell attack and save DC per turn remaining).',
+    duration: '3 turns; taking damage reduces the duration by 2 turns',
     source: 'Alchemists and traders in Acts 2–3.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Each turn of Arcane Acuity grants +1 to spell attack rolls and spell save DC, up to 7. Taking damage removes 2 turns of duration. The elixir guarantees at least 3 turns and is replaced by any other elixir.',
     description:
-      'A spell-damage elixir for characters that can stack Arcane Acuity quickly. It is best on multi-hit spellcasters who can build stacks before the important save-or-suck spell.',
+      'A spell-damage elixir that gives a large early boost to spell attack and save DC. It is strongest when the caster can avoid damage and spend the duration on the spells that matter.',
     minMax:
-      'Cast a multi-hit spell to build Acuity, then land the control spell. It is especially strong on Eldritch Blast and Magic Missile users.',
+      'Drink it before the important fight, then avoid damage to preserve the duration. Use your highest-DC control spell while the bonus is at its peak, rather than spending the first turn building stacks.',
     bestFor: ['sorlock', 'tempest-storm-sorcerer', 'draconic-sorcerer', 'evocation-wizard', 'divination-wizard', 'twin-reaper'],
     caveats: [
       'Only one elixir can be active per character.',
-      'The short duration means timing matters; do not drink it at the start of a long dungeon crawl.',
-      'If the build is not casting spells, it is wasted.',
+      'Taking damage reduces the duration by 2 turns.',
+      'Do not drink it at the start of a long dungeon crawl; save it for the fight where spell DC matters.',
     ],
     tags: ['spell-dc', 'elixir', 'caster'],
   },
@@ -109,6 +124,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Your weapon attacks crit on a roll of 19 or 20.',
     duration: 'Until long rest',
     source: 'Alchemists and traders.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Weapon attack rolls crit on 19 or 20. Does not affect spells that are not weapon attacks. Lasts until long rest and is replaced by any other elixir.',
     description:
       'A crit-fishing elixir for characters with many attack rolls. It is especially good when combined with effects that trigger on critical hits.',
     minMax:
@@ -129,6 +147,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Gain temporary hit points and the effect of Bless until your next long rest.',
     duration: 'Until long rest',
     source: 'Alchemists and traders.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Gain 10 temporary HP and the effect of Bless. This is the same Bless buff as the spell and does not stack with another Bless. Lasts until long rest and is replaced by any other elixir.',
     description:
       'A defensive elixir that also frees the cleric from casting Bless on you. It is a strong choice for a character who needs to survive the opening round.',
     minMax:
@@ -149,6 +170,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Gain Haste for 3 turns, then become Lethargic for 1 turn.',
     duration: '3 turns, then 1 turn of Lethargy',
     source: 'Traders, chests and enemy loot.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Gain Haste for 3 turns, then Lethargy for 1 turn (no actions, bonus actions or reactions). No concentration; does not stack with the Haste spell or another Haste. In Honour Mode the extra action grants only one attack, not a full Extra Attack sequence.',
     description:
       'A no-concentration Haste that can be used by any character. It is one of the strongest consumables in the game because it grants an extra action immediately.',
     minMax:
@@ -166,13 +190,16 @@ export const GIMMICKS: Gimmick[] = [
     name: 'Potion of Flying',
     kind: 'Potion',
     act: 1,
-    effect: 'Gain the ability to fly for several turns.',
-    duration: 'Several turns',
+    effect: 'Gain Flight for 10 turns.',
+    duration: '10 turns',
     source: 'Traders and chests.',
+    actionCost: 'Bonus action to drink.',
+    mechanics:
+      'Grants Flight for 10 turns. Fly uses movement, up to 18 m per turn. It is not teleportation and does not grant Disengage, so leaving an enemy’s reach can still provoke an opportunity attack.',
     description:
       'Mobility in a bottle. It lets a melee character ignore terrain and reach backline targets, and it lets an archer take a position no one else can reach.',
     minMax:
-      'Use it to bypass a boss arena’s terrain or to put a thrower directly on top of a priority target. It also prevents opportunity attacks while airborne.',
+      'Use it to bypass a boss arena’s terrain or to put a thrower directly on top of a priority target. It does not make you immune to opportunity attacks.',
     bestFor: ['throwzerker', 'giant-barbarian', 'open-hand-monk', 'shadow-monk'],
     caveats: [
       'Flying is not teleportation; you still need a path and movement.',
@@ -186,16 +213,19 @@ export const GIMMICKS: Gimmick[] = [
     name: 'Potion of Invisibility',
     kind: 'Potion',
     act: 1,
-    effect: 'Become Invisible until you attack or cast a spell.',
-    duration: 'Until you break it or it expires',
+    effect: 'Become Invisible for up to 10 turns; most actions break it.',
+    duration: '10 turns, or until broken',
     source: 'Traders, alchemists and enemy loot.',
+    actionCost: 'Bonus action to drink, or Action to throw (18 m range, 1 m radius).',
+    mechanics:
+      'Invisible for 10 turns. Ends early if you attack, cast a spell, interact with an object, take an action or bonus action, or are damaged. It is primarily a scouting/setup tool, not a free attack buff.',
     description:
       'A scouting and setup tool. It lets you position for a surprise round, escape a bad fight or set up a critical opening attack.',
     minMax:
-      'Use it on the Gloomstalker/Assassin before combat to guarantee a better opening position, or on a squishy caster to escape focus.',
+      'Use it on the Gloomstalker/Assassin before combat to improve your opening position, or on a squishy caster to escape focus.',
     bestFor: ['gloomstalker-assassin', 'shadow-monk', 'swashbuckler', 'tank-rogue'],
     caveats: [
-      'Attacking or casting breaks the effect.',
+      'Attacking, casting, interacting with an object, taking an action or bonus action, or being damaged ends the effect.',
       'It is not a substitute for the party’s stealth plan.',
       'It is a potion, so it can be used alongside an elixir.',
     ],
@@ -209,6 +239,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Throw a healing potion to heal a small cluster of allies.',
     duration: 'Instant',
     source: 'Alchemists, traders and enemy loot.',
+    actionCost: 'Normal throw action and range.',
+    mechanics:
+      'Throwing a healing potion creates a healing area where it lands, so it can heal multiple nearby creatures without a spell slot. The throw uses the normal throw action and can be affected by line of sight.',
     description:
       'Healing potions can be thrown, which turns them into a ranged, area heal. They are one of the best early-game answers to a party that is grouped up and low on HP.',
     minMax:
@@ -226,9 +259,12 @@ export const GIMMICKS: Gimmick[] = [
     name: 'Arrow of Many Targets',
     kind: 'Arrow',
     act: 1,
-    effect: 'Hits multiple targets in an area with a single arrow.',
+    effect: 'Primary target takes full damage; up to 3 secondary targets take half.',
     duration: 'Single use',
     source: 'Traders, crafters and enemy loot.',
+    actionCost: 'Ranged weapon attack; consumes the arrow.',
+    mechanics:
+      'Primary target takes normal weapon damage; up to three other targets within 18 m take half of the damage source (weapon + enchantment + ability modifier). It is not three full extra attacks.',
     description:
       'A consumable that turns one attack roll into several. It is strongest on characters with many attacks and on surprise rounds where every target is vulnerable.',
     minMax:
@@ -246,9 +282,12 @@ export const GIMMICKS: Gimmick[] = [
     name: 'Arrow of Slaying',
     kind: 'Arrow',
     act: 1,
-    effect: 'Deals heavy bonus damage to a specific creature type.',
+    effect: 'Doubles weapon damage against the listed creature type.',
     duration: 'Single use',
     source: 'Traders, crafters and enemy loot.',
+    actionCost: 'Ranged weapon attack; consumes the arrow.',
+    mechanics:
+      'Doubles weapon damage against the listed creature type, with no saving throw and no extra damage roll. Other creature types take normal damage.',
     description:
       'A boss-killing consumable when the creature type matches. It is especially valuable against humanoids, undead and other common late-game enemy types.',
     minMax:
@@ -266,9 +305,12 @@ export const GIMMICKS: Gimmick[] = [
     name: 'Smokepowder Bomb',
     kind: 'Bomb',
     act: 1,
-    effect: 'A thrown bomb that deals heavy physical damage in an area.',
+    effect: '3d4+9 Force damage in an area (DEX save halves).',
     duration: 'Single use',
     source: 'Traders, chests and enemy supplies.',
+    actionCost: 'Action to throw.',
+    mechanics:
+      'Deals 3d4+9 Force damage in an area; a Dexterity save halves the damage. It affects allies as well as enemies, so check the blast area and line of sight before throwing.',
     description:
       'One of the strongest early-game consumables. It does not care about your class, spell slots or build, which makes it a perfect Act 1 equalizer.',
     minMax:
@@ -289,6 +331,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Lets any character cast Counterspell as a reaction.',
     duration: 'Single use',
     source: 'Scribes, traders and enemy spellcasters.',
+    actionCost: 'Reaction when a creature casts a spell; consumes the scroll.',
+    mechanics:
+      'Casts Counterspell at the scroll’s fixed level; you cannot upcast it. It can be used by any class, but the scroll is consumed on use.',
     description:
       'A reaction that stops an enemy spell. It is valuable on characters who otherwise have no answer to enemy casters.',
     minMax:
@@ -309,6 +354,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Lets any character cast Haste using a scroll.',
     duration: 'Concentration, up to 10 turns',
     source: 'Scribes and traders.',
+    actionCost: 'Action to cast Haste from the scroll.',
+    mechanics:
+      'Same Haste as the spell: concentration, 10 turns, then Lethargy. In Honour Mode the extra action grants only one attack; outside it can be a full Attack action. Does not stack with Potion of Speed or another Haste.',
     description:
       'A way to give Haste to a party without a dedicated caster, or to preserve spell slots on the character who normally casts it.',
     minMax:
@@ -329,6 +377,9 @@ export const GIMMICKS: Gimmick[] = [
     effect: 'Adds your Strength modifier to ranged weapon damage.',
     duration: 'While equipped',
     source: 'Brem, Zhentarim Hideout, Act 1.',
+    actionCost: 'Passive while equipped.',
+    mechanics:
+      'Adds your current Strength modifier to damage with ranged weapon attacks made with this bow. Attack rolls still use Dexterity; the damage modifier uses the actual STR score, including a set-score elixir.',
     description:
       'The most famous STR-dump gimmick in the game. The bow uses Strength for damage, not attack rolls, so an Elixir of Hill Giant Strength turns 8 STR into +5 damage per arrow.',
     minMax:
@@ -354,7 +405,7 @@ export const GIMMICK_RULES = [
   },
   {
     title: 'Potions are a separate slot',
-    body: 'Potions such as Speed, Flying and Invisibility are not elixirs. They can be used alongside your daily elixir, which is why Potion of Speed is such a powerful min/max tool.',
+    body: 'Potions such as Speed, Flying and Invisibility are not elixirs. They can be used alongside your daily elixir. Potion of Speed grants one extra attack in Honour Mode; outside Honour Mode it grants a full extra Attack action. It still does not stack with the Haste spell.',
   },
   {
     title: 'Drink after the last long rest',
@@ -374,15 +425,15 @@ export const GIMMICK_RULES = [
 export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
   throwzerker: [
     { gimmickId: 'elixir-cloud-giant-strength', note: '27 STR is the biggest Tavern Brawler breakpoint in the game.' },
-    { gimmickId: 'potion-speed', note: 'A no-concentration extra action for a boss turn.' },
+    { gimmickId: 'potion-speed', note: 'No-concentration extra action; one attack in Honour Mode.' },
   ],
   sorlock: [
     { gimmickId: 'elixir-peerless-focus', note: 'Protect Twinned Haste or Hypnotic Pattern.' },
-    { gimmickId: 'elixir-battlemage-power', note: 'Alternative when you are casting multi-hit spells before a control spell.' },
+    { gimmickId: 'elixir-battlemage-power', note: 'Alternative when you need spell DC for a control-heavy fight.' },
   ],
   sorcadin: [
     { gimmickId: 'elixir-cloud-giant-strength', note: 'Turns a two-handed smite build into a STR carry.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for a crit-smite turn.' },
+    { gimmickId: 'potion-speed', note: 'One extra attack in Honour Mode; the reaction smite is still once per turn.' },
   ],
   'gloomstalker-assassin': [
     { gimmickId: 'titanstring-bow', note: '8 STR + Hill Giant Strength is +5 damage per arrow.' },
@@ -394,8 +445,8 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'scroll-counterspell', note: 'An extra reaction before Magical Secrets comes online.' },
   ],
   'open-hand-monk': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action and another Flurry.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for a stun-and-burst turn.' },
+    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry. In Honour Mode the extra action is one attack.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for a stun turn; in Honour Mode it is one attack, not a full Flurry.' },
   ],
   'eldritch-knight-archer': [
     { gimmickId: 'titanstring-bow', note: 'Dump STR and let the elixir supply the modifier.' },
@@ -410,7 +461,7 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'elixir-peerless-focus', note: 'Protect Spike Growth, Sleet Storm or another control spell.' },
   ],
   'evocation-wizard': [
-    { gimmickId: 'elixir-battlemage-power', note: 'Build Acuity before the control spell.' },
+    { gimmickId: 'elixir-battlemage-power', note: 'Boost save DC before the control spell.' },
     { gimmickId: 'elixir-peerless-focus', note: 'Alternative for long concentration fights.' },
   ],
   'wild-magic-sorcerer': [
@@ -421,23 +472,23 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'elixir-viciousness', note: 'Alternative for crit-focused isolated attacks.' },
   ],
   'twin-reaper': [
-    { gimmickId: 'elixir-battlemage-power', note: 'Build Acuity, then force the important save.' },
+    { gimmickId: 'elixir-battlemage-power', note: 'Boost DC, then force the important save.' },
     { gimmickId: 'elixir-peerless-focus', note: 'Alternative for concentration control.' },
   ],
   lockadin: [
     { gimmickId: 'elixir-cloud-giant-strength', note: '27 STR for the greatsword smite turns.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for a boss burst.' },
+    { gimmickId: 'potion-speed', note: 'One extra attack in Honour Mode; the reaction smite is still once per turn.' },
   ],
   bardadin: [
     { gimmickId: 'elixir-cloud-giant-strength', note: 'A STR-carry version of the Bardadin.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for flourish + smite turns.' },
+    { gimmickId: 'potion-speed', note: 'One extra attack in Honour Mode; flourish and the reaction smite are still once per turn.' },
   ],
   'giant-barbarian': [
     { gimmickId: 'elixir-cloud-giant-strength', note: 'The largest possible Tavern Brawler modifier.' },
     { gimmickId: 'potion-flying', note: 'Reach backline targets and ignore terrain.' },
   ],
   'tempest-storm-sorcerer': [
-    { gimmickId: 'elixir-battlemage-power', note: 'Build Acuity before the maximized lightning spell.' },
+    { gimmickId: 'elixir-battlemage-power', note: 'Boost spell DC before the maximized lightning.' },
     { gimmickId: 'elixir-peerless-focus', note: 'Alternative when protecting Haste.' },
   ],
   bladesinger: [
@@ -466,7 +517,7 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'elixir-peerless-focus', note: 'Protect Haste, Hypnotic Pattern or another control spell.' },
   ],
   'shadow-monk': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action and Flurry.' },
+    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry.' },
     { gimmickId: 'potion-invisibility', note: 'Set up the perfect shadow/surprise position.' },
   ],
   'glamour-bard': [
@@ -490,8 +541,8 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'potion-throw-healing', note: 'Use bonus-action mobility to rescue clustered allies.' },
   ],
   'drunken-master': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action and Flurry.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for a hit-and-run burst.' },
+    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for a hit-and-run burst; one attack in Honour Mode.' },
   ],
   'beast-master-ranger': [
     { gimmickId: 'titanstring-bow', note: 'Dump STR and let the elixir supply the modifier.' },
@@ -507,10 +558,10 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
   ],
   'champion-fighter': [
     { gimmickId: 'elixir-cloud-giant-strength', note: '27 STR for a simple two-handed crit build.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for an Action Surge turn.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for an Action Surge turn; one attack in Honour Mode.' },
   ],
   'four-elements-monk': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action and Flurry.' },
+    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry.' },
   ],
 }
 

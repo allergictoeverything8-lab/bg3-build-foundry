@@ -6,6 +6,7 @@ import {
   DIVERGENCE_NOTES,
   GRADE_CRITERIA,
   GRADE_THRESHOLDS,
+  MECHANICS_AUDIT,
   METHODOLOGY_LIMITATIONS,
 } from '../data/methodology'
 import { BUILD_BY_ID, TIER_META } from '../data/builds'
@@ -113,6 +114,34 @@ export default function MethodologyPage() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      <section className="mb-12">
+        <div className="mb-5">
+          <p className="label mb-1">Rules accuracy</p>
+          <h2 className="section-title">Mechanics audit</h2>
+          <p className="mt-2 max-w-3xl text-sm text-parchment-400">
+            These are the places where the app was corrected after checking the actual BG3
+            rules. Every synergy card now carries its exact action cost, prerequisites and
+            limits; the entries below are the ones that most often get hand-waved.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {MECHANICS_AUDIT.map((note) => (
+            <div key={note.title} className="card p-5">
+              <h3 className="font-display text-base font-semibold text-gold-300">{note.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-parchment-300">{note.rule}</p>
+              <a
+                href={note.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-block text-xs font-medium text-gold-500 hover:text-gold-300"
+              >
+                Rules reference ↗
+              </a>
+            </div>
+          ))}
         </div>
       </section>
 

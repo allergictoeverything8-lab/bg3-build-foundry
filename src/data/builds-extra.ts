@@ -84,7 +84,7 @@ export const EXTRA_BUILDS: Build[] = [
       {
         name: 'Hold Person → crit smite',
         description:
-          'A cleric’s Hold Person makes the target paralysed. Your melee hits crit automatically; unload the highest-level slots.',
+          'Hold Person makes the target paralysed; attacks within 3 m crit automatically. Spend your one reaction on the highest-level smite you want to land this turn.',
       },
     ],
     leveling: [
@@ -117,13 +117,13 @@ export const EXTRA_BUILDS: Build[] = [
       ],
       powerSpikes: [
         { level: 2, note: 'Divine Smite: immediate burst.' },
-        { level: 5, note: 'Extra Attack: two smite opportunities per turn.' },
+        { level: 5, note: 'Extra Attack: two chances to land a hit, but only one reaction smite per turn.' },
         { level: 7, note: 'Aura of Hate + Aura of Protection: offense and defense together.' },
         { level: 12, note: 'Warlock 5: more short-rest smite slots.' },
       ],
     },
     provides: ['Aura of Protection'],
-    wants: ['Hold Person', 'Haste', 'Bless', 'Command: Drop'],
+    wants: ['Hold Person', 'Haste', 'Bless'],
     synergyTags: ['smite', 'martial', 'charisma', 'extra-attack', 'aura-of-protection', 'frontline'],
     resourceFit: {
       hair: { value: 4, ability: 'STR', why: '17 → 18 STR improves every attack. CHA is the alternative if you are the party face.' },
@@ -175,7 +175,7 @@ export const EXTRA_BUILDS: Build[] = [
       {
         name: 'Flourish → smite',
         description:
-          'Open with Slashing Flourish, then use the attack action for two smite chances. The flourish adds damage without consuming a spell slot.',
+          'Open with Slashing Flourish, then use the attack action for two attack rolls. You still only have one reaction, so choose the best hit for Divine Smite; the flourish itself costs no spell slot.',
       },
       {
         name: 'Aura + face',
@@ -315,8 +315,8 @@ export const EXTRA_BUILDS: Build[] = [
       ],
     },
     provides: [],
-    wants: ['Command: Drop', 'Haste', 'Bless', 'Aura of Protection'],
-    synergyTags: ['throw', 'tb', 'martial', 'str', 'extra-attack', 'frontline', 'giant'],
+    wants: ['Haste', 'Bless', 'Aura of Protection'],
+    synergyTags: ['throw', 'tb', 'martial', 'str', 'extra-attack', 'frontline', 'giant', 'action-surge'],
     resourceFit: {
       hair: { value: 5, ability: 'STR', why: '17 → 18 STR at level 4 is exactly what a Tavern Brawler wants.' },
       vigour: { value: 5, ability: 'STR', why: '+2 STR is a direct damage multiplier for the whole build.' },
@@ -1158,7 +1158,7 @@ export const EXTRA_BUILDS: Build[] = [
       g('Ring', 'Ring of Protection', 1, 'Steal the Sacred Idol quest', 'AC and saves for a skirmisher.'),
       g('Cloak', 'Cloak of Displacement', 3, 'Act 3 vendors', 'Attackers have disadvantage until you take damage.', ['Cloak of Protection']),
       g('Gloves', 'Gloves of Soul Catching', 3, 'House of Hope', 'Unarmed attacks heal and add force damage.'),
-      g('Consumable', 'Elixir of Bloodlust', 1, 'Craft or buy from alchemists', 'A kill grants another action, which means another Flurry.', ['Elixir of Hill Giant Strength']),
+      g('Consumable', 'Elixir of Bloodlust', 1, 'Craft or buy from alchemists', 'A kill grants an extra action; use your remaining bonus action for Flurry. The extra action does not refund Ki.', ['Elixir of Hill Giant Strength']),
     ],
     earlyGame: {
       summary:
@@ -1228,9 +1228,9 @@ export const EXTRA_BUILDS: Build[] = [
           'Activate Mantle of Inspiration before combat when possible. The temporary HP absorbs the first round of enemy burst.',
       },
       {
-        name: 'Command: Drop → thrower',
+        name: 'Mantle of Majesty → action denial',
         description:
-          'Use Command: Drop on an armed enemy, then let the Tavern Brawler thrower hurl the weapon back.',
+          'While Mantle of Majesty is active, cast Command as a bonus action each turn. Use Grovel, Approach or Flee to remove an enemy action; the target still gets a Wisdom save.',
       },
     ],
     leveling: sc('Bard', 'College of Glamour', 3, {
@@ -1270,7 +1270,7 @@ export const EXTRA_BUILDS: Build[] = [
     },
     provides: ['Bardic Inspiration', 'Healing', 'Temp HP', 'Control', 'Command: Drop'],
     wants: ['Frontline', 'Thrower', 'Aura of Protection'],
-    synergyTags: ['spellcaster', 'charisma', 'bard', 'face', 'support', 'control', 'command-drop', 'temp-hp'],
+    synergyTags: ['spellcaster', 'charisma', 'bard', 'face', 'support', 'control', 'temp-hp'],
     resourceFit: {
       hair: { value: 3, ability: 'CHA', why: '17 → 18 CHA improves spell DC, Mantle scaling and dialogue.' },
       vigour: { value: 0, ability: 'STR', why: 'No Strength scaling.' },
@@ -1310,7 +1310,7 @@ export const EXTRA_BUILDS: Build[] = [
     primaryAbility: 'DEX',
     secondaryAbility: 'WIS',
     pointBuy: ab(8, 15, 14, 8, 14, 10),
-    feats: ['4: Sharpshooter', '8: +2 DEX (20)', '12: — (Barbarian 1)'],
+    feats: ['4: Sharpshooter', '8: +1 DEX / +1 WIS (18 DEX)', '12: — (Barbarian 1)'],
     damageType: 'Piercing (bow)',
     overview:
       'A straightforward archer that uses Hunter’s Horde Breaker and Volley to hit multiple targets. It is less bursty than the Gloomstalker Assassin but easier to play and less dependent on surprise rounds. The Barbarian level is optional flavour for Minsc; take Fighter 1 instead for a stricter min/max version.',
@@ -1340,7 +1340,7 @@ export const EXTRA_BUILDS: Build[] = [
       lv(5, 'Ranger 5', ['Extra Attack']),
       lv(6, 'Ranger 6', ['Favoured Enemy improvement']),
       lv(7, 'Ranger 7', ['Defensive tactic']),
-      lv(8, 'Ranger 8', ['Feat: +2 DEX']),
+      lv(8, 'Ranger 8', ['Feat: +1 DEX / +1 WIS'], '18 DEX.'),
       lv(9, 'Ranger 9', ['Level 3 spells']),
       lv(10, 'Ranger 10', ['Hide in Plain Sight']),
       lv(11, 'Ranger 11', ['Volley']),
@@ -1422,7 +1422,7 @@ export const EXTRA_BUILDS: Build[] = [
       {
         name: 'Action Surge + arrows',
         description:
-          'Use Action Surge with your best arrows on the turn that decides the fight. The extra action is another full attack sequence.',
+          'Use Action Surge with your best arrows on the turn that decides the fight. Action Surge grants a full extra action and works with Extra Attack even in Honour Mode, unlike Haste’s extra action.',
       },
     ],
     leveling: sc('Fighter', 'Arcane Archer', 3, {
@@ -1731,7 +1731,7 @@ export const EXTRA_BUILDS: Build[] = [
       g('Ring', 'Ring of Protection', 1, 'Steal the Sacred Idol quest', 'AC and saves on a skirmisher.'),
       g('Cloak', 'Cloak of Displacement', 3, 'Act 3 vendors', 'Attackers have disadvantage until you take damage.', ['Cloak of Protection']),
       g('Gloves', 'Gloves of Soul Catching', 3, 'House of Hope', 'Unarmed attacks heal and add force damage.'),
-      g('Consumable', 'Elixir of Bloodlust', 1, 'Craft or buy from alchemists', 'A kill grants another action, which means another Flurry.', ['Elixir of Hill Giant Strength']),
+      g('Consumable', 'Elixir of Bloodlust', 1, 'Craft or buy from alchemists', 'A kill grants an extra action; use your remaining bonus action for Flurry. The extra action does not refund Ki.', ['Elixir of Hill Giant Strength']),
     ],
     earlyGame: {
       summary:
@@ -1790,7 +1790,7 @@ export const EXTRA_BUILDS: Build[] = [
     primaryAbility: 'DEX',
     secondaryAbility: 'WIS',
     pointBuy: ab(8, 15, 14, 8, 14, 10),
-    feats: ['5: Sharpshooter', '9: +2 DEX (20)', '12: — (Ranger 11)'],
+    feats: ['5: Sharpshooter', '9: +1 DEX / +1 WIS (18 DEX)', '12: — (Ranger 11)'],
     damageType: 'Piercing (bow) / companion',
     overview:
       'A ranger that brings a permanent beast companion, adding a body that can block, flank and apply control. It is less optimized than the Gloomstalker but much easier to play, and the companion is valuable in Honour Mode action economy.',
@@ -1821,7 +1821,7 @@ export const EXTRA_BUILDS: Build[] = [
       lv(6, 'Ranger 5', ['Extra Attack']),
       lv(7, 'Ranger 6', ['Favoured Enemy improvement']),
       lv(8, 'Ranger 7', ['Companion feature']),
-      lv(9, 'Ranger 8', ['Feat: +2 DEX']),
+      lv(9, 'Ranger 8', ['Feat: +1 DEX / +1 WIS'], '18 DEX.'),
       lv(10, 'Ranger 9', ['Level 3 spells']),
       lv(11, 'Ranger 10', ['Hide in Plain Sight']),
       lv(12, 'Ranger 11', ['Companion feature']),
@@ -1888,8 +1888,8 @@ export const EXTRA_BUILDS: Build[] = [
     overview:
       'A straightforward Rogue that uses Swashbuckler’s isolated-target Sneak Attack and Fancy Footwork to fight without needing a flanking partner. It is a good skill monkey and face, but it does not reach the damage of a dedicated martial multiclass.',
     mechanics: [
-      'Rakish Sneak Attack works against an isolated enemy even without advantage, making solo fights much easier.',
-      'Fancy Footwork prevents opportunity attacks from a target you melee attacked, so you can reposition freely.',
+      'Rakish Sneak Attack works without advantage if no other combatant is within 2 m of the target, or if all other combatants are more than 5 m away and you have an ally within 5 m.',
+      'Fancy Footwork prevents opportunity attacks from the target you melee attacked for the rest of your turn, so you can reposition freely.',
       'Cunning Action, Expertise and Rogue levels provide excellent skill coverage.',
       'High Charisma makes the build a natural secondary face.',
     ],
@@ -1897,7 +1897,7 @@ export const EXTRA_BUILDS: Build[] = [
       {
         name: 'Isolate and disengage',
         description:
-          'Attack an enemy with no nearby ally to trigger Rakish Sneak Attack, then walk away without an opportunity attack.',
+          'Attack an enemy with no other combatant within 2 m to trigger Rakish Sneak Attack, then walk away without an opportunity attack from that target for the rest of the turn.',
       },
       {
         name: 'Hold Person → crit',
@@ -2208,7 +2208,7 @@ export const EXTRA_BUILDS: Build[] = [
       g('Ring', 'Ring of Protection', 1, 'Steal the Sacred Idol quest', 'AC and saves on a skirmisher.'),
       g('Cloak', 'Cloak of Displacement', 3, 'Act 3 vendors', 'Attackers have disadvantage until you take damage.', ['Cloak of Protection']),
       g('Gloves', 'Gloves of Soul Catching', 3, 'House of Hope', 'Unarmed attacks heal and add force damage.'),
-      g('Consumable', 'Elixir of Bloodlust', 1, 'Craft or buy from alchemists', 'A kill grants another action, which means another Flurry.', ['Elixir of Hill Giant Strength']),
+      g('Consumable', 'Elixir of Bloodlust', 1, 'Craft or buy from alchemists', 'A kill grants an extra action; use your remaining bonus action for Flurry. The extra action does not refund Ki.', ['Elixir of Hill Giant Strength']),
     ],
     earlyGame: {
       summary:
