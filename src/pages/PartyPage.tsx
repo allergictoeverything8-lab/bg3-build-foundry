@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { BUILDS, BUILD_BY_ID } from '../data/builds'
 import { FINITE_RESOURCES } from '../data/resources'
+import { getGimmickLoadout } from '../data/gimmicks'
 import { analyzeParty, PARTY_SIZE } from '../lib/party'
 import { breakpointNote, formatModifier, projectedScore } from '../lib/stats'
 import { useParty } from '../store/PartyContext'
@@ -410,6 +411,75 @@ export default function PartyPage() {
                           Assumes a +2/+1 racial assignment and no ASI/feats; use it to judge the
                           breakpoint, not the final character sheet.
                         </p>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+
+          <section className="card p-6">
+            <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-center gap-2">
+                <FlaskConical size={20} className="text-gold-500" />
+                <h2 className="section-title">Daily consumable loadout</h2>
+              </div>
+              <Link to="/gimmicks" className="text-sm font-medium text-gold-400 hover:text-gold-300">
+                Open Gimmick Lab →
+              </Link>
+            </div>
+            <p className="mt-2 max-w-3xl text-sm text-parchment-400">
+              One primary elixir per character. Potions, arrows, scrolls and items can be used
+              alongside it; alternative elixirs are listed for different fights.
+            </p>
+            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {partyBuilds.map((build) => {
+                const loadout = getGimmickLoadout(build.id)
+                const primary = loadout.find((entry) => entry.slot === 'Primary elixir')
+                const alternatives = loadout.filter(
+                  (entry) => entry.slot === 'Alternative elixir',
+                )
+                const others = loadout.filter((entry) => entry.gimmick.kind !== 'Elixir')
+                return (
+                  <div
+                    key={build.id}
+                    className="rounded-lg border border-gold-700/20 bg-ink-900 p-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <TierBadge tier={build.tier} size="sm" />
+                      <Link
+                        to={`/builds/${build.id}`}
+                        className="truncate text-sm font-semibold text-parchment-100 hover:text-gold-300"
+                      >
+                        {build.name}
+                      </Link>
+                    </div>
+                    {primary ? (
+                      <div className="mt-3">
+                        <p className="text-xs font-medium text-gold-400">
+                          {primary.gimmick.name}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-parchment-400">
+                          {primary.note}
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="mt-3 text-xs text-parchment-400">No daily elixir needed.</p>
+                    )}
+                    {alternatives.length > 0 && (
+                      <p className="mt-2 text-[11px] text-parchment-400">
+                        Alternative: {alternatives.map((entry) => entry.gimmick.name).join(', ')}
+                      </p>
+                    )}
+                    {others.length > 0 && (
+                      <div className="mt-3 space-y-1 border-t border-gold-700/15 pt-3">
+                        {others.map((entry) => (
+                          <p key={entry.gimmickId} className="text-xs text-parchment-300">
+                            <span className="text-gold-500">{entry.gimmick.name}</span>
+                            <span className="text-parchment-400"> — {entry.note}</span>
+                          </p>
+                        ))}
                       </div>
                     )}
                   </div>

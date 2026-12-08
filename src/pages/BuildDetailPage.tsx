@@ -15,6 +15,7 @@ import {
 import { BUILDS, BUILD_BY_ID, TIER_META } from '../data/builds'
 import { ACT_TIMELINE, FINITE_RESOURCES } from '../data/resources'
 import { BUILD_VERDICTS } from '../data/methodology'
+import { getGimmickLoadout } from '../data/gimmicks'
 import { analyzeParty } from '../lib/party'
 import { useParty } from '../store/PartyContext'
 import type { Act } from '../types'
@@ -68,6 +69,7 @@ export default function BuildDetailPage() {
   const partyFull = partyIds.length >= 4 && !inParty
   const tierMeta = TIER_META[build.tier]
   const verdict = BUILD_VERDICTS[build.id]
+  const gimmickLoadout = getGimmickLoadout(build.id)
 
   return (
     <div className="space-y-10">
@@ -489,6 +491,47 @@ export default function BuildDetailPage() {
           })}
         </div>
       </section>
+
+      {gimmickLoadout.length > 0 && (
+        <section className="card p-6">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-2">
+              <FlaskConical size={20} className="text-gold-500" />
+              <h2 className="section-title">Gimmick loadout</h2>
+            </div>
+            <Link to="/gimmicks" className="text-sm font-medium text-gold-400 hover:text-gold-300">
+              Open Gimmick Lab →
+            </Link>
+          </div>
+          <p className="mt-2 max-w-3xl text-sm text-parchment-400">
+            One primary elixir per character. Potions, arrows, scrolls and items can be used
+            alongside it; alternative elixirs are listed for different fights.
+          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {gimmickLoadout.map((entry) => (
+              <div
+                key={`${entry.gimmickId}-${entry.slot}`}
+                className="rounded-lg border border-gold-700/20 bg-ink-900 p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="chip">{entry.slot}</span>
+                  <span className="text-[11px] text-parchment-400">
+                    Act {entry.gimmick.act}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-display text-sm font-semibold text-parchment-100">
+                  {entry.gimmick.name}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-gold-400">{entry.gimmick.effect}</p>
+                <p className="mt-2 text-sm leading-relaxed text-parchment-300">{entry.note}</p>
+                <p className="mt-2 text-xs leading-relaxed text-parchment-400">
+                  {entry.gimmick.minMax}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="grid gap-6 md:grid-cols-2">
         <div className="card border-emerald-700/30 p-6">

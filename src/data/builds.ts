@@ -1,4 +1,5 @@
 import type { Build, GearItem, LevelStep } from '../types'
+import { EXTRA_BUILDS } from './builds-extra'
 
 const lv = (level: number, title: string, picks: string[], note?: string): LevelStep => ({
   level,
@@ -17,7 +18,7 @@ const g = (
   optional = false,
 ): GearItem => ({ slot, name, act, source, note, alternatives, optional })
 
-export const BUILDS: Build[] = [
+export const BASE_BUILDS: Build[] = [
   {
     id: 'throwzerker',
     name: 'The Throwzerker',
@@ -1369,6 +1370,8 @@ export const BUILDS: Build[] = [
     ],
   },
 ]
+
+export const BUILDS: Build[] = [...BASE_BUILDS, ...EXTRA_BUILDS]
 
 export const BUILD_BY_ID: Record<string, Build> = Object.fromEntries(
   BUILDS.map((b) => [b.id, b]),

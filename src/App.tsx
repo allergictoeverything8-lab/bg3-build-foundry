@@ -7,6 +7,7 @@ import PartyPage from './pages/PartyPage'
 import TiersPage from './pages/TiersPage'
 import ResourcesPage from './pages/ResourcesPage'
 import MethodologyPage from './pages/MethodologyPage'
+import GimmicksPage from './pages/GimmicksPage'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/tiers" element={<TiersPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/methodology" element={<MethodologyPage />} />
+          <Route path="/gimmicks" element={<GimmicksPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
