@@ -477,7 +477,7 @@ export const BASE_BUILDS: Build[] = [
       {
         name: 'Ranged Slashing Flourish',
         description:
-          'Use it with a bow to damage two targets. It also works with a thrown weapon, so a Throwing build can benefit from your bonus action.',
+          'Use it with a bow to damage two targets. The second target can be the same enemy, making it a strong single-target burst option as well.',
       },
       {
         name: 'Hold Person + volley',
@@ -530,7 +530,7 @@ export const BASE_BUILDS: Build[] = [
     },
     provides: ['Bardic Inspiration', 'Healing', 'Ranged Slashing Flourish', 'Haste'],
     wants: ['Frontline', 'Aura of Protection', 'Radiating Orbs'],
-    synergyTags: ['archer', 'ranged', 'dex', 'charisma', 'bard', 'face', 'control', 'ranged-flourish'],
+    synergyTags: ['archer', 'ranged', 'dex', 'charisma', 'bard', 'face', 'control'],
     resourceFit: {
       hair: { value: 3, ability: 'DEX', why: '17 → 18 DEX helps attack, damage and AC; CHA is the alternative if you are the only face.' },
       vigour: { value: 0, ability: 'STR', why: 'No meaningful Strength scaling.' },
