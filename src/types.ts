@@ -79,6 +79,12 @@ export interface BuildSource {
   url: string
 }
 
+export interface DailyStatOverride {
+  ability: Ability
+  value: number
+  source: string
+}
+
 export interface Build {
   id: string
   name: string
@@ -107,6 +113,8 @@ export interface Build {
   primaryAbility: Ability
   /** Secondary stat, e.g. DEX for AC or CON for concentration. */
   secondaryAbility?: Ability
+  /** Daily set-score effects (e.g. Hill Giant Strength) for projected stat displays. */
+  dailyStatOverrides?: DailyStatOverride[]
   /** 15-point-buy spread before racial bonuses. */
   pointBuy: Record<Ability, number>
   /** ASI/feat plan at 4/8/12 in short form. */

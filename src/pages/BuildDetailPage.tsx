@@ -16,6 +16,7 @@ import { BUILDS, BUILD_BY_ID, TIER_META } from '../data/builds'
 import { ACT_TIMELINE, FINITE_RESOURCES } from '../data/resources'
 import { BUILD_VERDICTS } from '../data/methodology'
 import { getGimmickLoadout } from '../data/gimmicks'
+import { getMetaStatus, META_AUDIT } from '../data/meta'
 import { analyzeParty } from '../lib/party'
 import { useParty } from '../store/PartyContext'
 import type { Act } from '../types'
@@ -70,6 +71,8 @@ export default function BuildDetailPage() {
   const tierMeta = TIER_META[build.tier]
   const verdict = BUILD_VERDICTS[build.id]
   const gimmickLoadout = getGimmickLoadout(build.id)
+  const metaStatus = getMetaStatus(build.id)
+  const metaAudit = META_AUDIT[build.id]
 
   return (
     <div className="space-y-10">
@@ -89,11 +92,19 @@ export default function BuildDetailPage() {
                 <h1 className="font-display text-3xl font-bold text-parchment-100 md:text-4xl">
                   {build.name}
                 </h1>
-                {build.experimental && (
-                  <span className="rounded-full border border-arcane-400/50 bg-arcane-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-arcane-400">
-                    Experimental
-                  </span>
-                )}
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                    metaStatus === 'Core meta'
+                      ? 'border-gold-500/50 bg-gold-500/10 text-gold-300'
+                      : metaStatus === 'Viable'
+                        ? 'border-sky-400/40 bg-sky-500/10 text-sky-300'
+                        : metaStatus === 'Off-meta'
+                          ? 'border-parchment-400/25 bg-parchment-400/5 text-parchment-400'
+                          : 'border-arcane-400/50 bg-arcane-500/10 text-arcane-400'
+                  }`}
+                >
+                  {metaStatus}
+                </span>
               </div>
               <p className="mt-1 font-medium text-gold-400">{build.split}</p>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-parchment-400 md:text-base">
@@ -180,6 +191,45 @@ export default function BuildDetailPage() {
         </div>
       )}
 
+      {metaAudit && (
+        <section className="card p-6">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="label mb-1">Meta check</p>
+              <h2 className="section-title">{metaStatus}</h2>
+            </div>
+            <span className="text-xs text-parchment-400">
+              Based on published Patch 8 builds and community discussion
+            </span>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="rounded-lg border border-gold-700/20 bg-ink-900 p-4">
+              <p className="label mb-1">Optimized split / variant</p>
+              <p className="text-sm leading-relaxed text-parchment-200">
+                {metaAudit.optimizedSplit}
+              </p>
+            </div>
+            <div className="rounded-lg border border-gold-700/20 bg-ink-900 p-4">
+              <p className="label mb-1">Research note</p>
+              <p className="text-sm leading-relaxed text-parchment-300">{metaAudit.note}</p>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {metaAudit.sources.map((source) => (
+              <a
+                key={source.url}
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-gold-500 hover:text-gold-300"
+              >
+                {source.label} <ExternalLink size={11} />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
           <h2 className="section-title mb-4">Why it works</h2>
@@ -223,6 +273,12 @@ export default function BuildDetailPage() {
               {build.feats.map((feat) => (
                 <p key={feat} className="flex gap-2">
                   <Swords size={13} className="mt-0.5 shrink-0 text-gold-600" /> {feat}
+                </p>
+              ))}
+              {build.dailyStatOverrides?.map((override) => (
+                <p key={override.ability} className="flex gap-2 text-sky-300">
+                  <Swords size={13} className="mt-0.5 shrink-0 text-sky-400" />
+                  Daily: {override.ability} set to {override.value} by {override.source}
                 </p>
               ))}
             </div>

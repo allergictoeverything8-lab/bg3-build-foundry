@@ -9,6 +9,7 @@ import {
   MECHANICS_AUDIT,
   METHODOLOGY_LIMITATIONS,
 } from '../data/methodology'
+import { META_AUDIT_NOTE } from '../data/meta'
 import { BUILD_BY_ID, TIER_META } from '../data/builds'
 import type { Tier } from '../types'
 import PageHeader from '../components/PageHeader'
@@ -33,6 +34,16 @@ export default function MethodologyPage() {
         <div className="mb-5 flex items-center gap-2">
           <Scale size={20} className="text-gold-500" />
           <h2 className="section-title">The rubric</h2>
+        </div>
+        <div className="mb-6 rounded-xl border border-gold-500/30 bg-gold-500/5 p-5">
+          <p className="label mb-1">Meta audit</p>
+          <p className="text-sm leading-relaxed text-parchment-300">{META_AUDIT_NOTE}</p>
+          <Link
+            to="/builds"
+            className="mt-3 inline-block text-sm font-medium text-gold-400 hover:text-gold-300"
+          >
+            Filter the library by meta status →
+          </Link>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           {GRADE_CRITERIA.map((criterion) => (
@@ -187,7 +198,7 @@ export default function MethodologyPage() {
             about Patch 8 subclass interactions.
           </p>
           <div className="mt-5 space-y-3">
-            {['rakish-duelist', 'twin-reaper'].map((id) => {
+            {['divination-wizard', 'twin-reaper'].map((id) => {
               const build = BUILD_BY_ID[id]
               return (
                 <Link

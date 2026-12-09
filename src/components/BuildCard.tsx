@@ -2,7 +2,15 @@ import { Link } from 'react-router-dom'
 import { Check, Plus } from 'lucide-react'
 import type { Build } from '../types'
 import { useParty } from '../store/PartyContext'
+import { getMetaStatus } from '../data/meta'
 import TierBadge from './TierBadge'
+
+const STATUS_STYLES: Record<string, string> = {
+  'Core meta': 'border-gold-500/50 bg-gold-500/10 text-gold-300',
+  Viable: 'border-sky-400/40 bg-sky-500/10 text-sky-300',
+  'Off-meta': 'border-parchment-400/25 bg-parchment-400/5 text-parchment-400',
+  Experimental: 'border-arcane-400/40 bg-arcane-500/10 text-arcane-400',
+}
 
 export default function BuildCard({
   build,
@@ -12,6 +20,8 @@ export default function BuildCard({
   compact?: boolean
 }) {
   const { isInParty, toggleBuild, partyIds } = useParty()
+  const status = getMetaStatus(build.id)
+  const statusLabel = status === 'Core meta' ? 'Meta' : status
   const inParty = isInParty(build.id)
   const full = partyIds.length >= 4 && !inParty
 
@@ -25,11 +35,9 @@ export default function BuildCard({
               <h3 className="truncate font-display text-lg font-semibold text-parchment-100 group-hover:text-gold-300">
                 {build.name}
               </h3>
-              {build.experimental && (
-                <span className="rounded-full border border-arcane-400/40 bg-arcane-500/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-arcane-400">
-                  Experimental
-                </span>
-              )}
+              <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${STATUS_STYLES[status]}`}>
+                {statusLabel}
+              </span>
             </div>
             <p className="mt-0.5 truncate text-xs text-gold-500/90">{build.split}</p>
           </div>
