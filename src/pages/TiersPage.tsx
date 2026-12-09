@@ -112,10 +112,12 @@ export default function TiersPage() {
             Experimental builds are not hidden recommendations
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-parchment-400">
-            The Rakish Duelist and Twin Reaper are original theorycraft using Patch 8 subclasses.
+            The Divination Controller and Twin Reaper are original theorycraft using Patch 8 subclasses.
             Their B grades are hypotheses about how the mechanics combine, not established
-            community consensus. Test them on a save before committing a no-reload run, and
-            respec at Withers if they underperform.
+            community consensus. The Rakish Duelist is now a published, viable build; its
+            level order has been updated to the community-recommended Rogue-first sequence. Test
+            experimental builds on a save before committing a no-reload run, and respec at
+            Withers if they underperform.
           </p>
         </div>
       </div>

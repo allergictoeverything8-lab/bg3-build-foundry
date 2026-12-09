@@ -557,8 +557,13 @@ export default function PartyPage() {
                         </div>
                       </td>
                       {(['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'] as const).map((ability) => {
+                        const override = build.dailyStatOverrides?.find(
+                          (entry) => entry.ability === ability,
+                        )
                         const boost = resourceBoost(build.id, ability)
-                        const score = projectedScore(build, ability) + boost
+                        const score = override
+                          ? override.value
+                          : projectedScore(build, ability) + boost
                         const primary = ability === build.primaryAbility
                         return (
                           <td key={ability} className="px-3 py-4 text-center">
@@ -576,8 +581,16 @@ export default function PartyPage() {
                             <span className="ml-1 text-xs text-parchment-400">
                               {formatModifier(score)}
                             </span>
-                            {boost > 0 && (
-                              <span className="block text-[10px] text-gold-500">+{boost} perm.</span>
+                            {override ? (
+                              <span className="block text-[10px] text-sky-300">
+                                set by {override.source.replace('Elixir of ', '')}
+                              </span>
+                            ) : (
+                              boost > 0 && (
+                                <span className="block text-[10px] text-gold-500">
+                                  +{boost} perm.
+                                </span>
+                              )
                             )}
                           </td>
                         )

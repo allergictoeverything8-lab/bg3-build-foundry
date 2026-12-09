@@ -135,9 +135,9 @@ export const DIVERGENCE_NOTES: DivergenceNote[] = [
   {
     buildId: 'open-hand-monk',
     consensus: 'Regularly called one of the safest Honour Mode damage dealers.',
-    ourGrade: 'A.',
+    ourGrade: 'S.',
     reasoning:
-      'Stunning Strike is excellent, but the build is Ki-hungry and loses value in fights where the monk cannot reach the priority target. It also needs short rests that other builds may not want.',
+      'The meta version is Tavern Brawler + Hill/Cloud Giant Strength, not a DEX auto-attacker. The 6/3/3 split takes Thief at 9 and Ki Resonation at 12, and the daily STR elixir turns the build into a genuine damage engine.',
   },
   {
     buildId: 'life-cleric',
@@ -149,9 +149,9 @@ export const DIVERGENCE_NOTES: DivergenceNote[] = [
   {
     buildId: 'moon-druid',
     consensus: 'Often S-tier for the early game and for no-reload runs.',
-    ourGrade: 'B.',
+    ourGrade: 'A.',
     reasoning:
-      'At level 2, Wild Shape is arguably the best feature in the game. Over 12 levels, though, STR/DEX items and permanent stat boosts do not improve wild-shape attacks, which is a major min/max cost.',
+      'The Tavern Brawler version is a real damage meta, especially with Earth Myrmidon’s Grounded Thunder Strike. It remains below the top damage builds because of form-dependent timing and concentration/resource competition.',
   },
   {
     buildId: 'wild-magic-sorcerer',
@@ -166,7 +166,7 @@ export const BUILD_VERDICTS: Record<string, string> = {
   throwzerker:
     'Consensus #1 in several current lists, and I agree. It converts the party’s cheapest resources (Tavern Brawler, Returning Pike, STR boosts) into the most reliable full-run damage.',
   sorlock:
-    'Consensus top-three, and I agree. It loses a little for short-rest dependence and mid-game timing, but it is the most complete ranged carry.',
+    'Consensus top-three, and I agree. Take Warlock 2 first for Agonizing/Repelling Blast; leaving it until 12 delays the engine. The build loses a little for short-rest dependence, but it is the most complete ranged carry.',
   sorcadin:
     'S-tier, with the caveat that its best turns need setup and two good stats. If the party cannot provide Hold Person or another advantage engine, it is closer to A.',
   'gloomstalker-assassin':
@@ -174,37 +174,37 @@ export const BUILD_VERDICTS: Record<string, string> = {
   'swords-bard':
     'The best “glue” character in the game. I grade personal power here and team value in the Party Forge, hence A rather than the S it sometimes receives.',
   'open-hand-monk':
-    'A high-floor, low-gear-cost damage dealer. It drops below S because Ki and short rests are real constraints across a full adventuring day.',
+    'S-tier when built correctly. The previous DEX version was not the optimized Open Hand: the meta uses Tavern Brawler, Hill/Cloud Giant Strength and the 6/3/3 split. Ki and short rests are real constraints, but the damage is now genuinely top-tier.',
   'eldritch-knight-archer':
-    'Not flashy, but Fighter feats plus three attacks at 11 is a legitimate A. It also makes the rest of the party easier to draft because it asks for so little.',
+    'A. The Archer is viable and powerful, but the consensus EK meta is the Tavern Brawler Thrower/tank. This build keeps the bow variant for players who want ranged attacks and uses consumable arrows to compensate.',
   'life-cleric':
     'The safest support slot in the game. It is A for power and arguably S for first Honour Mode clear reliability — that distinction is intentional.',
   'moon-druid':
-    'B over a full run, S at level 2. A perfect example of why early-game and full-run power are separate numbers in this app.',
+    'A. The Tavern Brawler version is the real damage meta, especially with Earth Myrmidon’s Grounded Thunder Strike. It is still below the top damage builds because of form-dependent timing and concentration/resource competition.',
   'evocation-wizard':
     'B because of the Act 1 fragility, not because of its ceiling. With a druid or cleric setting up Wet, it can play above this grade.',
   'wild-magic-sorcerer':
     'C for min/max, unranked for entertainment. The app will not pretend that uncontrolled randomness is optimisation.',
   'rakish-duelist':
-    'Original theorycraft, not a netdeck. Hexblade supplies CHA weapon attacks and Extra Attack; Swashbuckler supplies an isolated Sneak Attack that does not require advantage. It needs table testing before I would call it proven.',
+    'Viable and published. The 5/7 Hexblade/Swashbuckler shell is real; the Rogue-first order is what makes it work. It is not a top-meta pick and is no longer labelled as unpublished theorycraft.',
   'twin-reaper':
-    'Original theorycraft built around Death Domain’s Reaper and an INT-based wizard chassis. The level 1 is excellent; the question is whether two-target cantrips remain useful after the party’s real engines come online.',
+    'Original theorycraft built around Death Domain’s Reaper and an INT-based wizard chassis. The level 1 is excellent; the question is whether two-target cantrips remain useful after the party’s real engines come online. Death Cleric does not grant heavy armour.',
   lockadin:
     'S because short-rest smite slots and two auras are a complete package. It is not dependent on the old extra-attack interaction; treat it as a durable smite engine that happens to have a Warlock battery.',
   bardadin:
     'A, not S: it is an excellent face/frontline hybrid, but its best turns are slower to come online than a pure Sorcadin and it has the same two-stat problem.',
   'giant-barbarian':
-    'A. The throwing plan is S-tier, but this shell has fewer bonus-action attacks than the Rogue/Fighter Throwzerker and is more dependent on the STR elixir for its ceiling.',
+    'S. Tavern Brawler + Strength elixirs turns the Giant shell into a genuine meta thrower. The 10/2 version keeps Mighty Impel; 6/4/2 is the bonus-action alternative.',
   'tempest-storm-sorcerer':
     'A. Wet + maximized lightning is one of the best burst combos in the game, but it needs a party member to supply the water and a turn to set up.',
   bladesinger:
-    'A. It is one of the best Patch 8 additions because INT covers attacks, AC and spells. The early game keeps it from S.',
+    'A. It is one of the best Patch 8 additions because DEX covers weapon attacks while INT covers spells and Bladesong AC. The early game keeps it from S. It is not an INT-to-attack build.',
   'stars-druid':
-    'A. Starry Form is flexible enough to cover damage, healing and concentration, and the Cleric dip makes the early game safe. It is a support-grade A, not a raw-damage one.',
+    'A. Starry Form is flexible enough to cover damage, healing and concentration, and Light Cleric 1 makes the early game safe with Warding Flare and heavy armour. It is a support-grade A, not a raw-damage one.',
   'light-cleric':
     'A. Warding Flare and Radiance of Dawn give a cleric real control and AoE while preserving the class’s support floor. It is the pick when the party already has enough healing.',
   'divination-wizard':
-    'A. Portent is the best dice manipulation in the game and can force a boss failure or an ally crit. The Sorc dip adds action economy but delays the top wizard spells.',
+    'A. Portent is the best dice manipulation in the game, but the exact 8/4 shell is a custom optimization rather than a published consensus build. It is marked experimental until the split is validated.',
   'ancients-paladin':
     'A for power and S for first-clear safety. The auras are extraordinary, but the personal damage ceiling is below the top paladin multiclasses.',
   'wild-magic-barbarian':
@@ -212,29 +212,29 @@ export const BUILD_VERDICTS: Record<string, string> = {
   'lore-bard':
     'B. Early Magical Secrets and Cutting Words are excellent, but the build is a force multiplier rather than a personal-power pick. Its party score will usually be higher than its tier.',
   'shadow-monk':
-    'B. Shadow Step and Darkness create real playmaking, but it is less consistent than Open Hand and needs careful positioning to avoid hurting allies.',
+    'A. The Tavern Brawler/Strength-elixir version is the optimized unarmed setup, but Shadow remains below Open Hand because it needs Darkness and positioning to reach the same consistency.',
   'glamour-bard':
     'B. Temporary HP and bonus-action Command are useful, but the build has very little personal damage and needs the party to supply the kills.',
   'hunter-ranger':
-    'B. It is reliable, simple and strong with consumables, but it lacks the surprise-round ceiling of the Gloomstalker Assassin.',
+    'B. It is reliable, simple and strong with consumables, but the optimized dip is War Cleric 1, not Barbarian. The Barbarian version is a melee Minsc flavour build, not an archer meta pick.',
   'arcane-archer':
-    'B. Strong level 3 arrows and Fighter feats make it useful early, but Eldritch Knight offers more defense and utility over a full run.',
+    'B. Strong level 3 arrows and Fighter feats make it useful early, but War Cleric 1 is the better finish. Pure 12 is the simple alternative.',
   'draconic-sorcerer':
     'B. A good, durable pure Sorcerer, but the Sorlock’s short-rest battery is more efficient for a dedicated min/max run.',
   'tank-rogue':
-    'B. It is a clever defensive Rogue that can hold a flank and disarm traps, but its damage is too low to compete with the main martials.',
+    'B. The dedicated Tank Rogue is a STR/Heavy Armour Master defensive niche, not a DEX/Life build. It is durable and useful, but its damage keeps it out of the general meta.',
   'drunken-master':
-    'B. The hit-and-run plan is real and the Thief dip is efficient, but Open Hand offers more control and the Shadow Monk offers more playmaking.',
+    'B. Tavern Brawler and Strength elixirs make it functional, but the subclass remains off-meta. Open Hand and Shadow are stronger uses of the same Ki.',
   'beast-master-ranger':
-    'B. The companion is valuable action economy and the build is forgiving, but companion AI and lower personal burst keep it out of A.',
+    'B. The companion is valuable action economy, but published Beast Master builds favor a Cleric dip over Fighter. War Cleric 1 is the optimized version; pure Ranger 12 is the third-feat alternative.',
   swashbuckler:
     'B. A good pure-Rogue package with easy Sneak Attack and free disengages, but it lacks the burst of the multiclass Rogue builds.',
   'trickery-cleric':
     'C for optimisation. It is a fine roleplay and Shadowheart pick, but Life and Light Cleric are stronger in every min/max party.',
   'champion-fighter':
-    'C. It works, but the subclass adds very little. Battle Master and Eldritch Knight are the Fighter choices when power matters.',
+    'B, not C. Pure Champion is viable but not top meta; its best use is often the three-level dip in the Throwzerker. A Tavern Brawler Champion thrower is strong but lacks bonus-action throws.',
   'four-elements-monk':
-    'C. The elemental flavour is fun, but Ki is too valuable to spend on effects that Open Hand does better or more cheaply.',
+    'C. Tavern Brawler + Strength elixirs gives it real unarmed damage, but the Ki costs and split priorities keep it off-meta. It is a completeness pick, not an optimization pick.',
 }
 
 export const METHODOLOGY_LIMITATIONS = [
@@ -288,5 +288,10 @@ export const MECHANICS_AUDIT: MechanicsAuditNote[] = [
     title: 'Tides of Chaos has a defined surge risk',
     rule: 'After use, the next levelled spell has a 50% chance to trigger a Wild Magic Surge instead of the normal 5%. The charge recharges on a short or long rest. There is no DM fiat involved.',
     sourceUrl: 'https://bg3.wiki/wiki/Tides_of_Chaos',
+  },
+  {
+    title: 'Tavern Brawler + Strength elixirs is the unarmed meta',
+    rule: 'Tavern Brawler adds the Strength modifier an additional time to unarmed/improvised/Throw attack and damage rolls. Hill Giant Strength sets STR to 21 and Cloud Giant Strength to 27; for a Monk, this is added on top of Dexterity-based unarmed attacks. Without one of those elixirs (or Club of Hill Giant Strength), a dumped-STR Tavern Brawler is a liability.',
+    sourceUrl: 'https://bg3.wiki/wiki/Tavern_Brawler',
   },
 ]

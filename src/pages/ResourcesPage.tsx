@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { ACT_TIMELINE, EARLY_GAME_TIPS, FINITE_RESOURCES } from '../data/resources'
 import { BUILDS } from '../data/builds'
+import { getMetaStatus } from '../data/meta'
 import PageHeader from '../components/PageHeader'
 
 const ICONS = {
@@ -126,7 +127,7 @@ export default function ResourcesPage() {
                         >
                           {build.name}
                         </Link>
-                        {build.experimental && (
+                        {getMetaStatus(build.id) === 'Experimental' && (
                           <span className="ml-2 text-[10px] uppercase tracking-wide text-arcane-400">
                             Experimental
                           </span>

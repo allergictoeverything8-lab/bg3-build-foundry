@@ -16,7 +16,7 @@ export const GIMMICKS: Gimmick[] = [
       'The classic min/max elixir. A character can dump Strength to 8 and still attack with 21 Strength every day. It is especially powerful with weapons that add Strength to damage.',
     minMax:
       'Put 8 STR on a Titanstring Bow archer, then drink this before combat: +5 damage per arrow without spending a single point on STR. A Tavern Brawler thrower also loves the 21.',
-    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger', 'throwzerker'],
+    bestFor: ['throwzerker', 'giant-barbarian', 'open-hand-monk', 'shadow-monk', 'drunken-master', 'four-elements-monk', 'gloomstalker-assassin', 'eldritch-knight-archer', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
     caveats: [
       'It sets Strength to 21; it does not add +21.',
       'Drinking another elixir replaces this effect.',
@@ -39,7 +39,7 @@ export const GIMMICKS: Gimmick[] = [
       'The late-game upgrade to Hill Giant Strength. The +8 modifier is the largest Strength breakpoint in normal play and turns any STR-scaling build into a different damage class.',
     minMax:
       'Give it to the Tavern Brawler thrower or the STR-dumped Titanstring archer. With Tavern Brawler, the extra modifier is applied to both attack and damage in a way no +2 ASI can match.',
-    bestFor: ['throwzerker', 'giant-barbarian', 'lockadin', 'sorcadin', 'champion-fighter'],
+    bestFor: ['throwzerker', 'giant-barbarian', 'open-hand-monk', 'shadow-monk', 'drunken-master', 'four-elements-monk', 'lockadin', 'sorcadin', 'champion-fighter'],
     caveats: [
       'Only one elixir can be active per character.',
       'Do not use it on someone whose Strength is already 27.',
@@ -62,7 +62,7 @@ export const GIMMICKS: Gimmick[] = [
       'An action-economy elixir. The first kill each turn can snowball into another kill, which is why it is strongest on characters with many attacks.',
     minMax:
       'Use it on the monk, thrower or archer that will secure the first kill. The extra action can start a chain that clears an encounter before enemies act again.',
-    bestFor: ['throwzerker', 'open-hand-monk', 'shadow-monk', 'drunken-master', 'four-elements-monk', 'swashbuckler'],
+    bestFor: ['throwzerker', 'swashbuckler'],
     caveats: [
       'The extra action triggers on kills; it is weaker against a single high-HP boss.',
       'Only one elixir can be active per character.',
@@ -131,7 +131,7 @@ export const GIMMICKS: Gimmick[] = [
       'A crit-fishing elixir for characters with many attack rolls. It is especially good when combined with effects that trigger on critical hits.',
     minMax:
       'Use it on the character with the most attacks, not the one with the biggest single hit. More attack rolls means more crits.',
-    bestFor: ['swashbuckler', 'open-hand-monk', 'shadow-monk', 'drunken-master', 'rakish-duelist'],
+    bestFor: ['swashbuckler', 'rakish-duelist'],
     caveats: [
       'Only one elixir can be active per character.',
       'It does not affect spells that are not weapon attacks.',
@@ -445,8 +445,9 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'scroll-counterspell', note: 'An extra reaction before Magical Secrets comes online.' },
   ],
   'open-hand-monk': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry. In Honour Mode the extra action is one attack.' },
-    { gimmickId: 'potion-speed', note: 'Extra action for a stun turn; in Honour Mode it is one attack, not a full Flurry.' },
+    { gimmickId: 'elixir-hill-giant-strength', note: 'Sets STR to 21; the core Tavern Brawler damage engine.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for a burst turn; one attack in Honour Mode.' },
   ],
   'eldritch-knight-archer': [
     { gimmickId: 'titanstring-bow', note: 'Dump STR and let the elixir supply the modifier.' },
@@ -517,7 +518,8 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'elixir-peerless-focus', note: 'Protect Haste, Hypnotic Pattern or another control spell.' },
   ],
   'shadow-monk': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry.' },
+    { gimmickId: 'elixir-hill-giant-strength', note: 'Sets STR to 21 for Tavern Brawler.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR.' },
     { gimmickId: 'potion-invisibility', note: 'Set up the perfect shadow/surprise position.' },
   ],
   'glamour-bard': [
@@ -541,7 +543,8 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'potion-throw-healing', note: 'Use bonus-action mobility to rescue clustered allies.' },
   ],
   'drunken-master': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry.' },
+    { gimmickId: 'elixir-hill-giant-strength', note: 'Sets STR to 21 for Tavern Brawler.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR.' },
     { gimmickId: 'potion-speed', note: 'Extra action for a hit-and-run burst; one attack in Honour Mode.' },
   ],
   'beast-master-ranger': [
@@ -561,7 +564,9 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'potion-speed', note: 'Extra action for an Action Surge turn; one attack in Honour Mode.' },
   ],
   'four-elements-monk': [
-    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action; use your remaining bonus action for Flurry.' },
+    { gimmickId: 'elixir-hill-giant-strength', note: 'Sets STR to 21 for Tavern Brawler.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for an elemental/unarmed burst; one attack in Honour Mode.' },
   ],
 }
 

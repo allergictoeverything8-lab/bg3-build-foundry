@@ -1,0 +1,404 @@
+import type { BuildSource } from '../types'
+
+export type MetaStatus = 'Core meta' | 'Viable' | 'Off-meta' | 'Experimental'
+
+export interface MetaAudit {
+  buildId: string
+  status: MetaStatus
+  /** The split the research points to, even if the app keeps a variant. */
+  optimizedSplit: string
+  /** Short, build-specific note on what is optimal and what is contested. */
+  note: string
+  sources: BuildSource[]
+}
+
+const m = (
+  buildId: string,
+  status: MetaStatus,
+  optimizedSplit: string,
+  note: string,
+  sources: BuildSource[],
+): MetaAudit => ({ buildId, status, optimizedSplit, note, sources })
+
+/**
+ * Meta audit for every build in the library. This is deliberately separate
+ * from the build data so a build can be marked off-meta without pretending
+ * the class/subclass itself is bad. Sources were checked against Patch 8
+ * guides and community discussion; direct Reddit access was limited.
+ */
+export const META_AUDIT: Record<string, MetaAudit> = {
+  throwzerker: m(
+    'throwzerker',
+    'Core meta',
+    'Berserker 5 / Thief 4 / Fighter 3',
+    'The standard TB thrower remains core meta. Battle Master is the app’s control-oriented Fighter pick; Champion is the common alternative for crit range.',
+    [
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/976/barbarian-berserker-thrower-build' },
+    ],
+  ),
+  sorlock: m(
+    'sorlock',
+    'Core meta',
+    'Fiend Warlock 2 → Draconic Sorcerer 10',
+    'Take Warlock 2 first so Agonizing/Repelling Blast arrive at level 2. The app has been updated to that order; 7/5 Shadow Sorlock is the melee/Darkness alternative.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-bg3-sorlock-build-multiclass-guide/' },
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/885/sorlock-sorcerer-warlock-build' },
+    ],
+  ),
+  sorcadin: m(
+    'sorcadin',
+    'Core meta',
+    'Vengeance Paladin 6 / Sorcerer 6',
+    '6/6 is a published core-meta shell for Extra Attack + Aura of Protection. Paladin 2/Sorcerer 10 is the slot/nova alternative.',
+    [
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/881/sorcadin-sorcerer-paladin-build' },
+    ],
+  ),
+  'gloomstalker-assassin': m(
+    'gloomstalker-assassin',
+    'Core meta',
+    'Gloomstalker 5 / Assassin 4 / Battle Master 3',
+    'Ranger first for Extra Attack, Assassin at 8, Action Surge at 11. S-tier for opening rounds; sustained damage is closer to A-tier.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/864/assassin-rogue-build-stalker' },
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/bg3-ranger-rogue-fighter-multiclass-build/' },
+    ],
+  ),
+  'swords-bard': m(
+    'swords-bard',
+    'Core meta',
+    'Swords Bard 10 / Fighter 2',
+    'The app uses the Action Surge variant: Magical Secrets at 10, then Fighter 2 for a second full attack sequence. Swords 6/Paladin 6 is the melee smite alternative.',
+    [
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-bg3-bard-build-ranking/' },
+    ],
+  ),
+  'open-hand-monk': m(
+    'open-hand-monk',
+    'Core meta',
+    'Open Hand 6 → Thief 3 → Open Hand 3',
+    'The optimized version is Tavern Brawler + Hill/Cloud Giant Strength, not DEX-only. The app now uses 6/3/3, Thief at 9, and Ki Resonation at 12.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/981/open-hand-monk-build' },
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/open-hand-monk-build/' },
+      { label: 'bg3.wiki — Tavern Brawler', url: 'https://bg3.wiki/wiki/Tavern_Brawler' },
+    ],
+  ),
+  'eldritch-knight-archer': m(
+    'eldritch-knight-archer',
+    'Viable',
+    'Eldritch Knight 12 for Archer; EK Thrower/Tank for meta',
+    'The Archer is powerful and consumable-heavy, but the consensus EK meta is the Tavern Brawler Thrower/tank. The app keeps the Archer as a distinct viable variant.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1731/eldritch-knight-archer-build' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-bg3-fighter-builds/' },
+    ],
+  ),
+  'life-cleric': m(
+    'life-cleric',
+    'Core meta',
+    'Life Cleric 12',
+    'Core meta as a support, not personal DPS. The healing-trigger item package (Wapira’s Crown, Hellrider’s Pride, Boots of Aid and Comfort, Whispering Promise) is the optimized setup.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-life-domain-cleric-build/' },
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/life-cleric-build/' },
+    ],
+  ),
+  'moon-druid': m(
+    'moon-druid',
+    'Core meta',
+    'Moon Druid 12 with Tavern Brawler',
+    'The damage meta is Tavern Brawler + Wild Shape, not a no-TB utility Druid. The app now takes TB at 4, War Caster at 8, and uses Earth Myrmidon for grounded Thunder Strike.',
+    [
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/moon-druid-build/' },
+      { label: 'bg3.wiki — Grounded Thunder Strike', url: 'https://bg3.wiki/wiki/Grounded_Thunder_Strike' },
+    ],
+  ),
+  'evocation-wizard': m(
+    'evocation-wizard',
+    'Viable',
+    'Evocation Wizard 12',
+    'Strong party-safe AoE and scroll coverage, but not the highest-ceiling meta. Sorlock has better action economy; Divination has better boss control.',
+    [
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/evocation-wizard-build/' },
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/baldurs-gate-3-wizard-build/' },
+    ],
+  ),
+  'wild-magic-sorcerer': m(
+    'wild-magic-sorcerer',
+    'Off-meta',
+    'Wild Magic Sorcerer 12',
+    'Playable and fun, but uncontrolled surges are the opposite of reliable optimization. Ring of Feywild Sparks is the build-defining item.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-wild-magic-sorcerer-build/' },
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/sorcerer-build/' },
+    ],
+  ),
+  'rakish-duelist': m(
+    'rakish-duelist',
+    'Viable',
+    'Rogue 4 → Hexblade 5 → Swashbuckler 3',
+    'The 5/7 Hexblade/Swashbuckler shell is published. Rogue first supplies early feats; Hexblade 5 supplies Extra Attack. It is no longer labelled as unpublished theorycraft.',
+    [
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+      { label: 'EIP', url: 'https://eip.gg/bg3/builds/hexblade-5-swashbuckler-7/' },
+    ],
+  ),
+  'twin-reaper': m(
+    'twin-reaper',
+    'Experimental',
+    'Death Cleric 1 / Necromancy Wizard 11',
+    'Reaper really does enable two-target single-target Necromancy cantrips, but the exact 1/11 shell is unvalidated. Death Cleric does not grant heavy armour.',
+    [
+      { label: 'bg3.wiki — Reaper', url: 'https://bg3.wiki/wiki/Reaper' },
+      { label: 'EIP Necromancer comparison', url: 'https://eip.gg/bg3/builds/cleric-wizard-necromancer/' },
+    ],
+  ),
+  lockadin: m(
+    'lockadin',
+    'Core meta',
+    'Oathbreaker Paladin 7 / Warlock 5',
+    'Core meta on Balanced/Tactician, where the triple-attack interaction works. On Honour Mode use Paladin 1–7 → Warlock 1–5 and do not plan around that interaction.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/874/lockadin-paladin-warlock-build' },
+      { label: 'bg3.wiki — Deepened Pact', url: 'https://bg3.wiki/wiki/Deepened_Pact' },
+    ],
+  ),
+  bardadin: m(
+    'bardadin',
+    'Core meta',
+    'Paladin 2 → Swords Bard 6 → Paladin 6',
+    'The app uses the published 2 → 6 → 6 order for early smites, Bard Extra Attack at 8 and Aura of Protection at 12. Paladin 2/Bard 10 is the slot/Magical Secrets alternative.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/886/bardadin-bard-paladin-build' },
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/best-multiclass-builds/' },
+    ],
+  ),
+  'giant-barbarian': m(
+    'giant-barbarian',
+    'Core meta',
+    'Giant Barbarian 10 / Fighter 2, or 6 / Thief 4 / Fighter 2',
+    'The 10/2 version preserves Mighty Impel; 6/4/2 offers more bonus-action throws. Both are published, and both are Tavern Brawler + Strength-elixir builds.',
+    [
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-giant-barbarian-build/' },
+    ],
+  ),
+  'tempest-storm-sorcerer': m(
+    'tempest-storm-sorcerer',
+    'Viable',
+    'Tempest Cleric 2 → Storm Sorcerer 10 (Cleric start for armour)',
+    'S-tier burst ceiling with Wet + maximized lightning, but setup and Channel Divinity limits keep it below the most consistent picks. The app uses the Cleric-start armour variant; Sorcerer 1 first is the CON-save alternative.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-storm-sorcery-sorcerer-build/' },
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1559/the-talos-dragonling-build' },
+    ],
+  ),
+  bladesinger: m(
+    'bladesinger',
+    'Viable',
+    'Bladesinger 12, or Bladesinger 10 / Paladin 2',
+    'Pure 12 is a valid wizard interpretation. Weapon attacks remain DEX-based; Bladesong does not make them INT attacks. The app has been corrected to a DEX attack stat.',
+    [
+      { label: 'GameRant', url: 'https://gamerant.com/baldurs-gate-3-bg3-best-bladesinging-wizard-build-guide/' },
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+    ],
+  ),
+  'stars-druid': m(
+    'stars-druid',
+    'Viable',
+    'Light Cleric 1 → Stars Druid 11',
+    'Light Cleric 1 is the optimized 11/1 support shell; Life Cleric 1 is the safer heavy-armour alternative. Stars 7/Light 5 is the more Cleric-heavy variant.',
+    [
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/best-bg3-circle-of-stars-build-guide/' },
+      { label: 'Steam discussion', url: 'https://steamcommunity.com/app/1086940/discussions/0/598519418380672409/' },
+    ],
+  ),
+  'light-cleric': m(
+    'light-cleric',
+    'Core meta',
+    'Light Cleric 12',
+    'Core meta as a radiant/debuff support. Warding Flare, Radiating Orbs and Spirit Guardians are the engine; it is not a personal-DPS S-tier.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-light-cleric-build/' },
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/light-cleric-build/' },
+    ],
+  ),
+  'divination-wizard': m(
+    'divination-wizard',
+    'Experimental',
+    'Divination Wizard 8 / Sorcerer 4',
+    'Portent is excellent, but the exact 8/4 shell is a custom optimization rather than a published consensus build. Treat the grade as a hypothesis.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1822/divination-wizard-control-build' },
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/bg3-divination-school-wizard-build-guide/' },
+    ],
+  ),
+  'ancients-paladin': m(
+    'ancients-paladin',
+    'Viable',
+    'Ancients Paladin 12, or Ancients 10 / Hexblade 2',
+    'A defensive support paladin, not a damage meta pick. The 10/2 variant adds Shield and short-rest slots; pure 12 keeps Improved Divine Smite.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/876/paladin-oath-of-ancients-build' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/bg3-oath-of-the-ancients-paladin-build/' },
+    ],
+  ),
+  'wild-magic-barbarian': m(
+    'wild-magic-barbarian',
+    'Viable',
+    'Wild Magic Barbarian 8 / Thief 4, or pure 12',
+    '8/4 is the action-economy version; pure 12 keeps the full Barbarian feature set. It is viable, but less consistent than Giant or Berserker.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-wild-magic-barbarian-build/' },
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/bg3-wild-magic-barbarian-build/' },
+    ],
+  ),
+  'lore-bard': m(
+    'lore-bard',
+    'Viable',
+    'Lore Bard 12, or Hexblade 2 / Lore Bard 10',
+    'Pure 12 is the support/scroll version; Hexblade 2 gives early Eldritch Blast, Shield and armour. It is a force multiplier, not a damage meta pick.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/986/lore-bard-build' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-college-of-lore-bard-build/' },
+    ],
+  ),
+  'shadow-monk': m(
+    'shadow-monk',
+    'Viable',
+    'Shadow Monk 6 → Thief 3 → Shadow Monk 3',
+    'Excellent stealth/control, but not Open Hand’s damage. The optimized unarmed version uses Tavern Brawler + Hill/Cloud Giant Strength; the DEX weapon version is the alternative.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/983/way-of-shadow-monk-build' },
+      { label: 'Game-Rack', url: 'https://game-rack.com/en/articles/en-bg3-monk-subclasses-compared-1339' },
+    ],
+  ),
+  'glamour-bard': m(
+    'glamour-bard',
+    'Viable',
+    'Glamour Bard 12, or Glamour 6 / Hexblade 6',
+    'A support niche with temporary HP and bonus-action Command. Pure 12 sacrifices personal damage; the 6/6 variant adds a damage engine.',
+    [
+      { label: 'GameRant', url: 'https://gamerant.com/baldurs-gate-3-best-college-of-glamour-bard-build/' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-bg3-bard-build-ranking/' },
+    ],
+  ),
+  'hunter-ranger': m(
+    'hunter-ranger',
+    'Viable',
+    'Hunter 11 / War Cleric 1 for the archer; Barbarian 1 only for Minsc flavour',
+    'The app uses War Cleric 1 for the archer. The 11/1 Barbarian version is a melee Minsc build, not an optimized bow build. War Priest supplies bonus-action attacks.',
+    [
+      { label: 'Gamestegy archer', url: 'https://gamestegy.com/post/bg3/1607/hunter-ranger-archer-build' },
+      { label: 'Gamestegy Minsc', url: 'https://gamestegy.com/post/bg3/1801/minsc-build-the-stone-berserker' },
+    ],
+  ),
+  'arcane-archer': m(
+    'arcane-archer',
+    'Viable',
+    'Arcane Archer 11 / War Cleric 1',
+    'War Priest supplies bonus-action attacks and is generally preferred to the level-12 Fighter feat. Pure 12 remains the simple alternative.',
+    [
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1587/arcane-archer-build' },
+    ],
+  ),
+  'draconic-sorcerer': m(
+    'draconic-sorcerer',
+    'Viable',
+    'Draconic Sorcerer 12',
+    'A durable pure-class Sorcerer with high-level spells, but Sorlock is more efficient over a full day. Red/Gold fire ancestry is the straightforward damage choice.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-draconic-bloodline-sorcerer-build/' },
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/sorcerer-build/' },
+    ],
+  ),
+  'tank-rogue': m(
+    'tank-rogue',
+    'Off-meta',
+    'Thief 11 / Tempest Cleric 1',
+    'The dedicated Tank Rogue is a STR/Heavy Armour Master defensive niche, not a DEX/Life build. The app has been corrected to that published setup.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1788/tank-rogue' },
+      { label: 'bg3.wiki — Heavy Armour Master', url: 'https://bg3.wiki/wiki/Heavy_Armour_Master' },
+    ],
+  ),
+  'drunken-master': m(
+    'drunken-master',
+    'Off-meta',
+    'Drunken Master 9 / Thief 3 for TB; 8 / Thief 4 for weapon version',
+    'Open Hand and Shadow are stronger. The TB/unarmed version uses Hill/Cloud Giant Strength; the weapon version is DEX-based and uses Crimson Mischief.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1818/bg3-drunken-master-monk-build' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-subclasses-baldurs-gate-3/' },
+    ],
+  ),
+  'beast-master-ranger': m(
+    'beast-master-ranger',
+    'Off-meta',
+    'Ranger 11 / War Cleric 1',
+    'The companion is useful, but published Beast Master builds favor a Cleric dip over Fighter. The app has been updated to War Cleric 1; pure Ranger 12 is the third-feat alternative.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/1008/ranger-beast-master-build' },
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/bg3-beast-master-ranger-build-guide/' },
+    ],
+  ),
+  swashbuckler: m(
+    'swashbuckler',
+    'Viable',
+    'Swashbuckler 4 / Battle Master 8, or Swashbuckler 7 / Hexblade 5',
+    'Pure Rogue 12 is comfortable but not the ceiling. The app keeps a pure-Rogue version for simplicity and marks it viable rather than meta.',
+    [
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/bg3-swashbuckler-rogue-build-guide/' },
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+    ],
+  ),
+  'trickery-cleric': m(
+    'trickery-cleric',
+    'Off-meta',
+    'Trickery Cleric 12',
+    'A roleplay/Shadowheart pick with Invoke Duplicity utility. Life and Light are stronger min/max choices.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-bg3-cleric-builds/' },
+      { label: 'AlcastHQ', url: 'https://alcasthq.com/bg3-trickery-domain-cleric-build-guide/' },
+    ],
+  ),
+  'champion-fighter': m(
+    'champion-fighter',
+    'Viable',
+    'Champion Fighter 12, or Berserker 5 / Thief 4 / Champion 3',
+    'Pure Champion is viable but not top meta; its best use is often the three-level dip in the Throwzerker. A Tavern Brawler pure-Champion thrower is strong but lacks bonus-action throws.',
+    [
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/ultimate-bg3-champion-fighter-build/' },
+      { label: 'PC Gamer', url: 'https://www.pcgamer.com/baldurs-gate-3-multiclass-builds/' },
+    ],
+  ),
+  'four-elements-monk': m(
+    'four-elements-monk',
+    'Off-meta',
+    'Four Elements 9 / Thief 3',
+    'The optimized version uses Tavern Brawler + Hill/Cloud Giant Strength and Thief’s bonus action, but the subclass remains below Open Hand and Shadow.',
+    [
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/982/four-elements-monk-build' },
+      { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-subclasses-baldurs-gate-3/' },
+    ],
+  ),
+}
+
+export const META_STATUS_ORDER: MetaStatus[] = ['Core meta', 'Viable', 'Off-meta', 'Experimental']
+
+export function getMetaStatus(buildId: string): MetaStatus {
+  return META_AUDIT[buildId]?.status ?? 'Viable'
+}
+
+export function isCoreMeta(buildId: string): boolean {
+  return getMetaStatus(buildId) === 'Core meta'
+}
+
+export const META_AUDIT_NOTE =
+  'Meta labels are based on published Patch 8 guides and community discussion. “Core meta” means a common high-ceiling full-party choice; “Viable” means strong but not the consensus optimum; “Off-meta” means a niche/roleplay pick; “Experimental” means the exact shell is unvalidated.'

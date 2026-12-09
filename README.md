@@ -17,11 +17,12 @@ runs oxlint.
 ## What is in the app
 
 - **Build Library** — 36 builds, including 34 established archetypes and 2 original
-  experimental builds (The Rakish Duelist and The Twin Reaper). Each has:
+  experimental builds (The Divination Controller and The Twin Reaper). Each has:
   - exact 1–12 class order and feat plan
   - early-game plan for levels 1–4 and explicit power spikes
   - gear grouped by Act 1/2/3 with acquisition notes
   - key combos, party fit, and how much it wants each finite stat resource
+  - a meta-audit status: Core meta, Viable, Off-meta, or Experimental, with sources
 - **Party Forge** — four-slot party builder with role coverage, pairwise synergy detection,
   buff-overlap warnings, best-addition suggestions, and resource assignment.
 - **Finite resource allocator** — Hag’s Hair (+1, Act 1), Potion of Everlasting Vigour (+2 STR,
@@ -78,6 +79,24 @@ states this explicitly on the Methodology page.
 
 Power scores are an editorial heuristic, not a DPR simulation. Patch 8 mechanics are assumed.
 Experimental builds are hypotheses and should be tested before a no-reload run.
+
+## Meta audit
+
+Every build has a meta-audit entry in `src/data/meta.ts` with its status, the optimized
+split or variant, a research note, and source links. The Build Library can be filtered by
+Core meta, Viable, Off-meta, or Experimental. Off-meta builds remain for variety and
+roleplay; they are not presented as optimized.
+
+Recent meta corrections include:
+
+- Open Hand Monk: Tavern Brawler + Hill/Cloud Giant Strength, 6/3/3 split, S-tier.
+- Sorlock: Warlock 2 first for Agonizing/Repelling Blast, then Sorcerer 10.
+- Bladesinger: DEX-based weapon attacks; Bladesong does not turn them into INT attacks.
+- Moon Druid: Tavern Brawler at 4 and Earth Myrmidon for Grounded Thunder Strike.
+- Tank Rogue: STR/Heavy Armour Master with a Tempest Cleric dip, not DEX/Life.
+- Hunter/Beast Master/Arcane Archer: War Cleric 1 is the optimized dip.
+- Rakish Duelist: published Rogue-first 5/7 shell, no longer labelled experimental.
+- Divination Wizard and Twin Reaper: explicitly experimental custom shells.
 
 ## Mechanics accuracy
 

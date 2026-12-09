@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { BUILDS, TIER_ORDER } from '../data/builds'
+import { getMetaStatus, META_STATUS_ORDER } from '../data/meta'
+import type { MetaStatus } from '../data/meta'
 import type { Role, Tier } from '../types'
 import BuildCard from '../components/BuildCard'
 import PageHeader from '../components/PageHeader'
@@ -22,6 +24,7 @@ export default function BuildsPage() {
   const [query, setQuery] = useState('')
   const [tier, setTier] = useState<Tier | 'All'>('All')
   const [role, setRole] = useState<Role | 'All'>('All')
+  const [metaStatus, setMetaStatus] = useState<MetaStatus | 'All'>('All')
   const [sort, setSort] = useState<'power' | 'name' | 'early'>('power')
 
   const filtered = useMemo(() => {
@@ -29,6 +32,7 @@ export default function BuildsPage() {
     return BUILDS.filter((build) => {
       if (tier !== 'All' && build.tier !== tier) return false
       if (role !== 'All' && !build.roles.includes(role)) return false
+      if (metaStatus !== 'All' && getMetaStatus(build.id) !== metaStatus) return false
       if (!q) return true
       const haystack = [
         build.name,
@@ -46,7 +50,7 @@ export default function BuildsPage() {
       if (sort === 'early') return b.ratings.earlyGame - a.ratings.earlyGame
       return b.power - a.power
     })
-  }, [query, tier, role, sort])
+  }, [query, tier, role, metaStatus, sort])
 
   return (
     <div>
@@ -88,6 +92,18 @@ export default function BuildsPage() {
             {ROLES.map((r) => (
               <option key={r} value={r}>
                 {r}
+              </option>
+            ))}
+          </select>
+          <select
+            value={metaStatus}
+            onChange={(e) => setMetaStatus(e.target.value as MetaStatus | 'All')}
+            className="rounded-lg border border-gold-700/30 bg-ink-850 px-3 py-2 text-sm text-parchment-200 focus:border-gold-500/60 focus:outline-none"
+          >
+            <option value="All">All meta statuses</option>
+            {META_STATUS_ORDER.map((status) => (
+              <option key={status} value={status}>
+                {status}
               </option>
             ))}
           </select>
