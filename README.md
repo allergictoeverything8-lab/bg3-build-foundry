@@ -16,7 +16,7 @@ runs oxlint.
 
 ## What is in the app
 
-- **Build Library** — 46 builds, including 42 established archetypes and 4
+- **Build Library** — 49 builds, including 45 established archetypes and 4
   experimental builds (The Divination Controller, The Twin Reaper, The
   Rimetender and The Storm Thief). Each has:
   - exact 1–12 class order and feat plan
@@ -54,6 +54,7 @@ src/
     builds-extra.ts  # expanded 23-build roster
     builds-community.ts # community/variety builds
     builds-variants.ts # four published variants + two original theorycraft builds
+    builds-named.ts  # source-verified named builds from public guides
     gimmicks.ts      # consumables, rules and per-build loadouts
     meta.ts          # per-build meta statuses, optimized splits and sources
     scouting.ts      # skill-based scout coverage + hireling guide
@@ -89,6 +90,11 @@ Direct Reddit crawling was blocked in the authoring environment, so r/BG3Builds 
 represented through indexed discussion snippets and cross-posted community guides; the app
 states this explicitly on the Methodology page.
 
+Named community builds are source-first: if a post is accessible, its split, order, feats,
+and gear are used; if it is not accessible, the app does not invent a shell and call it the
+original. Direct Reddit access is blocked in this environment, so user-supplied links or
+pasted post text are the fallback for exact Reddit-only builds.
+
 Power scores are an editorial heuristic, not a DPR simulation. Patch 8 mechanics are assumed.
 Experimental builds are hypotheses and should be tested before a no-reload run.
 
@@ -109,7 +115,8 @@ Recent meta corrections include:
 - Hunter/Beast Master/Arcane Archer: War Cleric 1 is the optimized dip.
 - Rakish Duelist: published Rogue-first 5/7 shell, no longer labelled experimental.
 - Rivington Rat: corrected to a 12 Eldritch Knight archer; the old Thief/Cleric version was a misinterpretation.
-- Divination Wizard and Twin Reaper: explicitly experimental custom shells.
+- Storm Acuity Controller: published 11 Storm Sorcerer / 1 Hexblade with item-triggered Acuity, not generic spell-damage stacking.
+- Abjuration Tank and Cold Sorcerer: added from their published Gamestegy progressions with tier/meta/gimmick coverage.
 - Shadow Blade Bardadin, Nature Cleric, Two-Handed Eldritch Knight and Dual Hand
   Crossbow Thief: added as published, mechanics-checked variants.
 - Rimetender and Storm Thief: added as original Mage Hand/Wet theorycraft and

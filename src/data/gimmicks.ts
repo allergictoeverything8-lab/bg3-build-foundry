@@ -85,7 +85,7 @@ export const GIMMICKS: Gimmick[] = [
       'The concentration caster’s elixir. It does not add damage directly, but it keeps Haste, Hypnotic Pattern, Spirit Guardians and other fight-winning spells active through chip damage.',
     minMax:
       'Give it to the character holding the party’s most important concentration spell. A maintained Haste is worth more than a small damage elixir.',
-    bestFor: ['sorlock', 'swords-bard', 'lore-bard', 'glamour-bard', 'life-cleric', 'light-cleric', 'moon-druid', 'stars-druid', 'evocation-wizard', 'divination-wizard', 'bladesinger'],
+    bestFor: ['sorlock', 'swords-bard', 'lore-bard', 'glamour-bard', 'life-cleric', 'light-cleric', 'moon-druid', 'stars-druid', 'evocation-wizard', 'divination-wizard', 'bladesinger', 'storm-acuity-controller', 'abjuration-tank', 'cold-sorcerer'],
     caveats: [
       'Only one elixir can be active per character.',
       'It does not prevent all concentration loss; avoid taking hits that force high-DC checks when possible.',
@@ -103,12 +103,12 @@ export const GIMMICKS: Gimmick[] = [
     source: 'Alchemists and traders in Acts 2–3.',
     actionCost: 'Bonus action to drink.',
     mechanics:
-      'Each turn of Arcane Acuity grants +1 to spell attack rolls and spell save DC, up to 7. Taking damage removes 2 turns of duration. The elixir guarantees at least 3 turns and is replaced by any other elixir.',
+      'Each turn of Arcane Acuity grants +1 to spell attack rolls and spell save DC, up to 10 turns. Taking damage removes 2 turns of duration. The elixir guarantees at least 3 turns and is replaced by any other elixir. It does not build additional Acuity from spell damage.',
     description:
       'A spell-damage elixir that gives a large early boost to spell attack and save DC. It is strongest when the caster can avoid damage and spend the duration on the spells that matter.',
     minMax:
       'Drink it before the important fight, then avoid damage to preserve the duration. Use your highest-DC control spell while the bonus is at its peak, rather than spending the first turn building stacks.',
-    bestFor: ['sorlock', 'tempest-storm-sorcerer', 'draconic-sorcerer', 'evocation-wizard', 'divination-wizard', 'twin-reaper'],
+    bestFor: ['sorlock', 'tempest-storm-sorcerer', 'draconic-sorcerer', 'evocation-wizard', 'divination-wizard', 'twin-reaper', 'storm-acuity-controller', 'cold-sorcerer'],
     caveats: [
       'Only one elixir can be active per character.',
       'Taking damage reduces the duration by 2 turns.',
@@ -531,6 +531,52 @@ export const GIMMICKS: Gimmick[] = [
     ],
     tags: ['hand-crossbow', 'dual-wield', 'thief', 'ranged', 'action-economy'],
   },
+  {
+    id: 'watersparkers-electrified-water',
+    name: 'The Watersparkers + Create Water',
+    kind: 'Item',
+    act: 1,
+    effect: 'Electrify a water surface; enemies in it take lightning damage and can be Wet for doubled cold/lightning damage.',
+    duration: 'The surface lasts a few turns; re-enter the water to reactivate it',
+    source: 'The Watersparkers boots are in a gilded chest in Minthara’s area of the Shattered Sanctum. Create Water comes from Storm Sorcery or the Tempest Cleric dip.',
+    actionCost: 'Create Water uses an action and a spell slot; enter the water during combat to electrify it.',
+    mechanics:
+      'The Watersparkers electrify water when the wearer enters it during combat, or stands in it as combat starts. Electrified water damages creatures in the area and can be re-activated by leaving and re-entering after it expires. The Sparkswall protects the wearer from the electrocution. Water-based Wet targets take doubled Cold and Lightning damage, but allies standing in the water are also affected.',
+    description:
+      'A terrain engine for Storm Sorcerer and other lightning/cold builds. It adds damage on enemy turns and supplies the Wet condition that makes the main spells hit harder.',
+    minMax:
+      'Cast Create Water, optionally Extended/upcast, then enter it with The Watersparkers and The Sparkswall equipped. Follow with Lightning Bolt or Chain Lightning while enemies are Wet and taking electrified-surface damage.',
+    bestFor: ['storm-acuity-controller', 'cold-sorcerer', 'tempest-storm-sorcerer'],
+    caveats: [
+      'Allies can be damaged and debuffed by the electrified water; keep melee allies out of it.',
+      'The effect expires after a few turns and needs re-entry to reactivate.',
+      'The Sparkswall is the defensive pairing that protects the wearer from electrocution.',
+    ],
+    tags: ['water', 'wet', 'lightning', 'cold', 'terrain', 'item'],
+  },
+  {
+    id: 'gloves-battlemage-power',
+    name: 'Gloves of Battlemage’s Power',
+    kind: 'Item',
+    act: 2,
+    effect: 'Gain Arcane Acuity when you hit a target with a spell or cantrip that uses a weapon.',
+    duration: 'Arcane Acuity lasts in turns; taking damage removes two turns',
+    source: 'Tollhouse north of Moonrise Towers, in a locked upper-floor room.',
+    actionCost: 'Passive trigger on a weapon attack spell; the spell still costs its normal action/slot.',
+    mechanics:
+      'The gloves grant Arcane Acuity when you hit with a weapon attack spell such as Booming Blade. Arcane Acuity gives +1 to spell attack rolls and spell save DC per turn remaining, capped at 10 turns. This is an item-specific trigger, not a generic reward for dealing spell damage. Taking damage removes two turns of duration.',
+    description:
+      'A spellcaster glove that rewards weapon-attack cantrips. It is especially valuable for Storm Acuity setups that use Booming Blade before a high-DC control spell.',
+    minMax:
+      'Bind a weapon with Hexblade’s Bind Hexed Weapon, hit with Booming Blade (often with Metamagic: Extended Spell and a thunder rider), then cast the control spell that benefits from the elevated spell DC.',
+    bestFor: ['storm-acuity-controller'],
+    caveats: [
+      'It only triggers on a spell/cantrip that uses a weapon attack, not ordinary spell damage.',
+      'Taking damage reduces Arcane Acuity duration by two turns.',
+      'Highly contested by other weapon-cantrip gish builds.',
+    ],
+    tags: ['arcane-acuity', 'spell-dc', 'booming-blade', 'item', 'gloves'],
+  },
 ]
 
 export const GIMMICK_BY_ID: Record<string, Gimmick> = Object.fromEntries(
@@ -752,6 +798,22 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'water-bottle-mage-hand', note: 'Soak one or two targets before spending sorcery points on cold cantrips.' },
     { gimmickId: 'potion-speed', note: 'A no-slot extra action for a cantrip turn; it does not create more sorcery points.' },
     { gimmickId: 'elixir-battlemage-power', note: 'Boost attack and DC before a control-heavy spell/scroll turn.' },
+  ],
+  'storm-acuity-controller': [
+    { gimmickId: 'gloves-battlemage-power', note: 'Booming Blade triggers the Acuity engine before the high-DC control spell.' },
+    { gimmickId: 'watersparkers-electrified-water', note: 'Create Water plus The Watersparkers makes the Wet/electrified combat surface.' },
+    { gimmickId: 'potion-speed', note: 'An extra action for setup or a lightning spell; one extra attack in Honour Mode.' },
+    { gimmickId: 'elixir-peerless-focus', note: 'Protect Create Water or another concentration spell through chip damage.' },
+  ],
+  'abjuration-tank': [
+    { gimmickId: 'elixir-peerless-focus', note: 'Protect the mitigation spell that keeps the tank stable.' },
+    { gimmickId: 'potion-flying', note: 'Reach the enemies who need to attack the ward instead of your backline.' },
+    { gimmickId: 'potion-speed', note: 'A setup action for water, reflection and control in one turn.' },
+  ],
+  'cold-sorcerer': [
+    { gimmickId: 'elixir-battlemage-power', note: 'A direct three-turn spell attack/DC boost for the control spells.' },
+    { gimmickId: 'elixir-peerless-focus', note: 'Alternative for protecting Haste or another concentration spell.' },
+    { gimmickId: 'potion-speed', note: 'An extra action for a cantrip turn; it does not create more sorcery points.' },
   ],
 }
 

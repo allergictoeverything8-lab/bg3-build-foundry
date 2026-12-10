@@ -255,12 +255,18 @@ export const BUILD_VERDICTS: Record<string, string> = {
     'B. Original theorycraft with a real party-safe Ice Storm combo. Mage Hand and Sculpt Spells work, but the exact 8/4 shell is unproven and Ice Storm arrives at level 11.',
   'storm-thief':
     'B. Original theorycraft built around one-point Twinned Ray of Frost, Quickened cantrips and Tempestuous Magic. The metamagic payoff arrives at levels 11–12 and the exact 9/3 split is unproven.',
+  'storm-acuity-controller':
+    'S for ceiling, with a Viable meta label. The item-triggered Acuity and lightning burst are exceptional, but the build needs contested gear and careful party positioning around electrified water.',
+  'abjuration-tank':
+    'A. A published defensive build that turns Arcane Ward and damage reflection into a real tank. It is a support/frontline pick rather than a damage meta; Warding Bond and the reflection setup matter.',
+  'cold-sorcerer':
+    'A. A published, resource-efficient cold caster. Create Water plus Twinned/Quickened Ray of Frost is strong, but the build depends on attack rolls and a few contested cantrip-damage items.',
 }
 
 export const METHODOLOGY_LIMITATIONS = [
   'Power scores are an editorial heuristic, not a DPR simulation. Boss HP, hit chance, resistance and fight length change the exact order.',
   'Grades assume Patch 8 mechanics and a four-character party, not solo Honour Mode and not a specific item-duplication bug.',
-  'Reddit blocked direct crawling during research. I used indexed community discussion, cross-posted Steam guides, the wiki and other build sites, and I flag where my conclusion differs from them.',
+  'Reddit blocked direct crawling during research. Named Reddit builds are sourced from an accessible post or user-supplied text; if neither is available, I do not invent a replacement shell and call it the original.',
   'Experimental builds are explicitly unproven. Treat their grades as hypotheses and test them before committing a no-reload run.',
 ]
 export interface MechanicsAuditNote {
@@ -300,9 +306,9 @@ export const MECHANICS_AUDIT: MechanicsAuditNote[] = [
     sourceUrl: 'https://bg3.wiki/wiki/Command:_Drop',
   },
   {
-    title: 'Arcane Acuity is duration, not damage-built stacks',
-    rule: 'Each turn of Arcane Acuity grants +1 to spell attack and save DC, up to 7. Taking damage removes 2 turns. The Elixir of Battlemage’s Power grants 3 turns; it does not build Acuity through spell damage.',
-    sourceUrl: 'https://bg3.wiki/wiki/Arcane_Acuity_(Condition)',
+    title: 'Arcane Acuity is duration, not generic damage-built stacks',
+    rule: 'Each turn of Arcane Acuity grants +1 to spell attack and save DC, up to 10 turns. Taking damage removes two turns. The Elixir of Battlemage’s Power grants three turns; it does not build Acuity through spell damage. Specific items are exceptions with their own triggers: Gloves of Battlemage’s Power grants Acuity on a weapon attack spell hit, and Hat of Storm Scion’s Power grants it when the wearer deals thunder damage.',
+    sourceUrl: 'https://bg3.wiki/wiki/Gloves_of_Battlemage%27s_Power',
   },
   {
     title: 'Tides of Chaos has a defined surge risk',
