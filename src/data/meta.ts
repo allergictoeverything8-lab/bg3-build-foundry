@@ -429,6 +429,70 @@ export const META_AUDIT: Record<string, MetaAudit> = {
       { label: 'Switchblade — Battle Master', url: 'https://www.switchbladegaming.com/baldurs-gate-3/battle-master-fighter-build/' },
     ],
   ),
+  'shadow-blade-bardadin': m(
+    'shadow-blade-bardadin',
+    'Viable',
+    'Sorcerer 3 → Swords Bard 6 → Vengeance Paladin 2 → Sorcerer 4',
+    'A published Shadow Blade variant. The weapon arrives at Sorcerer 3, Extra Attack at Bard 6 and the reaction smite at Paladin 2. It gives up Magical Secrets, Counterspell and Aura of Protection for metamagic, so it is viable rather than a replacement for the standard Bardadin.',
+    [
+      { label: 'Gamestegy — Shadow Blade Bardadin', url: 'https://gamestegy.com/post/bg3/1601/shadow-blade-bardadin-build' },
+      { label: 'bg3.wiki — Shadow Blade', url: 'https://bg3.wiki/wiki/Shadow_Blade' },
+    ],
+  ),
+  'nature-cleric': m(
+    'nature-cleric',
+    'Viable',
+    'Storm Sorcerer 1 (respec first) → Nature Cleric 11',
+    'A published Nature Domain shell with Shillelagh, Spike Growth and Spirit Guardians. Sorcerer 1 is a CON-save/concentration and mobility dip; pure Life/Light remain stronger general support picks, but this has real control and strong early weapons.',
+    [
+      { label: 'Gamestegy — Nature Cleric', url: 'https://gamestegy.com/post/bg3/1544/nature-cleric-build' },
+      { label: 'bg3.wiki — Shillelagh', url: 'https://bg3.wiki/wiki/Shillelagh' },
+      { label: 'bg3.wiki — Dampen Elements', url: 'https://bg3.wiki/wiki/Dampen_Elements' },
+    ],
+  ),
+  'eldritch-charger': m(
+    'eldritch-charger',
+    'Viable',
+    'Eldritch Knight 12',
+    'The published two-handed Eldritch Knight uses Booming Blade + War Magic, Fighter 11 Extra Attack and Great Weapon Master. The app uses the Strength-elixir setup; the natural-STR version is the consumable-free alternative. EK thrower/tank remains the broader consensus shell.',
+    [
+      { label: 'Gamestegy — Two-Hander Eldritch Knight', url: 'https://gamestegy.com/post/bg3/1605/two-handed-eldritch-knight-build' },
+      { label: 'bg3.wiki — War Magic', url: 'https://bg3.wiki/wiki/War_Magic' },
+      { label: 'bg3.wiki — Booming Blade', url: 'https://bg3.wiki/wiki/Booming_Blade' },
+    ],
+  ),
+  'double-ambusher': m(
+    'double-ambusher',
+    'Viable',
+    'Gloomstalker 5 → Thief 4 → Battle Master 3',
+    'A published dual hand-crossbow build. The extra Thief bonus action and Action Surge produce a strong opening volley without Assassin’s surprise dependency. It is below the Assassin shell in first-round deletion but more consistent after the opener.',
+    [
+      { label: 'Gamestegy — Dual Hand Crossbow', url: 'https://gamestegy.com/post/bg3/863/thief-sharpshooter-rogue-build' },
+      { label: 'bg3.wiki — Extra Attack', url: 'https://bg3.wiki/wiki/Extra_Attack' },
+    ],
+  ),
+  rimetender: m(
+    'rimetender',
+    'Experimental',
+    'Arcane Trickster 4 → Evocation Wizard 8',
+    'Original theorycraft: Mage Hand delivers water bottles, then Sculpt Spells makes Ice Storm safe for the party. The mechanics are real, but the exact 8/4 shell is unvalidated and Ice Storm does not arrive until level 11.',
+    [
+      { label: 'bg3.wiki — Mage Hand Legerdemain', url: 'https://bg3.wiki/wiki/Mage_Hand_Legerdemain' },
+      { label: 'bg3.wiki — Sculpt Spells', url: 'https://bg3.wiki/wiki/Sculpt_Spells' },
+      { label: 'bg3.wiki — Ice Storm', url: 'https://bg3.wiki/wiki/Ice_Storm' },
+    ],
+  ),
+  'storm-thief': m(
+    'storm-thief',
+    'Experimental',
+    'Arcane Trickster 3 → Storm Sorcerer 1 → Arcane Trickster 9 → Storm Sorcerer 3',
+    'Original theorycraft: Mage Hand applies Wet, then Twinned/Quickened Ray of Frost exploits it. The metamagic is real but arrives at levels 11–12; the exact 9/3 shell is unproven and its DEX/CHA/INT split costs consistency.',
+    [
+      { label: 'bg3.wiki — Twinned Spell', url: 'https://bg3.wiki/wiki/Metamagic:_Twinned_Spell' },
+      { label: 'bg3.wiki — Storm Sorcery', url: 'https://bg3.wiki/wiki/Storm_Sorcery' },
+      { label: 'bg3.wiki — Mage Hand Legerdemain', url: 'https://bg3.wiki/wiki/Mage_Hand_Legerdemain' },
+    ],
+  ),
 }
 
 export const META_STATUS_ORDER: MetaStatus[] = ['Core meta', 'Viable', 'Off-meta', 'Experimental']

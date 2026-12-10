@@ -198,7 +198,7 @@ export default function MethodologyPage() {
             are hypotheses rather than established community consensus.
           </p>
           <div className="mt-5 space-y-3">
-            {['divination-wizard', 'twin-reaper', 'rivington-rat'].map((id) => {
+            {['divination-wizard', 'twin-reaper', 'rivington-rat', 'rimetender', 'storm-thief'].map((id) => {
               const build = BUILD_BY_ID[id]
               return (
                 <Link
