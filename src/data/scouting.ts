@@ -40,10 +40,10 @@ export function buildHasScoutCoverage(build: Build): boolean {
 }
 
 export const HIRELING_SCOUT = {
-  name: 'The Rivington Rat',
+  name: 'The Guild Pickpocket',
   role: 'Pickpocket / lockpick hireling',
   summary:
-    'A dedicated thief you can leave at camp or slot into the party for a shopping trip. It is the most action-economy-efficient way to loot Emerald Grove and fund the early game without sacrificing a combat build.',
+    'A dedicated thief you can leave at camp or slot into the party for a shopping trip. It is the most action-economy-efficient way to loot Emerald Grove and fund the early game without sacrificing a combat build. This is a separate utility concept, not the Rivington Rat build.',
   setup: [
     'Recruit a hireling from Withers and respec them into Rogue 1 / Trickery Cleric 1 / Thief 11.',
     'Take Urchin or Charlatan for Sleight of Hand and Stealth, then Expertise in Sleight of Hand and Stealth.',

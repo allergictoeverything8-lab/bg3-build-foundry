@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom'
-import { KeyRound, Users, Eye, Lock, HandCoins, ShieldCheck, ExternalLink } from 'lucide-react'
+import { Users, Eye, Lock, HandCoins, ShieldCheck, ExternalLink } from 'lucide-react'
 import { HIRELING_SCOUT } from '../data/scouting'
-import { BUILD_BY_ID } from '../data/builds'
 import PageHeader from '../components/PageHeader'
 
 export default function ScoutingPage() {
-  const rat = BUILD_BY_ID['rivington-rat']
   return (
     <div>
       <PageHeader
@@ -54,11 +52,6 @@ export default function ScoutingPage() {
             <h2 className="section-title">{HIRELING_SCOUT.name}</h2>
             <p className="mt-1 text-sm font-medium text-gold-400">{HIRELING_SCOUT.role}</p>
           </div>
-          {rat && (
-            <Link to={`/builds/${rat.id}`} className="btn shrink-0">
-              View the build <KeyRound size={15} />
-            </Link>
-          )}
         </div>
         <p className="mt-4 max-w-4xl text-sm leading-relaxed text-parchment-300">
           {HIRELING_SCOUT.summary}

@@ -269,7 +269,7 @@ export const GIMMICKS: Gimmick[] = [
       'A consumable that turns one attack roll into several. It is strongest on characters with many attacks and on surprise rounds where every target is vulnerable.',
     minMax:
       'Open a surprise round with a multi-target arrow, then use Horde Breaker or Action Surge to repeat the effect. It is one of the best early consumables in the game.',
-    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
+    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'rivington-rat', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
     caveats: [
       'Arrows are consumable and can be expensive to replace.',
       'Friendly positioning matters; do not cluster allies if the enemy can exploit it.',
@@ -292,7 +292,7 @@ export const GIMMICKS: Gimmick[] = [
       'A boss-killing consumable when the creature type matches. It is especially valuable against humanoids, undead and other common late-game enemy types.',
     minMax:
       'Give it to the character with the highest attack bonus so the arrow is not wasted, and use it on the turn when the boss is already controlled.',
-    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
+    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'rivington-rat', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
     caveats: [
       'The bonus depends on creature type.',
       'Arrows are single-use; do not hoard them for a fight that never comes.',
@@ -384,7 +384,7 @@ export const GIMMICKS: Gimmick[] = [
       'The most famous STR-dump gimmick in the game. The bow uses Strength for damage, not attack rolls, so an Elixir of Hill Giant Strength turns 8 STR into +5 damage per arrow.',
     minMax:
       'Leave STR at 8, take Titanstring Bow, and drink Hill Giant Strength (or Cloud Giant Strength later). You get the damage of a STR build without paying any point-buy cost.',
-    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
+    bestFor: ['gloomstalker-assassin', 'eldritch-knight-archer', 'rivington-rat', 'hunter-ranger', 'arcane-archer', 'beast-master-ranger'],
     caveats: [
       'The bow adds STR to damage, but attack rolls still use Dexterity.',
       'If your STR is already high, the elixir is less valuable.',
@@ -475,8 +475,8 @@ export const GIMMICKS: Gimmick[] = [
     description:
       'The core of a dedicated pickpocket/lockpick hireling. It is an exploration tool, not a combat item.',
     minMax:
-      'Keep a stack of thieves’ tools on the character who handles locks. On the Rivington Rat build, Reliable Talent makes the checks reliable enough to plan a looting route around them.',
-    bestFor: ['rivington-rat', 'open-hand-monk', 'swords-bard', 'lore-bard', 'glamour-bard', 'tank-rogue'],
+      'Keep a stack of thieves’ tools on the character who handles locks. On the Guild Pickpocket hireling, Reliable Talent makes the checks reliable enough to plan a looting route around them.',
+    bestFor: ['open-hand-monk', 'swords-bard', 'lore-bard', 'glamour-bard', 'tank-rogue'],
     caveats: [
       'Thieves’ tools are consumed on use.',
       'Reliable Talent is a Rogue 11 feature; before then, checks still have variance.',
@@ -713,8 +713,9 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'scroll-cone-of-cold', note: 'Late-game cold finisher for grouped Wet enemies.' },
   ],
   'rivington-rat': [
-    { gimmickId: 'thieves-tools', note: 'Keep a stack for locks and traps; Reliable Talent makes the checks consistent.' },
-    { gimmickId: 'potion-invisibility', note: 'Reach a difficult lock or escape after a steal.' },
+    { gimmickId: 'arrow-many-targets', note: 'Three attacks per action makes multi-target arrows a strong control volley.' },
+    { gimmickId: 'potion-speed', note: 'An extra attack on the opening turn; one extra attack in Honour Mode.' },
+    { gimmickId: 'titanstring-bow', note: 'Only with Hill Giant Strength; the normal DEX bow plan does not need it.' },
   ],
   'rat-bat': [
     { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action for a cleanup chain.' },

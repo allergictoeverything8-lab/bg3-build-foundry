@@ -238,7 +238,7 @@ export const BUILD_VERDICTS: Record<string, string> = {
   'arcane-trickster':
     'B. This is a utility/control build, not a damage meta pick. Mage Hand flanking and water-bottle Wet setups are real mechanics, and cold scrolls give it a legitimate elemental plan. It is here for variety and to make the party’s cold/lightning damage better.',
   'rivington-rat':
-    'B for utility, unranked for combat. The exact Reddit version was not available, so this is a mechanics-first interpretation of the Rivington Rat concept using the published pickpocket/lockpick shell. It is excellent as a hireling and a resource engine.',
+    'A. Corrected to a 12 Eldritch Knight archer after direct feedback; the old Thief/Cleric version was a misinterpretation. This is a clean implementation of the split, with the exact Reddit thread still available to match if a link is supplied.',
   'rat-bat':
     'B. A published Gamestegy build-around with real damage-rider interactions. It is gear- and setup-dependent, so it is not a general meta recommendation, but it is exactly the kind of variety the library should include.',
   'battle-master':

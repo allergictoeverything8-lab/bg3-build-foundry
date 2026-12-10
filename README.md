@@ -16,9 +16,9 @@ runs oxlint.
 
 ## What is in the app
 
-- **Build Library** — 46 builds, including 41 established archetypes and 5
+- **Build Library** — 46 builds, including 42 established archetypes and 4
   experimental builds (The Divination Controller, The Twin Reaper, The
-  Rivington Rat, The Rimetender and The Storm Thief). Each has:
+  Rimetender and The Storm Thief). Each has:
   - exact 1–12 class order and feat plan
   - early-game plan for levels 1–4 and explicit power spikes
   - gear grouped by Act 1/2/3 with acquisition notes
@@ -36,8 +36,8 @@ runs oxlint.
   Speed turns, one-elixir-per-character rules, Mage Hand water bottles, cold scrolls and
   thieves’ tools.
 - **Scouting Guide** — explains how Bards, Urchin monks and an optimized hireling can cover
-  lockpicking/pickpocketing without a Rogue, including the Rivington Rat setup and an
-  Emerald Grove looting routine.
+  lockpicking/pickpocketing without a Rogue, including an optimized Guild Pickpocket setup
+  and an Emerald Grove looting routine.
 - **Act & Resource Guide** — early-game survival rules, act-by-act unlocks, a table of when
   every build comes online, and common allocation mistakes.
 - **Methodology** — grading weights, sources used, where our grades disagree with common tier
@@ -108,6 +108,7 @@ Recent meta corrections include:
 - Tank Rogue: STR/Heavy Armour Master with a Tempest Cleric dip, not DEX/Life.
 - Hunter/Beast Master/Arcane Archer: War Cleric 1 is the optimized dip.
 - Rakish Duelist: published Rogue-first 5/7 shell, no longer labelled experimental.
+- Rivington Rat: corrected to a 12 Eldritch Knight archer; the old Thief/Cleric version was a misinterpretation.
 - Divination Wizard and Twin Reaper: explicitly experimental custom shells.
 - Shadow Blade Bardadin, Nature Cleric, Two-Handed Eldritch Knight and Dual Hand
   Crossbow Thief: added as published, mechanics-checked variants.
