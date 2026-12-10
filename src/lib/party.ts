@@ -1,9 +1,11 @@
 import { NON_STACKING_BUFFS, SYNERGY_RULES } from '../data/synergies'
 import { RESOURCE_BY_ID } from '../data/resources'
+import { isScoutCapable } from '../data/scouting'
 import type {
   Ability,
   Build,
   PartyAnalysis,
+  PartyOptions,
   ResourceId,
   ResourceRecommendation,
   Role,
@@ -100,8 +102,9 @@ export function findSynergies(builds: Build[]): PartyAnalysis['synergies'] {
   return found.sort((a, b) => b.rule.strength - a.rule.strength)
 }
 
-export function analyzeParty(builds: Build[]): PartyAnalysis {
+export function analyzeParty(builds: Build[], options: PartyOptions = {}): PartyAnalysis {
   const roles = [...new Set(builds.flatMap((b) => b.roles))]
+  const scoutCovered = builds.some((b) => isScoutCapable(b.id)) || Boolean(options.hirelingScout)
   const roleCoverage = {
     Frontline: roles.includes('Frontline'),
     Tank: roles.includes('Tank'),
@@ -112,7 +115,7 @@ export function analyzeParty(builds: Build[]): PartyAnalysis {
     Support: roles.includes('Support'),
     Healer: roles.includes('Healer'),
     Face: roles.includes('Face'),
-    Scout: roles.includes('Scout'),
+    Scout: scoutCovered,
   } satisfies Record<Role, boolean>
 
   const missing = REQUIRED_ROLES.filter((r) => !r.test(roles)).map((r) => r.label)
@@ -136,9 +139,9 @@ export function analyzeParty(builds: Build[]): PartyAnalysis {
   if (missing.length > 0) {
     warnings.push(`Missing coverage: ${missing.join(', ')}.`)
   }
-  if (!roles.includes('Scout')) {
+  if (!scoutCovered) {
     warnings.push(
-      'No Scout: keep a Rogue or high-DEX character nearby for lockpicking, traps and Perception checks.',
+      'No scouting/lockpicking coverage: use a DEX character with Sleight of Hand (Urchin works), any Bard, or enable the hireling scout option. A Rogue is not required.',
     )
   }
   if (builds.length > 0 && builds.every((b) => !b.roles.includes('Ranged DPS'))) {

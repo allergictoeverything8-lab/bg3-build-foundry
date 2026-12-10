@@ -1,5 +1,6 @@
 import type { Build, GearItem, LevelStep } from '../types'
 import { EXTRA_BUILDS } from './builds-extra'
+import { COMMUNITY_BUILDS } from './builds-community'
 
 const lv = (level: number, title: string, picks: string[], note?: string): LevelStep => ({
   level,
@@ -1403,7 +1404,7 @@ export const BASE_BUILDS: Build[] = [
   },
 ]
 
-export const BUILDS: Build[] = [...BASE_BUILDS, ...EXTRA_BUILDS]
+export const BUILDS: Build[] = [...BASE_BUILDS, ...EXTRA_BUILDS, ...COMMUNITY_BUILDS]
 
 export const BUILD_BY_ID: Record<string, Build> = Object.fromEntries(
   BUILDS.map((b) => [b.id, b]),

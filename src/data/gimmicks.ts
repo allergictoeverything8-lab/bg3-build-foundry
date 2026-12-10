@@ -392,6 +392,98 @@ export const GIMMICKS: Gimmick[] = [
     ],
     tags: ['titanstring', 'strength', 'item', 'archer'],
   },
+  {
+    id: 'water-bottle-mage-hand',
+    name: 'Water Bottle + Mage Hand',
+    kind: 'Item',
+    act: 1,
+    effect: 'Apply Wet from stealth without spending your own action.',
+    duration: 'Instant setup; Wet lasts on the target',
+    source: 'Water bottles from camp supplies and traders; Mage Hand Legerdemain from Arcane Trickster 3.',
+    actionCost: 'Drop the bottle near the hand for free; the hand uses its action/bonus action to throw it.',
+    mechanics:
+      'Dropping an item for the Mage Hand to throw does not cost an action. The hand throws the bottle, creating a water surface and applying Wet, which doubles Cold and Lightning damage. The hand’s invisibility ends when it acts, but it still counts as an ally for Sneak Attack. Re-summon or short rest to restore the hand.',
+    description:
+      'The Arcane Trickster’s signature utility trick. It turns a cheap consumable into a no-action setup for the party’s cold or lightning damage.',
+    minMax:
+      'Summon the hand outside allies’ vision to avoid the See Invisibility bug, position it near the target, drop a bottle, and let it throw. Then cast Ray of Frost or a cold scroll while the target is Wet.',
+    bestFor: ['arcane-trickster', 'tempest-storm-sorcerer', 'evocation-wizard', 'divination-wizard'],
+    caveats: [
+      'The hand’s invisibility breaks when it acts; it still flanks after becoming visible.',
+      'Dropping the bottle is free, but the hand still needs its own action to throw it.',
+      'Water bottles are consumed; keep a stack in camp supplies.',
+    ],
+    tags: ['mage-hand', 'wet', 'cold', 'utility', 'item'],
+  },
+  {
+    id: 'scroll-ice-storm',
+    name: 'Scroll of Ice Storm',
+    kind: 'Scroll',
+    act: 2,
+    effect: 'Cast Ice Storm without spending a spell slot.',
+    duration: 'Single use',
+    source: 'Scribes and traders in Acts 2–3.',
+    actionCost: 'Action to cast from the scroll.',
+    mechanics:
+      'Ice Storm deals cold damage and creates an ice surface. Wet doubles the cold component, and creatures moving on the ice can fall prone. The scroll is consumed on use.',
+    description:
+      'A way for an Arcane Trickster or other non-wizard to use a level 4 cold spell despite limited spell slots.',
+    minMax:
+      'Apply Wet first with a Mage Hand water bottle or Create Water, then cast the scroll. The cold damage is doubled and the ice adds control.',
+    bestFor: ['arcane-trickster', 'evocation-wizard', 'divination-wizard', 'tempest-storm-sorcerer'],
+    caveats: [
+      'The scroll is single-use.',
+      'The ice surface can affect allies too.',
+      'Wet doubles the cold component, not the bludgeoning component.',
+    ],
+    tags: ['scroll', 'cold', 'wet', 'control'],
+  },
+  {
+    id: 'scroll-cone-of-cold',
+    name: 'Scroll of Cone of Cold',
+    kind: 'Scroll',
+    act: 3,
+    effect: 'Cast Cone of Cold without spending a spell slot.',
+    duration: 'Single use',
+    source: 'Scribes and traders in Act 3.',
+    actionCost: 'Action to cast from the scroll.',
+    mechanics:
+      'Cone of Cold is a large cold AoE. Wet doubles the cold damage, making it a strong finisher against grouped enemies. The scroll is consumed on use.',
+    description:
+      'A late-game scroll that gives a Rogue or other non-caster access to a large cold nuke.',
+    minMax:
+      'Soak the group with water bottles or Create Water, then use the scroll from a safe angle. It is a fight-ending button when the positioning is right.',
+    bestFor: ['arcane-trickster', 'evocation-wizard', 'divination-wizard'],
+    caveats: [
+      'The scroll is single-use.',
+      'Allies in the cone can be affected.',
+      'Positioning matters; do not hit your own frontline.',
+    ],
+    tags: ['scroll', 'cold', 'wet', 'aoe'],
+  },
+  {
+    id: 'thieves-tools',
+    name: 'Thieves’ Tools + Reliable Talent',
+    kind: 'Item',
+    act: 1,
+    effect: 'Pick locks and disarm traps with consistent ability checks.',
+    duration: 'Until used',
+    source: 'Camp supplies and traders.',
+    actionCost: 'Interact with a lock/trap; consumes one tool on use.',
+    mechanics:
+      'Lockpicking uses Dexterity and thieves’ tools. Reliable Talent at Rogue 11 makes proficient checks roll at least 10, which removes most failure variance. A character without the Rogue feature can still attempt locks, but with less consistency.',
+    description:
+      'The core of a dedicated pickpocket/lockpick hireling. It is an exploration tool, not a combat item.',
+    minMax:
+      'Keep a stack of thieves’ tools on the character who handles locks. On the Rivington Rat build, Reliable Talent makes the checks reliable enough to plan a looting route around them.',
+    bestFor: ['rivington-rat', 'open-hand-monk', 'swords-bard', 'lore-bard', 'glamour-bard', 'tank-rogue'],
+    caveats: [
+      'Thieves’ tools are consumed on use.',
+      'Reliable Talent is a Rogue 11 feature; before then, checks still have variance.',
+      'A hireling can handle locks out of combat but cannot replace a combat party member.',
+    ],
+    tags: ['lockpicking', 'utility', 'item'],
+  },
 ]
 
 export const GIMMICK_BY_ID: Record<string, Gimmick> = Object.fromEntries(
@@ -567,6 +659,23 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'elixir-hill-giant-strength', note: 'Sets STR to 21 for Tavern Brawler.' },
     { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR.' },
     { gimmickId: 'potion-speed', note: 'Extra action for an elemental/unarmed burst; one attack in Honour Mode.' },
+  ],
+  'arcane-trickster': [
+    { gimmickId: 'water-bottle-mage-hand', note: 'The hand throws a bottle to apply Wet; then Ray of Frost or a cold scroll exploits the doubled damage.' },
+    { gimmickId: 'scroll-ice-storm', note: 'A level 4 cold spell the Rogue cannot learn normally; use it on Wet targets.' },
+    { gimmickId: 'scroll-cone-of-cold', note: 'Late-game cold finisher for grouped Wet enemies.' },
+  ],
+  'rivington-rat': [
+    { gimmickId: 'thieves-tools', note: 'Keep a stack for locks and traps; Reliable Talent makes the checks consistent.' },
+    { gimmickId: 'potion-invisibility', note: 'Reach a difficult lock or escape after a steal.' },
+  ],
+  'rat-bat': [
+    { gimmickId: 'elixir-bloodlust', note: 'A kill becomes another action for a cleanup chain.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for a Horde Breaker turn; one attack in Honour Mode.' },
+  ],
+  'battle-master': [
+    { gimmickId: 'elixir-cloud-giant-strength', note: '27 STR for a simple, huge Great Weapon Master turn.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for an Action Surge turn; one attack in Honour Mode.' },
   ],
 }
 

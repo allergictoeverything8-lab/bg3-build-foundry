@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { Anvil, LayoutDashboard, Library, Users, Trophy, ScrollText, FlaskConical } from 'lucide-react'
+import { Anvil, LayoutDashboard, Library, Users, Trophy, ScrollText, FlaskConical, KeyRound } from 'lucide-react'
 import { useParty } from '../store/PartyContext'
 
 const NAV = [
@@ -9,6 +9,7 @@ const NAV = [
   { to: '/tiers', label: 'Power Rankings', icon: Trophy, end: false },
   { to: '/resources', label: 'Act & Resource Guide', icon: ScrollText, end: false },
   { to: '/gimmicks', label: 'Gimmick Lab', icon: FlaskConical, end: false },
+  { to: '/scouting', label: 'Scouting Guide', icon: KeyRound, end: false },
 ]
 
 function NavItem({ to, label, icon: Icon, end }: (typeof NAV)[number]) {

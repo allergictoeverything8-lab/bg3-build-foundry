@@ -8,8 +8,8 @@ import BuildCard from '../components/BuildCard'
 const TOP_BUILDS = BUILDS.filter((b) => b.tier === 'S')
 
 export default function DashboardPage() {
-  const { partyBuilds, partyIds } = useParty()
-  const analysis = analyzeParty(partyBuilds)
+  const { partyBuilds, partyIds, hirelingScout } = useParty()
+  const analysis = analyzeParty(partyBuilds, { hirelingScout })
 
   return (
     <div className="space-y-12">

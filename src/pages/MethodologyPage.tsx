@@ -193,12 +193,12 @@ export default function MethodologyPage() {
             </h2>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-parchment-400">
-            Two builds were designed for this app rather than transcribed from a guide. They are
-            clearly marked Experimental everywhere they appear, and their grades are hypotheses
-            about Patch 8 subclass interactions.
+            These builds are custom or interpretation builds rather than transcriptions from a single
+            guide. They are clearly marked Experimental everywhere they appear, and their grades
+            are hypotheses rather than established community consensus.
           </p>
           <div className="mt-5 space-y-3">
-            {['divination-wizard', 'twin-reaper'].map((id) => {
+            {['divination-wizard', 'twin-reaper', 'rivington-rat'].map((id) => {
               const build = BUILD_BY_ID[id]
               return (
                 <Link

@@ -388,6 +388,47 @@ export const META_AUDIT: Record<string, MetaAudit> = {
       { label: 'Hack the Minotaur', url: 'https://hacktheminotaur.com/baldurs-gate-3/best-subclasses-baldurs-gate-3/' },
     ],
   ),
+  'arcane-trickster': m(
+    'arcane-trickster',
+    'Viable',
+    'Arcane Trickster 12',
+    'A water-bottle/Mage Hand control build: the hand flanks for Sneak Attack and throws bottles to apply Wet, then cold cantrips and scrolls exploit the doubled damage. It is a utility pick, not a top DPS build.',
+    [
+      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/arcane-trickster-build/' },
+      { label: 'bg3.wiki — Mage Hand Legerdemain', url: 'https://bg3.wiki/wiki/Mage_Hand_Legerdemain' },
+      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/860/arcane-trickster-build' },
+    ],
+  ),
+  'rivington-rat': m(
+    'rivington-rat',
+    'Experimental',
+    'Rogue 1 / Trickery Cleric 1 / Thief 11',
+    'A Guild-themed interpretation of the Rivington Rat concept using the published pickpocket/lockpick shell. The exact Reddit thread was not available, so treat this as a mechanics-first interpretation and send the link if you want the exact version.',
+    [
+      { label: 'Gamestegy — Pickpocket Build', url: 'https://gamestegy.com/post/bg3/1590/pickpocket-build' },
+      { label: 'bg3.wiki — Stealing', url: 'https://bg3.wiki/wiki/Stealing' },
+    ],
+  ),
+  'rat-bat': m(
+    'rat-bat',
+    'Viable',
+    'Hexblade 9 / Hunter 3',
+    'A published build-around for the Rat Bat’s damage rider, Hexblade’s Curse and Horde Breaker. Strong with the right gear, but not a general-purpose meta shell.',
+    [
+      { label: 'Gamestegy — Rat Bat', url: 'https://gamestegy.com/post/bg3/1790/hexblade-hunter' },
+      { label: 'bg3.wiki — Rat Bat', url: 'https://bg3.wiki/wiki/Rat_Bat' },
+    ],
+  ),
+  'battle-master': m(
+    'battle-master',
+    'Viable',
+    'Battle Master 12',
+    'A strong, simple Fighter with Trip Attack, Precision and Action Surge. Pure 12 is viable; Battle Master is also a premium dip for other martial builds.',
+    [
+      { label: 'Gamestegy — Battle Master', url: 'https://gamestegy.com/post/bg3/971/battle-master-build-tactical-fighter' },
+      { label: 'Switchblade — Battle Master', url: 'https://www.switchbladegaming.com/baldurs-gate-3/battle-master-fighter-build/' },
+    ],
+  ),
 }
 
 export const META_STATUS_ORDER: MetaStatus[] = ['Core meta', 'Viable', 'Off-meta', 'Experimental']
