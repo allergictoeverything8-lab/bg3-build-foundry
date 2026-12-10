@@ -13,15 +13,37 @@ import type {
 
 export const PARTY_SIZE = 4
 
-export const REQUIRED_ROLES: { label: string; test: (roles: Role[]) => boolean }[] = [
-  { label: 'Frontline / tank', test: (r) => r.includes('Frontline') || r.includes('Tank') },
-  { label: 'Healer / support', test: (r) => r.includes('Healer') || r.includes('Support') },
-  { label: 'Party face (CHA)', test: (r) => r.includes('Face') },
-  {
-    label: 'Ranged or spell damage',
-    test: (r) => r.includes('Ranged DPS') || r.includes('Caster DPS'),
-  },
-]
+/**
+ * Encounter-clear scoring weights. These intentionally do not require a
+ * tank, healer, face, or any other predetermined role: a party can win by
+ * deleting the encounter before those roles matter.
+ */
+export const PARTY_SCORE_WEIGHTS = {
+  offense: 25,
+  power: 10,
+  tempo: 10,
+  control: 15,
+  actionEconomy: 10,
+  combos: 20,
+  consistency: 5,
+  utility: 5,
+} as const
+
+const ACTION_ECONOMY_WEIGHTS: Record<string, number> = {
+  'action-surge': 2,
+  'extra-attack': 1,
+  surprise: 2,
+  haste: 1,
+  smite: 1,
+  metamagic: 1,
+  crit: 1,
+  'mystic-scoundrel': 2,
+}
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
+const round1 = (value: number) => Math.round(value * 10) / 10
+const average = (values: number[]) =>
+  values.length === 0 ? 0 : values.reduce((sum, value) => sum + value, 0) / values.length
 
 export function resourceScore(build: Build, resourceId: ResourceId): number {
   const fit = build.resourceFit[resourceId]
@@ -102,6 +124,82 @@ export function findSynergies(builds: Build[]): PartyAnalysis['synergies'] {
   return found.sort((a, b) => b.rule.strength - a.rule.strength)
 }
 
+function scoreBreakdown(builds: Build[], synergies: PartyAnalysis['synergies']) {
+  if (builds.length === 0) {
+    return {
+      offense: 0,
+      power: 0,
+      tempo: 0,
+      control: 0,
+      actionEconomy: 0,
+      combos: 0,
+      consistency: 0,
+      utility: 0,
+      overlapPenalty: 0,
+    }
+  }
+
+  // Three damage dealers plus a buffer/support is a normal efficient shell,
+  // so offense uses the top three damage ratings rather than punishing a
+  // single low-damage support. A four-damage burst party still maxes it.
+  const topDamage = builds
+    .map((build) => build.ratings.damage)
+    .sort((a, b) => b - a)
+    .slice(0, 3)
+  const offense =
+    clamp((average(topDamage) - 55) / 45, 0, 1) * PARTY_SCORE_WEIGHTS.offense
+  const power =
+    clamp((average(builds.map((build) => build.power)) - 60) / 40, 0, 1) *
+    PARTY_SCORE_WEIGHTS.power
+  const tempo =
+    clamp((average(builds.map((build) => build.ratings.earlyGame)) - 50) / 50, 0, 1) *
+    PARTY_SCORE_WEIGHTS.tempo
+
+  const control = Math.min(
+    PARTY_SCORE_WEIGHTS.control,
+    builds.reduce(
+      (sum, build) =>
+        sum +
+        (build.roles.includes('Controller') ? 3 : 0) +
+        (build.synergyTags.includes('control') ? 1 : 0),
+      0,
+    ),
+  )
+
+  const actionEconomy = Math.min(
+    PARTY_SCORE_WEIGHTS.actionEconomy,
+    builds.reduce(
+      (sum, build) =>
+        sum +
+        Object.entries(ACTION_ECONOMY_WEIGHTS).reduce(
+          (tagSum, [tag, weight]) => tagSum + (build.synergyTags.includes(tag) ? weight : 0),
+          0,
+        ),
+      0,
+    ),
+  )
+
+  const synergyStrength = synergies.reduce((sum, entry) => sum + entry.rule.strength, 0)
+  const combos = Math.min(PARTY_SCORE_WEIGHTS.combos, synergyStrength * 2)
+  const consistency =
+    (average(builds.map((build) => build.ratings.survivability)) / 100) *
+    PARTY_SCORE_WEIGHTS.consistency
+  const utility =
+    (average(builds.map((build) => build.ratings.utility)) / 100) * PARTY_SCORE_WEIGHTS.utility
+
+  return {
+    offense: round1(offense),
+    power: round1(power),
+    tempo: round1(tempo),
+    control: round1(control),
+    actionEconomy: round1(actionEconomy),
+    combos: round1(combos),
+    consistency: round1(consistency),
+    utility: round1(utility),
+    overlapPenalty: 0,
+  }
+}
+
 export function analyzeParty(builds: Build[], options: PartyOptions = {}): PartyAnalysis {
   const roles = [...new Set(builds.flatMap((b) => b.roles))]
   const scoutCovered = builds.some((b) => isScoutCapable(b.id)) || Boolean(options.hirelingScout)
@@ -118,8 +216,6 @@ export function analyzeParty(builds: Build[], options: PartyOptions = {}): Party
     Scout: scoutCovered,
   } satisfies Record<Role, boolean>
 
-  const missing = REQUIRED_ROLES.filter((r) => !r.test(roles)).map((r) => r.label)
-
   const duplicateBuffs: PartyAnalysis['duplicateBuffs'] = []
   for (const buff of NON_STACKING_BUFFS) {
     const providers = builds.filter((b) => b.provides.includes(buff))
@@ -129,15 +225,14 @@ export function analyzeParty(builds: Build[], options: PartyOptions = {}): Party
   }
 
   const synergies = findSynergies(builds)
+  const breakdown = scoreBreakdown(builds, synergies)
+  breakdown.overlapPenalty = round1(duplicateBuffs.length * 3)
 
   const warnings: string[] = []
   if (builds.length < PARTY_SIZE) {
     warnings.push(
       `${PARTY_SIZE - builds.length} slot${builds.length === PARTY_SIZE - 1 ? '' : 's'} still open — add a build from the library.`,
     )
-  }
-  if (missing.length > 0) {
-    warnings.push(`Missing coverage: ${missing.join(', ')}.`)
   }
   if (!scoutCovered) {
     warnings.push(
@@ -146,6 +241,11 @@ export function analyzeParty(builds: Build[], options: PartyOptions = {}): Party
   }
   if (builds.length > 0 && builds.every((b) => !b.roles.includes('Ranged DPS'))) {
     warnings.push('No ranged weapon user: flying enemies and high ledges will be annoying.')
+  }
+  if (builds.length > 0 && breakdown.consistency < 2.5) {
+    warnings.push(
+      'Low durability: this party needs to end fights quickly or use consumables/control to avoid being focused.',
+    )
   }
   for (const duplicate of duplicateBuffs) {
     if (duplicate.buff === 'Haste' || duplicate.buff === 'Spirit Guardians') {
@@ -159,12 +259,16 @@ export function analyzeParty(builds: Build[], options: PartyOptions = {}): Party
     }
   }
 
-  const coverageScore = REQUIRED_ROLES.filter((r) => r.test(roles)).length * 10
-  const synergyScoreRaw = synergies.reduce((sum, s) => sum + s.rule.strength, 0)
-  const synergyScore = Math.max(
-    0,
-    Math.min(100, 20 + coverageScore + Math.min(40, synergyScoreRaw * 3) - duplicateBuffs.length * 4),
-  )
+  const rawScore =
+    breakdown.offense +
+    breakdown.power +
+    breakdown.tempo +
+    breakdown.control +
+    breakdown.actionEconomy +
+    breakdown.combos +
+    breakdown.consistency +
+    breakdown.utility -
+    breakdown.overlapPenalty
 
   const recommendations = (['hair', 'vigour', 'mirror'] as ResourceId[]).map((id) =>
     recommendResource(builds, id),
@@ -172,10 +276,10 @@ export function analyzeParty(builds: Build[], options: PartyOptions = {}): Party
 
   return {
     roleCoverage,
-    missingRoles: missing as Role[],
     duplicateBuffs,
     synergies,
-    synergyScore: builds.length === 0 ? 0 : synergyScore,
+    synergyScore: builds.length === 0 ? 0 : Math.round(clamp(rawScore, 0, 100)),
+    scoreBreakdown: breakdown,
     warnings,
     recommendations,
   }

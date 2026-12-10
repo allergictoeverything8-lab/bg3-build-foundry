@@ -133,7 +133,7 @@ export const NAMED_BUILDS: Build[] = [
     },
     provides: ['Wet setup', 'Control', 'Arcane Acuity', 'Radiating Orbs'],
     wants: ['Ranged party', 'Hold Person', 'Cold damage dealers', 'Lightning damage dealers'],
-    synergyTags: ['sorcerer', 'warlock', 'storm-sorcery', 'hexblade', 'cha', 'control', 'wet', 'lightning', 'thunder', 'radiating-orbs', 'arcane-acuity', 'face', 'spellcaster'],
+    synergyTags: ['sorcerer', 'warlock', 'storm-sorcery', 'hexblade', 'cha', 'control', 'wet', 'lightning', 'thunder', 'radiating-orbs', 'arcane-acuity', 'metamagic', 'face', 'spellcaster'],
     resourceFit: {
       hair: { value: 5, ability: 'CHA', why: '17 → 18 CHA sets up 20 after the level-9 ASI and improves spell DC and bound weapon attacks.' },
       vigour: { value: 0, ability: 'STR', why: 'Bind Hexed Weapon uses Charisma; Strength is irrelevant.' },

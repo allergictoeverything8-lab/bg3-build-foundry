@@ -138,7 +138,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Haste', 'Control', 'Face', 'Fire damage'],
     wants: ['Archer support', 'Arsonist’s Oil', 'Wet', 'Bless'],
-    synergyTags: ['sorcerer', 'warlock', 'draconic', 'fiend', 'cha', 'fire', 'control', 'scorching-ray', 'arcane-acuity', 'haste', 'face', 'spellcaster'],
+    synergyTags: ['sorcerer', 'warlock', 'draconic', 'fiend', 'cha', 'fire', 'control', 'scorching-ray', 'arcane-acuity', 'haste', 'metamagic', 'face', 'spellcaster'],
     resourceFit: {
       hair: { value: 5, ability: 'CHA', why: '17 → 18 CHA is explicitly recommended; with Mirror of Loss the build reaches 20 before any ASI.' },
       vigour: { value: 0, ability: 'STR', why: 'No Strength scaling; the build is a Charisma caster.' },
@@ -390,7 +390,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Control', 'Ranged Slashing Flourish', 'Face', 'Song of Rest', 'Counterspell'],
     wants: ['Haste', 'Bless', 'Arsonist’s Oil', 'Frontline'],
-    synergyTags: ['bard', 'fighter', 'wizard', 'swords-bard', 'cha', 'int', 'ranged', 'control', 'arcane-acuity', 'mystic-scoundrel', 'titanstring', 'face', 'spellcaster'],
+    synergyTags: ['bard', 'fighter', 'wizard', 'swords-bard', 'cha', 'int', 'ranged', 'control', 'arcane-acuity', 'mystic-scoundrel', 'extra-attack', 'titanstring', 'face', 'spellcaster'],
     resourceFit: {
       hair: { value: 5, ability: 'CHA', why: '17 → 18 CHA is the source’s simplest route to an even modifier before Mirror of Loss.' },
       vigour: { value: 0, ability: 'STR', why: 'The build uses Cloud Giant Strength or The Deadshot; the finite STR resource belongs on a Strength build.' },
@@ -634,7 +634,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Control', 'Bleed', 'Reverberation', 'Blind', 'Frontline'],
     wants: ['Frontline', 'Bless', 'Thunder damage dealers'],
-    synergyTags: ['barbarian', 'rogue', 'fighter', 'wildheart', 'thief', 'dex', 'melee', 'control', 'reverberation', 'bleed', 'maimed', 'frontline'],
+    synergyTags: ['barbarian', 'rogue', 'fighter', 'wildheart', 'thief', 'dex', 'melee', 'control', 'reverberation', 'bleed', 'maimed', 'extra-attack', 'frontline'],
     resourceFit: {
       hair: { value: 5, ability: 'DEX', why: '17 → 18 DEX sets up a 20-DEX first ASI and improves attacks, AC, initiative and skills.' },
       vigour: { value: 0, ability: 'STR', why: 'This is the DEX path; use the separate STR variant for a Strength elixir/resource plan.' },
@@ -755,7 +755,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Control', 'Bleed', 'Reverberation', 'Maimed', 'Frontline'],
     wants: ['Bless', 'Haste', 'Healer', 'Thunder damage dealers'],
-    synergyTags: ['barbarian', 'fighter', 'wildheart', 'str', 'melee', 'control', 'reverberation', 'bleed', 'maimed', 'great-weapon-master', 'action-surge', 'frontline'],
+    synergyTags: ['barbarian', 'fighter', 'wildheart', 'str', 'melee', 'control', 'reverberation', 'bleed', 'maimed', 'great-weapon-master', 'extra-attack', 'action-surge', 'frontline'],
     resourceFit: {
       hair: { value: 5, ability: 'STR', why: '17 → 18 STR is part of the source’s 22-STR endgame path with Vigour and the Mirror.' },
       vigour: { value: 5, ability: 'STR', why: 'The STR variant explicitly uses Potion of Everlasting Vigour for +2 and the full 22-STR target.' },
@@ -876,7 +876,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Thunder AoE', 'Melee DPS'],
     wants: ['Haste', 'Longstrider', 'Enhance Leap', 'Movement speed'],
-    synergyTags: ['monk', 'barbarian', 'rogue', 'wildheart', 'thief', 'four-elements', 'dex', 'mobile', 'jump', 'hamarhraft', 'thunder', 'meme'],
+    synergyTags: ['monk', 'barbarian', 'rogue', 'wildheart', 'thief', 'four-elements', 'dex', 'mobile', 'jump', 'hamarhraft', 'thunder', 'extra-attack', 'meme'],
     resourceFit: {
       hair: { value: 2, ability: 'DEX', why: 'DEX helps attacks and AC, but movement is the real damage stat here.' },
       vigour: { value: 1, ability: 'STR', why: 'Strength is only a small mobility/carrying benefit; not a core damage resource.' },
@@ -1002,7 +1002,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Control', 'Arcane Acuity', 'Ranged DPS', 'Counterspell'],
     wants: ['Bhaalist Armour', 'Bless', 'Haste', 'Elemental arrows'],
-    synergyTags: ['wizard', 'sorcerer', 'fighter', 'cleric', 'bladesinger', 'war', 'dex', 'int', 'ranged', 'control', 'arcane-acuity', 'mystic-scoundrel', 'titanstring', 'spellcaster'],
+    synergyTags: ['wizard', 'sorcerer', 'fighter', 'cleric', 'bladesinger', 'war', 'dex', 'int', 'ranged', 'control', 'arcane-acuity', 'mystic-scoundrel', 'extra-attack', 'metamagic', 'titanstring', 'spellcaster'],
     resourceFit: {
       hair: { value: 5, ability: 'DEX', why: 'The guide uses +1 DEX and Graceful Cloth to reach 20 DEX early, then replaces the clothing with ASIs/Mirror.' },
       vigour: { value: 0, ability: 'STR', why: 'Strength comes from elixirs or gauntlets; the finite +2 resource belongs on a natural-STR carry.' },
@@ -1127,7 +1127,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Control', 'Eldritch Blast', 'Face', 'Darkness'],
     wants: ['Frontline', 'Bless', 'Hold Person', 'Haste'],
-    synergyTags: ['sorcerer', 'warlock', 'fighter', 'draconic', 'great-old-one', 'champion', 'cha', 'eldritch-blast', 'crit', 'action-surge', 'darkness', 'face', 'spellcaster'],
+    synergyTags: ['sorcerer', 'warlock', 'fighter', 'draconic', 'great-old-one', 'champion', 'cha', 'eldritch-blast', 'crit', 'metamagic', 'action-surge', 'darkness', 'face', 'spellcaster'],
     resourceFit: {
       hair: { value: 5, ability: 'CHA', why: '17 → 18 CHA improves Eldritch Blast, spell DC and face checks; the build needs it for every part of the kit.' },
       vigour: { value: 0, ability: 'STR', why: 'No Strength scaling; all offense is spell-based.' },
@@ -1250,7 +1250,7 @@ export const LINKED_BUILDS: Build[] = [
     },
     provides: ['Elemental terrain', 'Control', 'Ranged DPS', 'Scouting', 'Oils'],
     wants: ['Wet setup', 'Fire elemental', 'Water elemental', 'Arsonist’s Oil'],
-    synergyTags: ['barbarian', 'rogue', 'fighter', 'giant', 'thief', 'dex', 'ranged', 'elemental', 'archer', 'terrain', 'control', 'action-surge', 'scout'],
+    synergyTags: ['barbarian', 'rogue', 'fighter', 'giant', 'thief', 'dex', 'ranged', 'elemental', 'archer', 'terrain', 'control', 'extra-attack', 'action-surge', 'scout'],
     resourceFit: {
       hair: { value: 5, ability: 'DEX', why: 'The EIP plan takes +1 DEX from Hag’s Hair and +2 DEX from the level-4 feat, then Mirror for 22.' },
       vigour: { value: 0, ability: 'STR', why: 'The generalist is DEX-based; Strength only matters if you choose a Titanstring/STR variant.' },
