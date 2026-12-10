@@ -12,7 +12,7 @@ import {
   FlaskConical,
   ArrowRight,
 } from 'lucide-react'
-import { BUILDS, BUILD_BY_ID } from '../data/builds'
+import { BUILDS, BUILD_BY_ID, compareBuildsByRank } from '../data/builds'
 import { FINITE_RESOURCES } from '../data/resources'
 import { getGimmickLoadout } from '../data/gimmicks'
 import { analyzeParty, PARTY_SIZE } from '../lib/party'
@@ -41,6 +41,8 @@ export default function PartyPage() {
     () => analyzeParty(partyBuilds, { hirelingScout }),
     [partyBuilds, hirelingScout],
   )
+
+  const rankedBuilds = useMemo(() => [...BUILDS].sort(compareBuildsByRank), [])
 
   const suggestions = useMemo(() => {
     if (partyBuilds.length === 0 || partyBuilds.length >= PARTY_SIZE) return []
@@ -103,9 +105,9 @@ export default function PartyPage() {
                   className="w-full rounded-lg border border-gold-700/30 bg-ink-850 px-3 py-2 text-xs text-parchment-200 focus:border-gold-500/60 focus:outline-none"
                 >
                   <option value="">Add a build…</option>
-                  {BUILDS.filter((b) => !partyIds.includes(b.id)).map((b) => (
+                  {rankedBuilds.filter((b) => !partyIds.includes(b.id)).map((b) => (
                     <option key={b.id} value={b.id}>
-                      {b.tier} · {b.name}
+                      {b.tier} · {b.power} · {b.name}
                     </option>
                   ))}
                 </select>

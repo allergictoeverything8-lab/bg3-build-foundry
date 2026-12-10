@@ -494,6 +494,39 @@ export const META_AUDIT: Record<string, MetaAudit> = {
       { label: 'bg3.wiki — Mage Hand Legerdemain', url: 'https://bg3.wiki/wiki/Mage_Hand_Legerdemain' },
     ],
   ),
+  'storm-acuity-controller': m(
+    'storm-acuity-controller',
+    'Viable',
+    'Storm Sorcerer 11 / Hexblade 1',
+    'A published Gamestegy build credited to Grousedrum. It has an S-tier ceiling but depends on contested item triggers and can damage/debuff its own frontline, so the meta label stays Viable rather than Core meta.',
+    [
+      { label: 'Gamestegy — Storm Acuity Controller', url: 'https://gamestegy.com/post/bg3/1722/storm-acuity-controller' },
+      { label: 'bg3.wiki — Gloves of Battlemage’s Power', url: 'https://bg3.wiki/wiki/Gloves_of_Battlemage%27s_Power' },
+      { label: 'bg3.wiki — Hat of Storm Scion’s Power', url: 'https://bg3.wiki/wiki/Hat_of_Storm_Scion%27s_Power' },
+    ],
+  ),
+  'abjuration-tank': m(
+    'abjuration-tank',
+    'Viable',
+    'Draconic Sorcerer 1 → Tempest Cleric 1 → Abjuration Wizard 10',
+    'A published Gamestegy defensive shell. Arcane Ward, Projected Ward, Armour of Agathys and Fire Shield are real mechanics; the build does not require the Arcane Ward duplication exploit, but it is a party-support tank rather than a general damage pick.',
+    [
+      { label: 'Gamestegy — Abjuration Wizard: Ultimate Tank', url: 'https://gamestegy.com/post/bg3/995/abjuration-wizard-build' },
+      { label: 'bg3.wiki — Arcane Ward', url: 'https://bg3.wiki/wiki/Arcane_Ward' },
+      { label: 'bg3.wiki — Projected Ward', url: 'https://bg3.wiki/wiki/Projected_Ward' },
+    ],
+  ),
+  'cold-sorcerer': m(
+    'cold-sorcerer',
+    'Viable',
+    'Tempest Cleric 1 → Draconic Sorcerer 11 (12 Sorcerer if Wet is supplied)',
+    'A published Gamestegy cold cantrip build. Create Water, Twinned/Quickened Ray of Frost and cantrip-damage gear give it efficient damage; it is strong but attack-roll and item dependent.',
+    [
+      { label: 'Gamestegy — Best Cold Sorcerer Build', url: 'https://gamestegy.com/post/bg3/998/cold-sorcerer-build' },
+      { label: 'bg3.wiki — Gemini Gloves', url: 'https://bg3.wiki/wiki/Gemini_Gloves' },
+      { label: 'bg3.wiki — Potent Robe', url: 'https://bg3.wiki/wiki/Potent_Robe' },
+    ],
+  ),
 }
 
 export const META_STATUS_ORDER: MetaStatus[] = ['Core meta', 'Viable', 'Off-meta', 'Experimental']

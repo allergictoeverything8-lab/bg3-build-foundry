@@ -2,6 +2,7 @@ import type { Build, GearItem, LevelStep } from '../types'
 import { EXTRA_BUILDS } from './builds-extra'
 import { COMMUNITY_BUILDS } from './builds-community'
 import { VARIANT_BUILDS } from './builds-variants'
+import { NAMED_BUILDS } from './builds-named'
 
 const lv = (level: number, title: string, picks: string[], note?: string): LevelStep => ({
   level,
@@ -1410,6 +1411,7 @@ export const BUILDS: Build[] = [
   ...EXTRA_BUILDS,
   ...COMMUNITY_BUILDS,
   ...VARIANT_BUILDS,
+  ...NAMED_BUILDS,
 ]
 
 export const BUILD_BY_ID: Record<string, Build> = Object.fromEntries(
@@ -1417,6 +1419,12 @@ export const BUILD_BY_ID: Record<string, Build> = Object.fromEntries(
 )
 
 export const TIER_ORDER: Build['tier'][] = ['S', 'A', 'B', 'C']
+
+/** Shared rank order: tier first, then full-run power, then name. */
+export const compareBuildsByRank = (a: Build, b: Build): number =>
+  TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier) ||
+  b.power - a.power ||
+  a.name.localeCompare(b.name)
 
 export const TIER_META: Record<
   Build['tier'],
