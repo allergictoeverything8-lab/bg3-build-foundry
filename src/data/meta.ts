@@ -401,12 +401,13 @@ export const META_AUDIT: Record<string, MetaAudit> = {
   ),
   'rivington-rat': m(
     'rivington-rat',
-    'Experimental',
-    'Rogue 1 / Trickery Cleric 1 / Thief 11',
-    'A Guild-themed interpretation of the Rivington Rat concept using the published pickpocket/lockpick shell. The exact Reddit thread was not available, so treat this as a mechanics-first interpretation and send the link if you want the exact version.',
+    'Viable',
+    'Eldritch Knight 12 (archer)',
+    'Corrected from an inaccurate Thief/Cleric interpretation: the Rivington Rat is a 12 Eldritch Knight archer. The exact Reddit thread is still unmatched, so this is a clean implementation of the corrected split rather than a transcription of the original post.',
     [
-      { label: 'Gamestegy — Pickpocket Build', url: 'https://gamestegy.com/post/bg3/1590/pickpocket-build' },
-      { label: 'bg3.wiki — Stealing', url: 'https://bg3.wiki/wiki/Stealing' },
+      { label: 'Gamestegy — Eldritch Knight Archer', url: 'https://gamestegy.com/post/bg3/1731/eldritch-knight-archer-build' },
+      { label: 'bg3.wiki — Eldritch Knight', url: 'https://bg3.wiki/wiki/Eldritch_Knight' },
+      { label: 'bg3.wiki — Extra Attack', url: 'https://bg3.wiki/wiki/Extra_Attack' },
     ],
   ),
   'rat-bat': m(

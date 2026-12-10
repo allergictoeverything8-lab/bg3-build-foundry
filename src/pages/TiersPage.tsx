@@ -112,12 +112,13 @@ export default function TiersPage() {
             Experimental builds are not hidden recommendations
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-parchment-400">
-            The Divination Controller, Twin Reaper, Rivington Rat, Rimetender and Storm Thief
-            are experimental builds. Their grades are hypotheses, not established community
-            consensus. The Rivington Rat is a mechanics-first interpretation because the exact
-            Reddit thread was not available; send the link and it can be matched to the original.
-            The Rimetender and Storm Thief are original Mage Hand/cold-weather theorycraft. The
-            Rakish Duelist is now a published, viable build; its level order has been updated to
+            The Divination Controller, Twin Reaper, Rimetender and Storm Thief are experimental
+            builds. Their grades are hypotheses, not established community consensus. The
+            Rivington Rat has been corrected to a 12 Eldritch Knight archer after direct
+            feedback; the earlier Thief/Cleric version was a misinterpretation. If the exact
+            Reddit thread is supplied, its feats, gear and level choices can be matched. The
+            Rimetender and Storm Thief are original Mage Hand/cold-weather theorycraft. The
+            Rakish Duelist is a published, viable build; its level order has been updated to
             the community-recommended Rogue-first sequence. Test experimental builds on a save
             before committing a no-reload run, and respec at Withers if they underperform.
           </p>
