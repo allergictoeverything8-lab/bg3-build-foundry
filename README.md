@@ -24,8 +24,11 @@ runs oxlint.
   - gear grouped by Act 1/2/3 with acquisition notes
   - key combos, party fit, and how much it wants each finite stat resource
   - a meta-audit status: Core meta, Viable, Off-meta, or Experimental, with sources
-- **Party Forge** — four-slot party builder with role coverage, pairwise synergy detection,
-  buff-overlap warnings, best-addition suggestions, and resource assignment.
+- **Party Forge** — four-slot party builder with encounter-clear efficiency scoring,
+  pairwise synergy detection, buff-overlap warnings, best-addition suggestions, and resource
+  assignment. Clear speed is 45 points, control/action economy 25, combo setup 20,
+  consistency/utility 10; each duplicated non-stacking buff group subtracts 3. No tank or
+  healer is required.
 - **Finite resource allocator** — Hag’s Hair (+1, Act 1), Potion of Everlasting Vigour (+2 STR,
   Act 2), and Mirror of Loss (+2, Act 3). Recommendations are explainable and can be manually
   overridden. Projected stat breakpoints update with the assignment.
@@ -63,7 +66,7 @@ src/
     synergies.ts     # pairwise team-synergy rules and non-stacking buffs
     methodology.ts   # grading rubric, verdicts, sources, divergences
   lib/
-    party.ts         # role coverage, synergy detection, resource recommendation
+    party.ts         # encounter-clear scoring, synergy detection, resource recommendation
     stats.ts         # ability modifiers, projected stat breakpoints
   store/
     PartyContext.tsx # party + assignments with localStorage persistence

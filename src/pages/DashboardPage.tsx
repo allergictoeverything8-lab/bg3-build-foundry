@@ -62,7 +62,7 @@ export default function DashboardPage() {
             <div>
               <p className="label mb-1">Current party</p>
               <h2 className="font-display text-2xl font-semibold text-parchment-100">
-                Synergy score: <span className="gold-text">{analysis.synergyScore}</span>/100
+                Encounter-clear score: <span className="gold-text">{analysis.synergyScore}</span>/100
               </h2>
               <p className="mt-1 text-sm text-parchment-400">
                 {partyBuilds.map((b) => b.name).join(' · ')}
@@ -110,7 +110,7 @@ export default function DashboardPage() {
           {
             step: '02',
             title: 'Check the party math',
-            body: 'The Party Forge scores role coverage, finds pair synergies like Wet → Lightning, and flags overlapping buffs such as two Bless sources.',
+            body: 'The Party Forge scores encounter-clear efficiency, finds pair synergies like Wet → Lightning, and flags overlapping buffs such as two Bless sources.',
             link: '/party',
             cta: 'Analyze a party',
           },

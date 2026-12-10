@@ -182,12 +182,33 @@ export interface EarlyGameTip {
   icon: string
 }
 
+export interface PartyScoreBreakdown {
+  /** Top-three damage average, 0–25. */
+  offense: number
+  /** Average build power, 0–10. */
+  power: number
+  /** Average early-game rating, 0–10. */
+  tempo: number
+  /** Controller/control-tag score, 0–15. */
+  control: number
+  /** Action-economy tags, 0–10. */
+  actionEconomy: number
+  /** Documented pairwise combos, 0–20. */
+  combos: number
+  /** Average survivability rating, 0–5. */
+  consistency: number
+  /** Average utility rating, 0–5. */
+  utility: number
+  /** Three points per duplicated non-stacking buff group. */
+  overlapPenalty: number
+}
+
 export interface PartyAnalysis {
   roleCoverage: Record<Role, boolean>
-  missingRoles: Role[]
   duplicateBuffs: { buff: string; buildNames: string[] }[]
   synergies: { rule: SynergyRule; builds: [string, string] }[]
   synergyScore: number
+  scoreBreakdown: PartyScoreBreakdown
   warnings: string[]
   recommendations: ResourceRecommendation[]
 }

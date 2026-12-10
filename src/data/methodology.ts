@@ -6,6 +6,45 @@ export interface GradeCriterion {
   description: string
 }
 
+export const PARTY_SCORE_MODEL = [
+  {
+    name: 'Clear speed',
+    max: 45,
+    description:
+      'Top-three average damage (25), average build power (10), and early-game tempo (10). This is the largest block because a fast kill is a valid alternative to a frontline.',
+  },
+  {
+    name: 'Control & action economy',
+    max: 25,
+    description:
+      'Controller/control-tag presence (15) plus Action Surge, Extra Attack, surprise, Haste, smite, metamagic and crit tags (10). Disabling enemies is another way to reduce incoming damage.',
+  },
+  {
+    name: 'Combo setup',
+    max: 20,
+    description:
+      'Documented pairwise synergies at two points per strength, capped at 20. These are the actual setup/payoff rules, not just four characters with similar roles.',
+  },
+  {
+    name: 'Consistency',
+    max: 5,
+    description:
+      'Average survivability. A burst party can score low here without being disqualified; it simply needs to end fights or avoid being focused.',
+  },
+  {
+    name: 'Utility',
+    max: 5,
+    description:
+      'Average utility. Face, healing, scouting and support are useful, but they are not mandatory checklist items.',
+  },
+  {
+    name: 'Buff overlap',
+    max: -3,
+    description:
+      'Three points are subtracted for each duplicated non-stacking buff group. This is a coordination penalty, not a role requirement.',
+  },
+]
+
 /**
  * This is the rubric behind the letter grades. It is deliberately not a
  * copy of any single tier list: I weighted the things that matter when
@@ -288,6 +327,7 @@ export const METHODOLOGY_LIMITATIONS = [
   'Grades assume Patch 8 mechanics and a four-character party, not solo Honour Mode and not a specific item-duplication bug.',
   'Reddit blocked direct crawling during research. Named Reddit builds are sourced from an accessible post or user-supplied text; if neither is available, I do not invent a replacement shell and call it the original.',
   'Experimental builds are explicitly unproven. Treat their grades as hypotheses and test them before committing a no-reload run.',
+  'Party scores are heuristic encounter-clear estimates, not combat simulations. They do not require a tank or healer, and a low consistency score can still be valid for a burst party that ends fights in one or two rounds.',
 ]
 export interface MechanicsAuditNote {
   title: string

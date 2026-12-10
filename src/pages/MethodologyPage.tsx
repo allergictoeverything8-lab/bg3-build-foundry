@@ -8,6 +8,7 @@ import {
   GRADE_THRESHOLDS,
   MECHANICS_AUDIT,
   METHODOLOGY_LIMITATIONS,
+  PARTY_SCORE_MODEL,
 } from '../data/methodology'
 import { META_AUDIT_NOTE } from '../data/meta'
 import { BUILD_BY_ID, TIER_META } from '../data/builds'
@@ -81,6 +82,36 @@ export default function MethodologyPage() {
                 {grade.tier} · {grade.range}
               </p>
               <p className="mt-1 text-xs text-parchment-400">{grade.note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-12">
+        <div className="mb-5">
+          <p className="label mb-1">Party Forge scoring</p>
+          <h2 className="section-title">Clear efficiency, not a tank checklist</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-parchment-400">
+            A party does not need a dedicated frontline, healer, face or support to score well.
+            Burst parties can delete encounters before those roles matter. The score is an
+            explainable planning heuristic, not a win-rate prediction or a claim that tanking is
+            never useful.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {PARTY_SCORE_MODEL.map((part) => (
+            <div key={part.name} className="card p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-display text-base font-semibold text-parchment-100">
+                  {part.name}
+                </h3>
+                <span className="font-display text-xl font-bold text-gold-400">
+                  {part.max > 0 ? `+${part.max}` : part.max}
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-parchment-400">
+                {part.description}
+              </p>
             </div>
           ))}
         </div>

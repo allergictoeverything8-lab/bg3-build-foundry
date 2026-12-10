@@ -236,7 +236,7 @@ export const BASE_BUILDS: Build[] = [
     },
     provides: ['Haste'],
     wants: ['Aura of Protection', 'Radiating Orbs', 'Reverberation', 'Frontline'],
-    synergyTags: ['spellcaster', 'charisma', 'haste', 'control', 'eb'],
+    synergyTags: ['spellcaster', 'charisma', 'haste', 'control', 'eb', 'metamagic'],
     resourceFit: {
       hair: { value: 4, ability: 'CHA', why: '17 → 18 CHA gives +1 attack, damage per beam and spell DC from the start.' },
       vigour: { value: 0, ability: 'STR', why: 'No Strength scaling. This character should never hold the Potion.' },

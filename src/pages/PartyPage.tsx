@@ -15,7 +15,7 @@ import {
 import { BUILDS, BUILD_BY_ID, compareBuildsByRank } from '../data/builds'
 import { FINITE_RESOURCES } from '../data/resources'
 import { getGimmickLoadout } from '../data/gimmicks'
-import { analyzeParty, PARTY_SIZE } from '../lib/party'
+import { analyzeParty, PARTY_SCORE_WEIGHTS, PARTY_SIZE } from '../lib/party'
 import { breakpointNote, formatModifier, projectedScore } from '../lib/stats'
 import { useParty } from '../store/PartyContext'
 import type { Ability } from '../types'
@@ -41,6 +41,43 @@ export default function PartyPage() {
     () => analyzeParty(partyBuilds, { hirelingScout }),
     [partyBuilds, hirelingScout],
   )
+
+  const scoreRows = useMemo(() => {
+    const b = analysis.scoreBreakdown
+    return [
+      {
+        label: 'Clear speed',
+        detail: 'Top-three damage, build power, early-game tempo',
+        value: b.offense + b.power + b.tempo,
+        max:
+          PARTY_SCORE_WEIGHTS.offense + PARTY_SCORE_WEIGHTS.power + PARTY_SCORE_WEIGHTS.tempo,
+      },
+      {
+        label: 'Control & action economy',
+        detail: 'Controllers, extra attacks, Action Surge, Haste, surprise',
+        value: b.control + b.actionEconomy,
+        max: PARTY_SCORE_WEIGHTS.control + PARTY_SCORE_WEIGHTS.actionEconomy,
+      },
+      {
+        label: 'Combo setup',
+        detail: 'Documented pairwise mechanics, not just role overlap',
+        value: b.combos,
+        max: PARTY_SCORE_WEIGHTS.combos,
+      },
+      {
+        label: 'Consistency',
+        detail: 'Average survivability, not a required healer/tank',
+        value: b.consistency,
+        max: PARTY_SCORE_WEIGHTS.consistency,
+      },
+      {
+        label: 'Utility',
+        detail: 'Average utility across the party',
+        value: b.utility,
+        max: PARTY_SCORE_WEIGHTS.utility,
+      },
+    ]
+  }, [analysis])
 
   const rankedBuilds = useMemo(() => [...BUILDS].sort(compareBuildsByRank), [])
 
@@ -78,7 +115,7 @@ export default function PartyPage() {
       <PageHeader
         eyebrow="Party Forge"
         title="Four characters, one shared economy"
-        description="Draft a party, see role gaps and real combo synergies, then decide who deserves Hag’s Hair, Everlasting Vigour and the Mirror of Loss."
+        description="Draft a party, measure encounter-clear efficiency, inspect real combo synergies, then decide who deserves Hag’s Hair, Everlasting Vigour and the Mirror of Loss."
         actions={
           partyBuilds.length > 0 ? (
             <button type="button" onClick={clearParty} className="btn">
@@ -158,7 +195,8 @@ export default function PartyPage() {
           <h2 className="mt-4 font-display text-2xl text-parchment-100">Your party is empty</h2>
           <p className="mt-2 max-w-md text-sm text-parchment-400">
             Add four builds above, or start with one of the S-tier picks from the library. The
-            Party Forge will then analyze role coverage, buff overlap and resource assignments.
+            Party Forge will then measure clear speed, control, action economy, combo setup and
+            buff overlap.
           </p>
           <Link to="/builds" className="btn btn-primary mt-6">
             Browse builds <ArrowRight size={16} />
@@ -168,7 +206,7 @@ export default function PartyPage() {
         <div className="space-y-8">
           <section className="grid gap-6 lg:grid-cols-3">
             <div className="card p-6">
-              <p className="label mb-2">Party synergy score</p>
+              <p className="label mb-2">Encounter-clear score</p>
               <div className="flex items-end gap-2">
                 <span className="font-display text-6xl font-bold gold-text">
                   {analysis.synergyScore}
@@ -176,34 +214,34 @@ export default function PartyPage() {
                 <span className="pb-2 text-sm text-parchment-400">/ 100</span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-parchment-400">
-                Coverage of four essential roles + detected pair combos − buff overlap. It is a
-                planning heuristic, not a win-rate prediction.
+                Clear speed, control and action economy dominate. No dedicated tank or healer is
+                required; a burst shell wins by ending the fight before those roles matter.
               </p>
-              <div className="mt-5 space-y-2">
-                {[
-                  { label: 'Frontline / tank', ok: analysis.roleCoverage.Frontline || analysis.roleCoverage.Tank },
-                  {
-                    label: 'Healer / support',
-                    ok: analysis.roleCoverage.Healer || analysis.roleCoverage.Support,
-                  },
-                  { label: 'Party face', ok: analysis.roleCoverage.Face },
-                  {
-                    label: 'Ranged or spell damage',
-                    ok: analysis.roleCoverage['Ranged DPS'] || analysis.roleCoverage['Caster DPS'],
-                  },
-                  { label: 'Scout / skills', ok: analysis.roleCoverage.Scout },
-                ].map((role) => (
-                  <div key={role.label} className="flex items-center gap-2 text-sm">
-                    {role.ok ? (
-                      <CheckCircle2 size={16} className="text-emerald-500" />
-                    ) : (
-                      <XCircle size={16} className="text-blood-500" />
-                    )}
-                    <span className={role.ok ? 'text-parchment-200' : 'text-parchment-400'}>
-                      {role.label}
-                    </span>
+              <div className="mt-5 space-y-3">
+                {scoreRows.map((row) => (
+                  <div key={row.label}>
+                    <div className="flex items-center justify-between gap-3 text-xs">
+                      <span className="font-medium text-parchment-200">{row.label}</span>
+                      <span className="text-parchment-400">
+                        {row.value.toFixed(1)} / {row.max}
+                      </span>
+                    </div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-700">
+                      <div
+                        className="h-full rounded-full bg-gold-500"
+                        style={{ width: `${Math.min(100, (row.value / row.max) * 100)}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-parchment-400">
+                      {row.detail}
+                    </p>
                   </div>
                 ))}
+                {analysis.scoreBreakdown.overlapPenalty > 0 && (
+                  <p className="text-xs text-blood-500">
+                    Buff overlap penalty: −{analysis.scoreBreakdown.overlapPenalty.toFixed(1)}
+                  </p>
+                )}
               </div>
             </div>
 
