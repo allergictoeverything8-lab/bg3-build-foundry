@@ -577,6 +577,75 @@ export const GIMMICKS: Gimmick[] = [
     ],
     tags: ['arcane-acuity', 'spell-dc', 'booming-blade', 'item', 'gloves'],
   },
+  {
+    id: 'hat-of-fire-acuity',
+    name: 'Hat of Fire Acuity',
+    kind: 'Item',
+    act: 2,
+    effect: 'Dealing fire damage grants two turns of Arcane Acuity (+1 spell attack and save DC per turn remaining).',
+    duration: 'Arcane Acuity lasts in turns, up to 10; taking damage removes two turns',
+    source: 'Drops from the Strange Ox at Last Light Inn stables. It must not be killed in Act 1.',
+    actionCost: 'Passive trigger whenever the wearer deals fire damage.',
+    mechanics:
+      'Each qualifying fire-damage instance grants two turns of Arcane Acuity. Scorching Ray is ideal because each projectile is a separate fire damage source. Acuity adds +1 to spell attack rolls and spell save DC per turn remaining, caps at 10 turns, and loses two turns whenever the wearer takes damage.',
+    description:
+      'The Fire Sorlock’s core item. A multi-projectile fire spell can build the full Acuity engine before the control spell or next damage cast.',
+    minMax:
+      'Cast Scorching Ray with enough projectiles to reach 10 Acuity, then use the elevated spell attack/DC for more rays or an Extended Command. Spellmight Gloves should be toggled off for the first setup cast if hit chance is a concern.',
+    bestFor: ['fire-sorlock', 'draconic-sorcerer'],
+    caveats: [
+      'The Strange Ox must survive Act 1; the hat is obtained at Last Light in Act 2.',
+      'Taking damage removes two turns of Acuity, so protect concentration and positioning.',
+      'This is a fire-specific trigger, not generic spell-damage Acuity.',
+    ],
+    tags: ['arcane-acuity', 'fire', 'scorching-ray', 'item', 'helmet'],
+  },
+  {
+    id: 'drakethroat-reverb',
+    name: 'Drakethroat Glaive + Thunder Imbue',
+    kind: 'Item',
+    act: 2,
+    effect: 'Use Draconic Elemental Weapon to add 1d4 thunder damage to a chosen weapon, enabling thunder-on-hit Reverberation and Daze effects.',
+    duration: 'Until the weapon imbue ends / long rest',
+    source: 'Drakethroat Glaive in Moonrise Towers; cast Draconic Elemental Weapon on the target weapon.',
+    actionCost: 'Action to cast the weapon imbue; then make weapon attacks.',
+    mechanics:
+      'Drakethroat Glaive casts Draconic Elemental Weapon. Choose thunder and apply it to the weapon that will make the attacks. The Thunder Blood guide drops the target weapon, equips the glaive, casts the imbue, then picks the weapon back up. Thunder damage works with Gloves of Belligerent Skies, Boots of Stormy Clamour and Ring of Spiteful Thunder for Reverberation/Daze.',
+    description:
+      'The shared weapon-imbue engine for the Thunder Blood Barbarian and other reverb builds. It turns ordinary weapon hits into thunder-damage condition triggers.',
+    minMax:
+      'Set up the imbue before combat, then attack with Boots of Stormy Clamour and Gloves of Belligerent Skies. The resulting Bleed/Reverberation can force Prone, and Ring of Spiteful Thunder adds Daze pressure.',
+    bestFor: ['thunder-blood-barbarian', 'thunder-blood-barbarian-str', 'giant-barb-archer'],
+    caveats: [
+      'The imbue setup is easier before combat; dropping/picking up weapons mid-fight costs actions.',
+      'It does not replace the class/weapon features that apply Bleed or Maimed.',
+      'The glaive is contested by several other elemental weapon builds.',
+    ],
+    tags: ['thunder', 'reverberation', 'weapon-imbue', 'item', 'drakethroat'],
+  },
+  {
+    id: 'hamarhraft-goomba-stomp',
+    name: 'Hamarhraft + Step of the Wind',
+    kind: 'Item',
+    act: 1,
+    effect: 'Every jump landing deals 1d4 thunder damage in a 3 m radius; Step of the Wind removes the jump’s bonus-action cost.',
+    duration: 'Passive while Hamarhraft is equipped and movement remains',
+    source: 'Hamarhraft is in a gilded chest in the burning building at Waukeen’s Rest; Step of the Wind comes from Monk 2.',
+    actionCost: 'Movement to jump; Step of the Wind costs Ki but not a bonus action. No attack roll or saving throw.',
+    mechanics:
+      'Hamarhraft triggers on landing from a jump, not on takeoff. The damage is guaranteed and does not require an attack roll or saving throw. Step of the Wind turns Jump into a movement action, so more movement means more landings. Longstrider, Enhance Leap, Dash, Haste, Mobile, Athlete and movement-speed items all increase the number of potential jumps.',
+    description:
+      'A deliberately silly meme engine: turn movement speed into repeated 1d4 thunder shockwaves. The original post supplies the mechanics; a comment supplies the class completion used by the app.',
+    minMax:
+      'Use Step of the Wind before Dash, then jump repeatedly with Hamarhraft equipped. Haste, Longstrider, Enhance Leap and movement items create more landings; the practical limit is how many jumps you are willing to perform.',
+    bestFor: ['goomba-stomp'],
+    caveats: [
+      'No attack roll or save is required, but the 3 m landing radius means positioning matters.',
+      'Movement and Dash interactions can be order-dependent; test the current patch before committing a run.',
+      'The original post does not define a level split; the app uses the comment’s completion and labels it accordingly.',
+    ],
+    tags: ['jump', 'thunder', 'hamarhraft', 'movement', 'meme', 'item'],
+  },
 ]
 
 export const GIMMICK_BY_ID: Record<string, Gimmick> = Object.fromEntries(
@@ -666,8 +735,9 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'potion-speed', note: 'One extra attack in Honour Mode; the reaction smite is still once per turn.' },
   ],
   bardadin: [
-    { gimmickId: 'elixir-cloud-giant-strength', note: 'A STR-carry version of the Bardadin.' },
-    { gimmickId: 'potion-speed', note: 'One extra attack in Honour Mode; flourish and the reaction smite are still once per turn.' },
+    { gimmickId: 'elixir-hill-giant-strength', note: 'The source’s early Strength setup for Great Weapon Master.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR, or use Gauntlets of Frost Giant Strength.' },
+    { gimmickId: 'potion-speed', note: 'One extra attack in Honour Mode; Divine Smite is still one reaction per turn.' },
   ],
   'giant-barbarian': [
     { gimmickId: 'elixir-cloud-giant-strength', note: 'The largest possible Tavern Brawler modifier.' },
@@ -814,6 +884,59 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
     { gimmickId: 'elixir-battlemage-power', note: 'A direct three-turn spell attack/DC boost for the control spells.' },
     { gimmickId: 'elixir-peerless-focus', note: 'Alternative for protecting Haste or another concentration spell.' },
     { gimmickId: 'potion-speed', note: 'An extra action for a cantrip turn; it does not create more sorcery points.' },
+  ],
+  'fire-sorlock': [
+    { gimmickId: 'hat-of-fire-acuity', note: 'The required engine: Scorching Ray builds two turns of Acuity per fire projectile.' },
+    { gimmickId: 'elixir-bloodlust', note: 'The source’s default: a kill grants another action for more rays or control.' },
+    { gimmickId: 'potion-speed', note: 'An extra action for the first big damage/control turn; one extra attack in Honour Mode.' },
+  ],
+  'frostbite-trickster': [
+    { gimmickId: 'water-bottle-mage-hand', note: 'The hand throws the bottle to Freeze a Chilled target without spending your action.' },
+    { gimmickId: 'arrow-slaying', note: 'A large single-hit payload for the Frozen vulnerability window.' },
+    { gimmickId: 'potion-speed', note: 'Extra movement/action for the debuff-and-burst turns.' },
+  ],
+  'control-martial': [
+    { gimmickId: 'titanstring-bow', note: 'Cloud Giant Strength gives +8 damage per hit for the main bow plan.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'The source’s default elixir for Titanstring damage.' },
+    { gimmickId: 'elixir-bloodlust', note: 'Alternative with The Deadshot: a kill grants another action.' },
+    { gimmickId: 'arrow-many-targets', note: 'One attack can hit four targets and build Helmet of Arcane Acuity quickly.' },
+  ],
+  'radiant-orb-cleric': [
+    { gimmickId: 'elixir-peerless-focus', note: 'Protect Spirit Guardians through chip damage; the build already has other concentration support.' },
+    { gimmickId: 'potion-throw-healing', note: 'A backup party heal when the cleric is busy maintaining Spirit Guardians.' },
+    { gimmickId: 'potion-speed', note: 'An extra action for positioning or another spell; one extra attack in Honour Mode.' },
+  ],
+  'thunder-blood-barbarian': [
+    { gimmickId: 'drakethroat-reverb', note: 'The shared thunder-imbue engine for the Bleed/Reverberation control loop.' },
+    { gimmickId: 'elixir-bloodlust', note: 'A kill grants another action for more weapon attacks and conditions.' },
+    { gimmickId: 'potion-speed', note: 'More movement and an extra action for applying the control package.' },
+  ],
+  'thunder-blood-barbarian-str': [
+    { gimmickId: 'drakethroat-reverb', note: 'The same thunder/Reverberation setup, now backing Great Weapon Master attacks.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'An alternative to the finite STR resources for a big GWM turn.' },
+    { gimmickId: 'potion-speed', note: 'Extra movement/action for the Barbarian’s control setup.' },
+  ],
+  'goomba-stomp': [
+    { gimmickId: 'hamarhraft-goomba-stomp', note: 'The entire engine: repeated jump landings with Step of the Wind.' },
+    { gimmickId: 'potion-speed', note: 'More movement and an extra Dash for more shockwaves.' },
+    { gimmickId: 'potion-invisibility', note: 'Reach the landing zone or escape after the enemy reacts.' },
+  ],
+  bowsinger: [
+    { gimmickId: 'titanstring-bow', note: 'Strength elixirs turn every Titanstring hit into a much larger damage roll.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: '27 STR for the bow plan, or use Hill Giant Strength early.' },
+    { gimmickId: 'arrow-many-targets', note: 'Build Acuity across several targets, then spend the bonus action on control.' },
+    { gimmickId: 'arrow-slaying', note: 'The controlled-target finisher the guide is built around.' },
+    { gimmickId: 'potion-speed', note: 'A pre-Act 3 way to cast and attack in the same turn.' },
+  ],
+  nightbringer: [
+    { gimmickId: 'elixir-viciousness', note: 'Weapon attacks crit on 19–20; useful when the build uses weapon attacks between spell turns.' },
+    { gimmickId: 'elixir-bloodlust', note: 'A kill grants another action for the Eldritch Blast/crit-fishing sequence.' },
+    { gimmickId: 'potion-speed', note: 'Another action for more spell attacks and more crit rolls.' },
+  ],
+  'giant-barb-archer': [
+    { gimmickId: 'drakethroat-reverb', note: 'Thunder imbue for the Reverberation variant and prismatic elemental plan.' },
+    { gimmickId: 'arrow-many-targets', note: 'Spread elemental arrows and terrain effects across a group.' },
+    { gimmickId: 'potion-speed', note: 'More movement and an extra action for terrain setup and volleys.' },
   ],
 }
 

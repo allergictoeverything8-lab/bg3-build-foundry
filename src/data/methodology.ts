@@ -192,7 +192,7 @@ export const BUILD_VERDICTS: Record<string, string> = {
   lockadin:
     'S because short-rest smite slots and two auras are a complete package. It is not dependent on the old extra-attack interaction; treat it as a durable smite engine that happens to have a Warlock battery.',
   bardadin:
-    'A, not S: it is an excellent face/frontline hybrid, but its best turns are slower to come online than a pure Sorcadin and it has the same two-stat problem.',
+    'A. The published 2 Paladin / 10 Swords Bard Bardadin is a burst/face hybrid with Extra Attack, Magical Secrets and one reaction smite. It is not the 6/6 Aura of Protection variant, and it remains MAD and bonus-action hungry.',
   'giant-barbarian':
     'S. Tavern Brawler + Strength elixirs turns the Giant shell into a genuine meta thrower. The 10/2 version keeps Mighty Impel; 6/4/2 is the bonus-action alternative.',
   'tempest-storm-sorcerer':
@@ -261,6 +261,26 @@ export const BUILD_VERDICTS: Record<string, string> = {
     'A. A published defensive build that turns Arcane Ward and damage reflection into a real tank. It is a support/frontline pick rather than a damage meta; Warding Bond and the reflection setup matter.',
   'cold-sorcerer':
     'A. A published, resource-efficient cold caster. Create Water plus Twinned/Quickened Ray of Frost is strong, but the build depends on attack rolls and a few contested cantrip-damage items.',
+  'fire-sorlock':
+    'S for ceiling, with a Viable meta label. The Hat of Fire Acuity and Scorching Ray engine is exceptional, but the Strange Ox setup and several contested Act 3 items keep it from being a universal recommendation.',
+  'frostbite-trickster':
+    'A. A genuinely creative Patch 8 Arcane Trickster that uses Mage Hand, Magical Ambush, Portent and Frozen vulnerability. It is more setup-dependent and bug-sensitive than a conventional Rogue.',
+  'control-martial':
+    'S for control and all-purpose value, with a Viable meta label. The 10/1/1 shell and Acuity/Mystic Scoundrel engine are excellent, but the respec and contested gear make it a specialized draft pick.',
+  'radiant-orb-cleric':
+    'A. The linked thread is a question, so this is the community-answer 1/2/9 implementation rather than an authored guide. Dragon Starry Form, Storm Sorcerer mobility and Light Cleric orbs form a coherent support build.',
+  'thunder-blood-barbarian':
+    'B. The DEX path has a real martial-control engine, but the source prose lists one level too many and the normalized 8/1/3 version loses Barbarian 9. The STR 10/2 path is the cleaner implementation.',
+  'thunder-blood-barbarian-str':
+    'A. The clean STR path from the Thunder Blood guide: Tiger’s Bloodlust, GWM, Aspect of the Tiger and Action Surge. It is a strong control/damage build, but gear and setup dependent.',
+  'goomba-stomp':
+    'C for optimization, as intended. Hamarhraft plus Step of the Wind is a real guaranteed-damage loop, but it is tedious and the class split comes from a comment because the post does not supply one.',
+  bowsinger:
+    'A. A published consumable-heavy control archer with Acuity, Mystic Scoundrel and Titanstring. It is powerful but wants many contested items and arrows, so it is not a low-resource pick.',
+  nightbringer:
+    'A. A video-era crit-fishing Sorlock/Fighter with many attack rolls and Action Surge. The 6/2/4 split is supported by the timestamps/mirror, but the mirrored subclass notes conflict and the build predates Patch 8.',
+  'giant-barb-archer':
+    'A. A published EIP generalist plan with Elemental Cleaver on a bow, Thief setup and Fighter action economy. The post is a workshop of variants, so only the generalist 6/4/2 is claimed here.',
 }
 
 export const METHODOLOGY_LIMITATIONS = [

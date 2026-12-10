@@ -3,6 +3,7 @@ import { EXTRA_BUILDS } from './builds-extra'
 import { COMMUNITY_BUILDS } from './builds-community'
 import { VARIANT_BUILDS } from './builds-variants'
 import { NAMED_BUILDS } from './builds-named'
+import { LINKED_BUILDS } from './builds-linked'
 
 const lv = (level: number, title: string, picks: string[], note?: string): LevelStep => ({
   level,
@@ -1412,6 +1413,7 @@ export const BUILDS: Build[] = [
   ...COMMUNITY_BUILDS,
   ...VARIANT_BUILDS,
   ...NAMED_BUILDS,
+  ...LINKED_BUILDS,
 ]
 
 export const BUILD_BY_ID: Record<string, Build> = Object.fromEntries(
