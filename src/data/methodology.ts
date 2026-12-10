@@ -243,6 +243,18 @@ export const BUILD_VERDICTS: Record<string, string> = {
     'B. A published Gamestegy build-around with real damage-rider interactions. It is gear- and setup-dependent, so it is not a general meta recommendation, but it is exactly the kind of variety the library should include.',
   'battle-master':
     'A. A strong, simple Fighter with Trip Attack, Precision and Action Surge. It is not as explosive as a Throwzerker, but it is reliable and useful in every fight. Battle Master is also a premium dip for other martial builds.',
+  'shadow-blade-bardadin':
+    'A. A published variant with enormous psychic burst, but it gives up Magical Secrets, Counterspell and Aura of Protection. The late full build and one-reaction smite limit keep it below the standard Bardadin.',
+  'nature-cleric':
+    'A. A genuinely useful Nature Cleric: Shillelagh Torch is excellent early, and Spirit Guardians plus Spike Growth gives the build a real control engine. It is a support/control A, not a raw-damage S.',
+  'eldritch-charger':
+    'A. The two-handed EK is a legitimate published variant with excellent action economy at Fighter 11. The 8-STR setup needs daily Strength elixirs or a permanent STR item; without one, use the natural-STR variant.',
+  'double-ambusher':
+    'A. A strong dual hand-crossbow build with a better opening round than most ranged options. It lacks the Assassin’s automatic surprise crits, and its second off-hand shot does not arrive until level 12.',
+  rimetender:
+    'B. Original theorycraft with a real party-safe Ice Storm combo. Mage Hand and Sculpt Spells work, but the exact 8/4 shell is unproven and Ice Storm arrives at level 11.',
+  'storm-thief':
+    'B. Original theorycraft built around one-point Twinned Ray of Frost, Quickened cantrips and Tempestuous Magic. The metamagic payoff arrives at levels 11–12 and the exact 9/3 split is unproven.',
 }
 
 export const METHODOLOGY_LIMITATIONS = [

@@ -407,7 +407,7 @@ export const GIMMICKS: Gimmick[] = [
       'The Arcane Trickster’s signature utility trick. It turns a cheap consumable into a no-action setup for the party’s cold or lightning damage.',
     minMax:
       'Summon the hand outside allies’ vision to avoid the See Invisibility bug, position it near the target, drop a bottle, and let it throw. Then cast Ray of Frost or a cold scroll while the target is Wet.',
-    bestFor: ['arcane-trickster', 'tempest-storm-sorcerer', 'evocation-wizard', 'divination-wizard'],
+    bestFor: ['arcane-trickster', 'rimetender', 'storm-thief', 'tempest-storm-sorcerer', 'evocation-wizard', 'divination-wizard'],
     caveats: [
       'The hand’s invisibility breaks when it acts; it still flanks after becoming visible.',
       'Dropping the bottle is free, but the hand still needs its own action to throw it.',
@@ -430,7 +430,7 @@ export const GIMMICKS: Gimmick[] = [
       'A way for an Arcane Trickster or other non-wizard to use a level 4 cold spell despite limited spell slots.',
     minMax:
       'Apply Wet first with a Mage Hand water bottle or Create Water, then cast the scroll. The cold damage is doubled and the ice adds control.',
-    bestFor: ['arcane-trickster', 'evocation-wizard', 'divination-wizard', 'tempest-storm-sorcerer'],
+    bestFor: ['arcane-trickster', 'rimetender', 'storm-thief', 'evocation-wizard', 'divination-wizard', 'tempest-storm-sorcerer'],
     caveats: [
       'The scroll is single-use.',
       'The ice surface can affect allies too.',
@@ -453,7 +453,7 @@ export const GIMMICKS: Gimmick[] = [
       'A late-game scroll that gives a Rogue or other non-caster access to a large cold nuke.',
     minMax:
       'Soak the group with water bottles or Create Water, then use the scroll from a safe angle. It is a fight-ending button when the positioning is right.',
-    bestFor: ['arcane-trickster', 'evocation-wizard', 'divination-wizard'],
+    bestFor: ['arcane-trickster', 'rimetender', 'storm-thief', 'evocation-wizard', 'divination-wizard'],
     caveats: [
       'The scroll is single-use.',
       'Allies in the cone can be affected.',
@@ -483,6 +483,53 @@ export const GIMMICKS: Gimmick[] = [
       'A hireling can handle locks out of combat but cannot replace a combat party member.',
     ],
     tags: ['lockpicking', 'utility', 'item'],
+  },
+  {
+    id: 'shadow-blade-upcast',
+    name: 'Shadow Blade (upcast)',
+    kind: 'Item',
+    act: 1,
+    effect: 'Create a finesse psychic shortsword that deals 2d8 at base level, 3d8 at 3rd–4th and 4d8 at 5th–6th.',
+    duration: 'Until long rest; casting consumes a spell slot',
+    source: 'Shadow Blade spell from Sorcerer 3 or another eligible spellcaster.',
+    actionCost: 'Action to cast; Quickened Spell can make it a bonus action. Consumes a spell slot.',
+    mechanics:
+      'Shadow Blade is a light, finesse psychic weapon that uses Dexterity for attacks and grants advantage against targets in dim light or darkness. Upcasting improves the damage to 3d8 with a 3rd- or 4th-level slot and 4d8 with a 5th- or 6th-level slot. It is not concentration, but Divine Smite is still limited to one reaction per turn.',
+    description:
+      'A spell-slot weapon that scales far beyond a normal shortsword. The build’s entire offensive plan is to make enough high-quality attacks with the Blade to justify the slot and action spent creating it.',
+    minMax:
+      'Quickened Shadow Blade lets the caster attack in the same turn it is created. At Bard 6, a 5th-level Blade and Extra Attack provide two 4d8 swings; Savage Attacker improves the weapon and smite dice.',
+    bestFor: ['shadow-blade-bardadin'],
+    caveats: [
+      'The Blade costs a spell slot and an action unless you spend metamagic on it.',
+      'It is not 5d8 at 6th level; 5th–6th both produce 4d8.',
+      'Psychic resistance, immunity and dim-light positioning can reduce the payoff.',
+      'Divine Smite remains once per turn because it uses a reaction.',
+    ],
+    tags: ['shadow-blade', 'psychic', 'spell', 'melee', 'finesse'],
+  },
+  {
+    id: 'dual-hand-crossbows',
+    name: 'Dual hand crossbows',
+    kind: 'Item',
+    act: 1,
+    effect: 'Spend each bonus action on an off-hand crossbow shot; Thief supplies two bonus actions.',
+    duration: 'While both hand crossbows are equipped',
+    source: 'Roah Moonglow in the Shattered Sanctum; later traders and Act 2 crossbows.',
+    actionCost: 'One bonus action per off-hand attack. Thief provides a second bonus action, not a free automatic attack.',
+    mechanics:
+      'Dual-wielding does not by itself grant an attack. A hand crossbow off-hand shot costs a bonus action, and Thief’s second bonus action allows a second off-hand shot. Two-Weapon Fighting adds the ability modifier to off-hand damage. Action Surge grants more Attack actions, not more bonus actions.',
+    description:
+      'A ranged action-economy trick: the main-hand attacks, Dread Ambusher and Action Surge supply the action shots, while Thief supplies two bonus-action off-hand shots.',
+    minMax:
+      'On a Gloomstalker 5 / Thief 4 / Fighter 3 build at level 12, the opening turn can produce two main-hand attacks, one Dread Ambusher attack and two off-hand shots; Action Surge adds two more main-hand attacks.',
+    bestFor: ['double-ambusher', 'arcane-trickster'],
+    caveats: [
+      'Do not assume dual-wielding alone creates a free attack.',
+      'The second off-hand shot requires Thief; most Rogue builds have only one bonus action.',
+      'Two-Weapon Fighting is needed for the full ability modifier on off-hand damage.',
+    ],
+    tags: ['hand-crossbow', 'dual-wield', 'thief', 'ranged', 'action-economy'],
   },
 ]
 
@@ -676,6 +723,34 @@ export const BUILD_GIMMICKS: Record<string, BuildGimmick[]> = {
   'battle-master': [
     { gimmickId: 'elixir-cloud-giant-strength', note: '27 STR for a simple, huge Great Weapon Master turn.' },
     { gimmickId: 'potion-speed', note: 'Extra action for an Action Surge turn; one attack in Honour Mode.' },
+  ],
+  'shadow-blade-bardadin': [
+    { gimmickId: 'shadow-blade-upcast', note: 'Create the 4d8 psychic weapon with your highest-level slot; Quickened lets you attack in the same turn.' },
+    { gimmickId: 'potion-speed', note: 'Extra action for a two-swing turn; one extra attack in Honour Mode.' },
+  ],
+  'nature-cleric': [
+    { gimmickId: 'elixir-peerless-focus', note: 'Protect Spirit Guardians, Spike Growth or Sleet Storm through chip damage.' },
+    { gimmickId: 'potion-throw-healing', note: 'A backup AoE heal that keeps your action available for control.' },
+  ],
+  'eldritch-charger': [
+    { gimmickId: 'elixir-hill-giant-strength', note: 'The 8-STR setup needs 21 STR until a permanent Strength item is available.' },
+    { gimmickId: 'elixir-cloud-giant-strength', note: 'Act 3 upgrade to 27 STR for the biggest Great Weapon Master turns.' },
+    { gimmickId: 'potion-speed', note: 'Another action for an already-loaded Booming Blade/War Magic sequence.' },
+  ],
+  'double-ambusher': [
+    { gimmickId: 'dual-hand-crossbows', note: 'Two bonus-action off-hand shots once Thief is online; Two-Weapon Fighting supplies the ability damage.' },
+    { gimmickId: 'elixir-viciousness', note: 'More attack rolls mean more 19–20 crits, especially on the opening turn.' },
+    { gimmickId: 'potion-speed', note: 'Extra main-hand attacks; the extra action is one attack in Honour Mode.' },
+  ],
+  rimetender: [
+    { gimmickId: 'elixir-peerless-focus', note: 'Protect the Ice Storm or other concentration control that defines the turn.' },
+    { gimmickId: 'water-bottle-mage-hand', note: 'The hand applies Wet before Ice Storm; the hand spends its action to throw.' },
+    { gimmickId: 'scroll-ice-storm', note: 'A backup copy when the prepared spell or spell slot is not available.' },
+  ],
+  'storm-thief': [
+    { gimmickId: 'water-bottle-mage-hand', note: 'Soak one or two targets before spending sorcery points on cold cantrips.' },
+    { gimmickId: 'potion-speed', note: 'A no-slot extra action for a cantrip turn; it does not create more sorcery points.' },
+    { gimmickId: 'elixir-battlemage-power', note: 'Boost attack and DC before a control-heavy spell/scroll turn.' },
   ],
 }
 

@@ -21,6 +21,10 @@ export const SCOUT_CAPABLE: Record<string, ScoutSkill[]> = {
   'rakish-duelist': ['Lockpicking', 'Pickpocketing', 'Stealth'],
   'arcane-trickster': ['Lockpicking', 'Pickpocketing', 'Stealth', 'Perception'],
   'rivington-rat': ['Lockpicking', 'Pickpocketing', 'Stealth', 'Perception'],
+  'shadow-blade-bardadin': ['Lockpicking', 'Pickpocketing', 'Stealth'],
+  'double-ambusher': ['Lockpicking', 'Pickpocketing', 'Stealth', 'Perception'],
+  rimetender: ['Lockpicking', 'Pickpocketing', 'Stealth', 'Perception'],
+  'storm-thief': ['Lockpicking', 'Pickpocketing', 'Stealth', 'Perception'],
 }
 
 export function isScoutCapable(buildId: string): boolean {
@@ -51,7 +55,7 @@ export const HIRELING_SCOUT = {
     'Hide outside the NPC’s vision cone, then pickpocket. Opening and closing the pickpocket window is safe while unseen.',
     'Steal small, high-value items, send them to a party member, and sell them back to the same merchant to empty the shop’s inventory and gold.',
     'If the hireling is caught, the rest of the party is usually not dragged into the fight. Resurrect or re-recruit the hireling and try again elsewhere.',
-    'Keep the hireling in the active party when you want them to gain XP; they do not level while sitting at camp.',
+    'Companions and hirelings earn XP and keep pace with the party’s level even while waiting at camp. Add the hireling to the active party when you want to make their level-up choices, then dismiss them back to camp after the shopping trip.',
   ],
   notes: [
     'A hireling cannot pick locks or steal during combat turns for your party; this is an exploration tool, not a combat role.',

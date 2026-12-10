@@ -16,9 +16,9 @@ runs oxlint.
 
 ## What is in the app
 
-- **Build Library** — 40 builds, including 37 established archetypes and 3
-  experimental builds (The Divination Controller, The Twin Reaper and The
-  Rivington Rat). Each has:
+- **Build Library** — 46 builds, including 41 established archetypes and 5
+  experimental builds (The Divination Controller, The Twin Reaper, The
+  Rivington Rat, The Rimetender and The Storm Thief). Each has:
   - exact 1–12 class order and feat plan
   - early-game plan for levels 1–4 and explicit power spikes
   - gear grouped by Act 1/2/3 with acquisition notes
@@ -53,6 +53,7 @@ src/
     builds.ts        # core builds + merged library export
     builds-extra.ts  # expanded 23-build roster
     builds-community.ts # community/variety builds
+    builds-variants.ts # four published variants + two original theorycraft builds
     gimmicks.ts      # consumables, rules and per-build loadouts
     meta.ts          # per-build meta statuses, optimized splits and sources
     scouting.ts      # skill-based scout coverage + hireling guide
@@ -108,6 +109,10 @@ Recent meta corrections include:
 - Hunter/Beast Master/Arcane Archer: War Cleric 1 is the optimized dip.
 - Rakish Duelist: published Rogue-first 5/7 shell, no longer labelled experimental.
 - Divination Wizard and Twin Reaper: explicitly experimental custom shells.
+- Shadow Blade Bardadin, Nature Cleric, Two-Handed Eldritch Knight and Dual Hand
+  Crossbow Thief: added as published, mechanics-checked variants.
+- Rimetender and Storm Thief: added as original Mage Hand/Wet theorycraft and
+  labelled Experimental.
 
 ## Mechanics accuracy
 
