@@ -12,12 +12,15 @@ export interface Assignment {
 interface PersistedState {
   partyIds: string[]
   assignments: Partial<Record<ResourceId, Assignment>>
+  hirelingScout?: boolean
 }
 
 interface PartyContextValue {
   partyIds: string[]
   partyBuilds: Build[]
   assignments: Partial<Record<ResourceId, Assignment>>
+  hirelingScout: boolean
+  setHirelingScout: (value: boolean) => void
   addBuild: (id: string) => void
   removeBuild: (id: string) => void
   toggleBuild: (id: string) => void
@@ -39,7 +42,7 @@ function loadState(): PersistedState {
     if (!raw) return { partyIds: [], assignments: {} }
     const parsed = JSON.parse(raw) as PersistedState
     const partyIds = (parsed.partyIds ?? []).filter((id) => BUILD_BY_ID[id])
-    return { partyIds, assignments: parsed.assignments ?? {} }
+    return { partyIds, assignments: parsed.assignments ?? {}, hirelingScout: Boolean(parsed.hirelingScout) }
   } catch {
     return { partyIds: [], assignments: {} }
   }
@@ -57,7 +60,10 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     [state.partyIds],
   )
 
-  const analysis = useMemo(() => analyzeParty(partyBuilds), [partyBuilds])
+  const analysis = useMemo(
+    () => analyzeParty(partyBuilds, { hirelingScout: Boolean(state.hirelingScout) }),
+    [partyBuilds, state.hirelingScout],
+  )
 
   const value = useMemo<PartyContextValue>(() => {
     const addBuild = (id: string) => {
@@ -84,6 +90,9 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     }
     const clearParty = () => setState((prev) => ({ ...prev, partyIds: [] }))
     const isInParty = (id: string) => state.partyIds.includes(id)
+    const setHirelingScout = (value: boolean) => {
+      setState((prev) => ({ ...prev, hirelingScout: value }))
+    }
     const setAssignment = (resourceId: ResourceId, assignment: Assignment) => {
       setState((prev) => ({
         ...prev,
@@ -111,6 +120,8 @@ export function PartyProvider({ children }: { children: ReactNode }) {
       partyIds: state.partyIds,
       partyBuilds,
       assignments: state.assignments,
+      hirelingScout: Boolean(state.hirelingScout),
+      setHirelingScout,
       addBuild,
       removeBuild,
       toggleBuild,

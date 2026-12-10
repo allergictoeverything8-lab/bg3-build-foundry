@@ -235,6 +235,14 @@ export const BUILD_VERDICTS: Record<string, string> = {
     'B, not C. Pure Champion is viable but not top meta; its best use is often the three-level dip in the Throwzerker. A Tavern Brawler Champion thrower is strong but lacks bonus-action throws.',
   'four-elements-monk':
     'C. Tavern Brawler + Strength elixirs gives it real unarmed damage, but the Ki costs and split priorities keep it off-meta. It is a completeness pick, not an optimization pick.',
+  'arcane-trickster':
+    'B. This is a utility/control build, not a damage meta pick. Mage Hand flanking and water-bottle Wet setups are real mechanics, and cold scrolls give it a legitimate elemental plan. It is here for variety and to make the party’s cold/lightning damage better.',
+  'rivington-rat':
+    'B for utility, unranked for combat. The exact Reddit version was not available, so this is a mechanics-first interpretation of the Rivington Rat concept using the published pickpocket/lockpick shell. It is excellent as a hireling and a resource engine.',
+  'rat-bat':
+    'B. A published Gamestegy build-around with real damage-rider interactions. It is gear- and setup-dependent, so it is not a general meta recommendation, but it is exactly the kind of variety the library should include.',
+  'battle-master':
+    'A. A strong, simple Fighter with Trip Attack, Precision and Action Surge. It is not as explosive as a Throwzerker, but it is reliable and useful in every fight. Battle Master is also a premium dip for other martial builds.',
 }
 
 export const METHODOLOGY_LIMITATIONS = [

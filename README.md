@@ -16,8 +16,9 @@ runs oxlint.
 
 ## What is in the app
 
-- **Build Library** — 36 builds, including 34 established archetypes and 2 original
-  experimental builds (The Divination Controller and The Twin Reaper). Each has:
+- **Build Library** — 40 builds, including 37 established archetypes and 3
+  experimental builds (The Divination Controller, The Twin Reaper and The
+  Rivington Rat). Each has:
   - exact 1–12 class order and feat plan
   - early-game plan for levels 1–4 and explicit power spikes
   - gear grouped by Act 1/2/3 with acquisition notes
@@ -32,7 +33,11 @@ runs oxlint.
   popular consensus.
 - **Gimmick Lab** — elixirs, potions, arrows, scrolls and throwables, with per-build loadouts
   and a party-wide consumable planner. Covers the STR-dump Titanstring trick, Potion of
-  Speed turns, one-elixir-per-character rules, and more.
+  Speed turns, one-elixir-per-character rules, Mage Hand water bottles, cold scrolls and
+  thieves’ tools.
+- **Scouting Guide** — explains how Bards, Urchin monks and an optimized hireling can cover
+  lockpicking/pickpocketing without a Rogue, including the Rivington Rat setup and an
+  Emerald Grove looting routine.
 - **Act & Resource Guide** — early-game survival rules, act-by-act unlocks, a table of when
   every build comes online, and common allocation mistakes.
 - **Methodology** — grading weights, sources used, where our grades disagree with common tier
@@ -47,7 +52,10 @@ src/
   data/
     builds.ts        # core builds + merged library export
     builds-extra.ts  # expanded 23-build roster
+    builds-community.ts # community/variety builds
     gimmicks.ts      # consumables, rules and per-build loadouts
+    meta.ts          # per-build meta statuses, optimized splits and sources
+    scouting.ts      # skill-based scout coverage + hireling guide
     resources.ts     # finite resources, act timeline, early-game guide
     synergies.ts     # pairwise team-synergy rules and non-stacking buffs
     methodology.ts   # grading rubric, verdicts, sources, divergences
@@ -67,7 +75,10 @@ class splits must total 12, `leveling` must contain levels 1–12, and every bui
 `resourceFit` entry for `hair`, `vigour`, and `mirror`. Add an optional `verdict` in
 `src/data/methodology.ts`, and set `experimental: true` for unproven theorycraft.
 
-The party engine automatically picks up new builds, roles, tags, and resource fits.
+The party engine automatically picks up new builds, roles, tags, and resource fits. Add a
+`meta.ts` entry with the build's meta status, optimized split, research note, and sources;
+add a `gimmicks.ts` loadout; and add a `scouting.ts` entry if it can cover lockpicking or
+pickpocketing.
 
 ## Research and grading honesty
 

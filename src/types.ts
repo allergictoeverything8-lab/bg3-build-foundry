@@ -192,6 +192,11 @@ export interface PartyAnalysis {
   recommendations: ResourceRecommendation[]
 }
 
+export interface PartyOptions {
+  /** Use an out-of-combat hireling for lockpicking/pickpocketing/scouting. */
+  hirelingScout?: boolean
+}
+
 export interface ResourceRecommendation {
   resourceId: ResourceId
   buildId: string | null

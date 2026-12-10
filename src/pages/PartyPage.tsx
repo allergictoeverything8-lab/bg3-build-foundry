@@ -27,6 +27,8 @@ export default function PartyPage() {
     partyIds,
     partyBuilds,
     assignments,
+    hirelingScout,
+    setHirelingScout,
     addBuild,
     removeBuild,
     clearParty,
@@ -35,7 +37,10 @@ export default function PartyPage() {
     effectiveAssignment,
   } = useParty()
 
-  const analysis = useMemo(() => analyzeParty(partyBuilds), [partyBuilds])
+  const analysis = useMemo(
+    () => analyzeParty(partyBuilds, { hirelingScout }),
+    [partyBuilds, hirelingScout],
+  )
 
   const suggestions = useMemo(() => {
     if (partyBuilds.length === 0 || partyBuilds.length >= PARTY_SIZE) return []
@@ -216,6 +221,43 @@ export default function PartyPage() {
                   ))}
                 </ul>
               )}
+            </div>
+          </section>
+
+          <section className="card p-6">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="label mb-1">Scouting & thievery</p>
+                <h2 className="font-display text-lg font-semibold text-parchment-100">
+                  {analysis.roleCoverage.Scout
+                    ? hirelingScout
+                      ? 'Covered by your hireling scout'
+                      : 'Covered by the party'
+                    : 'No lockpicking / pickpocketing coverage'}
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-parchment-400">
+                  A Rogue is not required. Any Bard can take the skills, an Urchin monk can use
+                  Dexterity and background proficiencies, and an optimized hireling can handle
+                  locks and stealing without taking a combat slot.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2">
+                <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gold-700/30 bg-ink-900 px-3 py-2 text-sm text-parchment-200">
+                  <input
+                    type="checkbox"
+                    checked={hirelingScout}
+                    onChange={(e) => setHirelingScout(e.target.checked)}
+                    className="accent-gold-500"
+                  />
+                  Use hireling scout
+                </label>
+                <Link
+                  to="/scouting"
+                  className="text-xs font-medium text-gold-400 hover:text-gold-300"
+                >
+                  Scouting & hireling guide →
+                </Link>
+              </div>
             </div>
           </section>
 
