@@ -171,11 +171,11 @@ export const META_AUDIT: Record<string, MetaAudit> = {
   bardadin: m(
     'bardadin',
     'Core meta',
-    'Paladin 2 → Swords Bard 6 → Paladin 6',
-    'The app uses the published 2 → 6 → 6 order for early smites, Bard Extra Attack at 8 and Aura of Protection at 12. Paladin 2/Bard 10 is the slot/Magical Secrets alternative.',
+    'Swords Bard 6 → Vengeance Paladin 2 → Swords Bard 10',
+    'The app now uses the published Gamestegy 2 Paladin / 10 Swords Bard build: Bard 6 for early Extra Attack, Paladin 2 for smites/heavy armour, then Bard 10 for Magical Secrets. The old 6/6 Aura of Protection version is a different Bardadin variant.',
     [
-      { label: 'Gamestegy', url: 'https://gamestegy.com/post/bg3/886/bardadin-bard-paladin-build' },
-      { label: 'Switchblade', url: 'https://www.switchbladegaming.com/baldurs-gate-3/best-multiclass-builds/' },
+      { label: 'Gamestegy — Bardadin', url: 'https://gamestegy.com/post/bg3/886/bardadin-bard-paladin-build' },
+      { label: 'bg3.wiki — Divine Smite', url: 'https://bg3.wiki/wiki/Divine_Smite_(reaction)' },
     ],
   ),
   'giant-barbarian': m(
@@ -525,6 +525,109 @@ export const META_AUDIT: Record<string, MetaAudit> = {
       { label: 'Gamestegy — Best Cold Sorcerer Build', url: 'https://gamestegy.com/post/bg3/998/cold-sorcerer-build' },
       { label: 'bg3.wiki — Gemini Gloves', url: 'https://bg3.wiki/wiki/Gemini_Gloves' },
       { label: 'bg3.wiki — Potent Robe', url: 'https://bg3.wiki/wiki/Potent_Robe' },
+    ],
+  ),
+  'fire-sorlock': m(
+    'fire-sorlock',
+    'Viable',
+    'Red Draconic Sorcerer 6 → Fiend Warlock 1 → Sorcerer 11',
+    'A published Honour Mode guide by Prestigious_Juice341. Scorching Ray, Hat of Fire Acuity, Extended Command and a contested item package give it an S-tier ceiling, but the hat and several Act 3 items are mandatory enough to keep it out of Core meta.',
+    [
+      { label: 'Reddit — Honor Mode 11/1 Fire Sorlock', url: 'https://www.reddit.com/r/BG3Builds/comments/196mpii/honor_mode_111_fire_sorlock_complete_build_guide/' },
+      { label: 'bg3.wiki — Hat of Fire Acuity', url: 'https://bg3.wiki/wiki/Hat_of_Fire_Acuity' },
+    ],
+  ),
+  'frostbite-trickster': m(
+    'frostbite-trickster',
+    'Viable',
+    'Rogue 5 → Fighter 1 → Arcane Trickster 9 → Divination Wizard 2',
+    'A published Patch 8 Arcane Trickster guide. The 1/9/2 split, Frozen vulnerability and Mage Hand interactions are real, but several interactions are unusual/buggy and the build needs a cold partner for its best burst.',
+    [
+      { label: 'Reddit — Frostbite Trickster (Patch 8)', url: 'https://www.reddit.com/r/BG3Builds/comments/1jyvtkq/frostbite_trickster_an_arcane_trickster_patch_8/' },
+      { label: 'bg3.wiki — Frozen', url: 'https://bg3.wiki/wiki/Frozen_(condition)' },
+    ],
+  ),
+  'control-martial': m(
+    'control-martial',
+    'Viable',
+    'Fighter 1 → Wizard 1 → Swords Bard 10 (respec at level 8)',
+    'A published all-purpose 10/1/1 build by Prestigious_Juice341. Helmet of Arcane Acuity, Band of the Mystic Scoundrel and 31+ DC give it elite control, but the respec and contested gear make it a specialized rather than universal pick.',
+    [
+      { label: 'Reddit — The Control Martial 10/1/1', url: 'https://www.reddit.com/r/BG3Builds/comments/17y9kyp/the_control_martial_allpurpose_1011_swords_bard/' },
+      { label: 'bg3.wiki — Band of the Mystic Scoundrel', url: 'https://bg3.wiki/wiki/Band_of_the_Mystic_Scoundrel' },
+    ],
+  ),
+  'radiant-orb-cleric': m(
+    'radiant-orb-cleric',
+    'Viable',
+    'Storm Sorcerer 1 → Stars Druid 2 → Light Cleric 9',
+    'The linked post is a question rather than a guide. This entry follows the thread’s “meta” 1 Sorc/2 Stars/9 Cleric answer and Mobile/Alert suggestion, with other variants documented in the text. It is a community-answer implementation, not an authored build transcription.',
+    [
+      { label: 'Reddit — Radiant Orb discussion', url: 'https://www.reddit.com/r/BG3Builds/comments/1orqukk/radiant_orb_build/' },
+      { label: 'Reddit comment — 1/2/9 answer', url: 'https://www.reddit.com/r/BG3Builds/comments/1orqukk/radiant_orb_build/nns8cqa/' },
+    ],
+  ),
+  'thunder-blood-barbarian': m(
+    'thunder-blood-barbarian',
+    'Off-meta',
+    'Wildheart Barbarian 8 / Thief 3 / Fighter 1',
+    'A published martial-control guide with a DEX and STR path. The DEX prose lists 13 levels, so the app normalizes it to 8/1/3 while preserving Tiger Heart, Wolverine, Fighter and Thief; the STR 10/2 path is a separate entry.',
+    [
+      { label: 'Reddit — Thunder Blood Barbarian', url: 'https://www.reddit.com/r/BG3Builds/comments/1b28upq/thunder_blood_barbarian_build_guide/' },
+      { label: 'bg3.wiki — Reverberation', url: 'https://bg3.wiki/wiki/Reverberation_(condition)' },
+    ],
+  ),
+  'thunder-blood-barbarian-str': m(
+    'thunder-blood-barbarian-str',
+    'Viable',
+    'Fighter 1 → Wildheart Barbarian 10 → Fighter 2',
+    'The clean STR path from the same guide. Tiger’s Bloodlust, Great Weapon Master, Aspect of the Tiger and Action Surge are real synergies; it is strong but gear/setup dependent and not a universal meta pick.',
+    [
+      { label: 'Reddit — Thunder Blood Barbarian (STR path)', url: 'https://www.reddit.com/r/BG3Builds/comments/1b28upq/thunder_blood_barbarian_build_guide/' },
+      { label: 'bg3.wiki — Drakethroat Glaive', url: 'https://bg3.wiki/wiki/Drakethroat_Glaive' },
+    ],
+  ),
+  'goomba-stomp': m(
+    'goomba-stomp',
+    'Off-meta',
+    'Monk 2 → Thief 4 → Wildheart Barbarian 5 → Four Elements Monk 3',
+    'The linked post supplies the Hamarhraft/Step of the Wind mechanics but no class split. The app uses FalkorIsBad’s comment completion and labels it as such; it is an intentionally tedious meme build, not an optimization recommendation.',
+    [
+      { label: 'Reddit — The Monk Goomba Stomp Build', url: 'https://www.reddit.com/r/BG3Builds/comments/15j0qni/the_monk_goomba_stomp_build/' },
+      { label: 'Reddit comment — class completion', url: 'https://www.reddit.com/r/BG3Builds/comments/15j0qni/the_monk_goomba_stomp_build/jxc8nwz/' },
+      { label: 'bg3.wiki — Hamarhraft', url: 'https://bg3.wiki/wiki/Hamarhraft' },
+    ],
+  ),
+  bowsinger: m(
+    'bowsinger',
+    'Viable',
+    'Bladesinger 6 → Fighter 1 → War Cleric 1 → Sorcerer 4',
+    'A published consumable-heavy control archer. Arcane Acuity, Band of the Mystic Scoundrel and Titanstring arrows are real synergies, but the build needs extensive consumables and respecs and is not the same as the pure Bladesinger entry.',
+    [
+      { label: 'Reddit — Bowsinger: A Control Archer Guide', url: 'https://www.reddit.com/r/BG3Builds/comments/1n5k07h/bowsinger_a_control_archer_guide/' },
+      { label: 'bg3.wiki — Band of the Mystic Scoundrel', url: 'https://bg3.wiki/wiki/Band_of_the_Mystic_Scoundrel' },
+    ],
+  ),
+  nightbringer: m(
+    'nightbringer',
+    'Viable',
+    'Draconic Sorcerer 4 → Great Old One Warlock 2 → Sorcerer 6 → Champion Fighter 4',
+    'A video-era Sorcerer/Warlock/Fighter crit build. The timestamps and mirrored guide support the 6/2/4 progression, but the mirrored text has subclass contradictions and the build predates Patch 8, so it is not labelled Core meta.',
+    [
+      { label: 'YouTube — Nightbringer', url: 'https://www.youtube.com/watch?v=6qwZLSOJz0c' },
+      { label: 'GitHub mirror — Nightbringer guide', url: 'https://github.com/David-c0degeek/bg3-builds/blob/main/Nightbringer%20SorLock%20by%20sin%20tee.md' },
+      { label: 'bg3.wiki — Spell Sniper', url: 'https://bg3.wiki/wiki/Spell_Sniper' },
+    ],
+  ),
+  'giant-barb-archer': m(
+    'giant-barb-archer',
+    'Viable',
+    'Giant Barbarian 6 → Thief 4 → Fighter 2',
+    'A published EIP generalist plan from the elemental-archer workshop. Elemental Cleaver works on ranged weapons, and the 6/4/2 split is confirmed by the planner link; the post’s other elemental/Technical variants are separate builds, not assumed here.',
+    [
+      { label: 'Reddit — Giant Barb Elemental Archer', url: 'https://www.reddit.com/r/BG3Builds/comments/1lwoids/giant_barb_the_elemental_terrain_archer_you_didnt/' },
+      { label: 'EIP generalist planner', url: 'https://eip.gg/bg3/build-planner/?buildId=cmcr2tflu00j4m7ly7urlqzml' },
+      { label: 'bg3.wiki — Elemental Cleaver', url: 'https://bg3.wiki/wiki/Elemental_Cleaver' },
     ],
   ),
 }

@@ -16,7 +16,7 @@ runs oxlint.
 
 ## What is in the app
 
-- **Build Library** — 49 builds, including 45 established archetypes and 4
+- **Build Library** — 59 builds, including 55 established archetypes and 4
   experimental builds (The Divination Controller, The Twin Reaper, The
   Rimetender and The Storm Thief). Each has:
   - exact 1–12 class order and feat plan
@@ -55,6 +55,7 @@ src/
     builds-community.ts # community/variety builds
     builds-variants.ts # four published variants + two original theorycraft builds
     builds-named.ts  # source-verified named builds from public guides
+    builds-linked.ts # user-linked Reddit/YouTube builds with source notes
     gimmicks.ts      # consumables, rules and per-build loadouts
     meta.ts          # per-build meta statuses, optimized splits and sources
     scouting.ts      # skill-based scout coverage + hireling guide
@@ -117,6 +118,8 @@ Recent meta corrections include:
 - Rivington Rat: corrected to a 12 Eldritch Knight archer; the old Thief/Cleric version was a misinterpretation.
 - Storm Acuity Controller: published 11 Storm Sorcerer / 1 Hexblade with item-triggered Acuity, not generic spell-damage stacking.
 - Abjuration Tank and Cold Sorcerer: added from their published Gamestegy progressions with tier/meta/gimmick coverage.
+- Bardadin: aligned to the published Gamestegy 2 Paladin / 10 Swords Bard build; the old 6/6 Aura version was a different variant.
+- Fire Sorlock, Frostbite Trickster, Control Martial, Thunder Blood, Bowsinger, Nightbringer and Giant Barb Archer: added from user-supplied Reddit/video sources; ambiguous/community-answer cases are documented.
 - Shadow Blade Bardadin, Nature Cleric, Two-Handed Eldritch Knight and Dual Hand
   Crossbow Thief: added as published, mechanics-checked variants.
 - Rimetender and Storm Thief: added as original Mage Hand/Wet theorycraft and
